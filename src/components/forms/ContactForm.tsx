@@ -1,0 +1,137 @@
+"use client";
+
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { Input, Textarea } from "@/components/ui/input";
+
+export function ContactForm() {
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [subject, setSubject] = React.useState("");
+  const [message, setMessage] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
+  const [status, setStatus] = React.useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatus({
+          type: "error",
+          text: data.error || "Could not send message. Please check your inputs.",
+        });
+      } else {
+        setStatus({ type: "success", text: data.message });
+        setName("");
+        setEmail("");
+        setSubject("");
+        setMessage("");
+      }
+    } catch {
+      setStatus({ type: "error", text: "Network error. Please try again." });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="contact-name"
+            className="mb-1.5 block text-sm font-medium text-orox-text"
+          >
+            Name
+          </label>
+          <Input
+            id="contact-name"
+            required
+            placeholder="Your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="contact-email"
+            className="mb-1.5 block text-sm font-medium text-orox-text"
+          >
+            Email
+          </label>
+          <Input
+            id="contact-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor="contact-subject"
+          className="mb-1.5 block text-sm font-medium text-orox-text"
+        >
+          Subject
+        </label>
+        <Input
+          id="contact-subject"
+          required
+          placeholder="Partnership, press, or product question"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor="contact-message"
+          className="mb-1.5 block text-sm font-medium text-orox-text"
+        >
+          Message
+        </label>
+        <Textarea
+          id="contact-message"
+          rows={5}
+          required
+          placeholder="How can we help?"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
+      </div>
+
+      <Button type="submit" size="lg" disabled={loading} className="w-full">
+        {loading ? "Sending..." : "Send message"}
+      </Button>
+
+      {status && (
+        <div
+          role="status"
+          className={`rounded-xl border p-3 text-sm ${
+            status.type === "error"
+              ? "border-red-500/40 bg-red-500/10 text-red-300"
+              : "border-[#26E0C7]/40 bg-[#26E0C7]/10 text-[#26E0C7]"
+          }`}
+        >
+          {status.text}
+        </div>
+      )}
+    </form>
+  );
+}

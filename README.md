@@ -1,0 +1,41 @@
+# ORoX Website
+
+Production website for **ORoX** (*"A tiny desk buddy that actually feels."*).
+
+## Tech Stack
+- Next.js 14 (App Router) + TypeScript
+- Tailwind CSS + custom ORoX dark/light design tokens
+- Framer Motion + Web Audio API chirp synthesizer
+- Zod validation + rate-limited API routes (`/api/waitlist`, `/api/contact`, `/api/weather-demo`)
+- Vitest (unit tests) + Playwright (E2E smoke test)
+
+## Local Setup
+```bash
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000).
+
+## Environment Variables
+Create `.env.local` (all optional for local development; local `.data/` JSON fallback is used if Supabase/Resend are omitted):
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=ORoX <hello@your-domain.com>
+CONTACT_TO_EMAIL=hello@your-domain.com
+```
+
+## Verification Commands
+```bash
+npx tsc --noEmit
+npm test
+npm run build
+```
+
+## Deploy to Vercel
+1. Push repository to GitHub.
+2. Import project in Vercel (framework preset: Next.js).
+3. Add the environment variables above in Project Settings.
+4. Deploy.

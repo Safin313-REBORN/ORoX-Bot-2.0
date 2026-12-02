@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  --orox-bg: #0b0d14;
+  --orox-card: #141826;
+  --orox-border: #232942;
+  --orox-text: #eef1ff;
+  --orox-muted: #9aa3c7;
+  --orox-nav-bg: rgba(11, 13, 20, 0.8);
+}
+
+html.light {
+  --orox-bg: #f6f7fb;
+  --orox-card: #ffffff;
+  --orox-border: #dce1f0;
+  --orox-text: #111528;
+  --orox-muted: #525b7a;
+  --orox-nav-bg: rgba(246, 247, 251, 0.85);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--orox-bg);
+    color: var(--orox-text);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #26e0c7;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
