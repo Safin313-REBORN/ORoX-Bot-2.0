@@ -47,8 +47,8 @@ export function HeroRobotSection() {
 
         <p className="mt-5 max-w-lg text-base text-orox-muted sm:text-lg leading-relaxed">
           ORoX reacts to your touch, shaking, and movement on a 1.3-inch RGB
-          display. It plays sounds, vibrates, shows time and weather, speaks
-          words you type on your phone, and keeps working offline.
+          display. It plays sounds, vibrates, shows the time and weather, speaks
+          words you type on your phone, and keeps working without Wi-Fi.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -84,7 +84,7 @@ export function HeroRobotSection() {
         </dl>
       </div>
 
-      <div className="min-w-0 flex flex-col items-center rounded-2xl border border-orox-border bg-orox-card p-5 sm:p-8">
+      <div className="min-w-0 flex flex-col items-center">
         <RobotFace
           mood={mood}
           size="lg"
@@ -92,9 +92,9 @@ export function HeroRobotSection() {
           onClick={handleFaceClick}
           ariaLabel="Interactive ORoX robot face. Click to trigger love mood."
         />
-        <div className="mt-6 w-full border-t border-orox-border pt-5">
+        <div className="mt-8 w-full max-w-sm border-t border-orox-border pt-4">
           <div className="flex items-center justify-between text-xs text-orox-muted mb-3">
-            <span>Tap screen for love or pick a state</span>
+            <span>Tap screen for love or pick a mood</span>
             <span className="tabular-nums">Render coming soon</span>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -107,10 +107,10 @@ export function HeroRobotSection() {
                   setMood(m.id);
                 }}
                 className={cn(
-                  "rounded-lg border px-2.5 py-2 text-xs font-medium transition-all active:translate-y-px cursor-pointer",
+                  "rounded-lg border px-2 py-2 text-xs font-medium transition-all active:translate-y-px cursor-pointer",
                   mood === m.id
                     ? "border-orox-accent bg-orox-accent text-orox-accent-ink font-semibold"
-                    : "border-orox-border bg-orox-bg text-orox-muted hover:text-orox-text"
+                    : "border-orox-border bg-orox-card text-orox-muted hover:text-orox-text"
                 )}
               >
                 {m.label}
@@ -310,11 +310,11 @@ export function OnlineOfflineSplit() {
   return (
     <section className="mx-auto max-w-[1120px] px-5 py-16">
       <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
-        Online when you want sync. Offline when Wi-Fi drops.
+        Works with Wi-Fi or without it.
       </h2>
       <p className="mt-2 max-w-xl text-orox-muted">
-        Core emotions, touch, shake, haptics, and timers live on the device so
-        ORoX never stops responding.
+        Core emotions, touch, shake, haptics, and timers run on the device
+        itself.
       </p>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2">

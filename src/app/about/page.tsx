@@ -33,7 +33,7 @@ export default function AboutPage() {
         Our Story
       </Badge>
       <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
-        Technology on your desk should feel alive, not cold.
+        Why we built ORoX
       </h1>
       <p className="mt-4 max-w-2xl text-base text-orox-muted leading-relaxed">
         ORoX started with a simple observation: we spend hours every day next

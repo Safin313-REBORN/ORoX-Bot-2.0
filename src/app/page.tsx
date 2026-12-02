@@ -61,9 +61,9 @@ const SPECS = [
   { label: "Speech (v1)", value: "Speaks owner's phone input (voice upgrade planned)" },
   { label: "Modes", value: "Online & offline modes + Phone companion app" },
   { label: "Time & Weather", value: "Clock + weather display" },
-  { label: "Dimensions", value: "[Placeholder — final compact desk size TBD]" },
-  { label: "Battery", value: "[Placeholder — capacity & runtime TBD]" },
-  { label: "Price & Ship Date", value: "[Placeholder — early pricing & batch date TBD]" },
+  { label: "Dimensions", value: "[Placeholder: final compact desk size TBD]" },
+  { label: "Battery", value: "[Placeholder: capacity and runtime TBD]" },
+  { label: "Price & Ship Date", value: "[Placeholder: early pricing and batch date TBD]" },
 ];
 
 export default function HomePage() {
@@ -76,12 +76,10 @@ export default function HomePage() {
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
             <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
-              Nine capabilities. Built for a real desk.
+              What ORoX v1 does
             </h2>
             <p className="mt-3 text-base text-orox-muted leading-relaxed">
-              Every hardware component in ORoX v1 serves a direct daily
-              interaction: visual expression, sound, tactile haptics, and
-              offline reliability.
+              Nine built-in hardware and app features, with no cloud lock-in.
             </p>
           </div>
 

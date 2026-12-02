@@ -36,7 +36,7 @@ export default function HowItWorksPage() {
         3-Step Setup
       </Badge>
       <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
-        Simple to start. Built to stay reliable.
+        How ORoX works
       </h1>
       <p className="mt-3 max-w-2xl text-base text-orox-muted">
         From unboxing to daily companionship, ORoX pairs hardware sensors with a

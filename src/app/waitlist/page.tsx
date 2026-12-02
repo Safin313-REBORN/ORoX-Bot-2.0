@@ -28,11 +28,11 @@ export default function WaitlistPage() {
           <div className="mt-8 space-y-3 rounded-[20px] border border-orox-border bg-orox-card p-6 text-sm text-orox-muted">
             <p>
               <strong className="text-orox-text">Estimated price:</strong>{" "}
-              [Placeholder — TBD before pre-order opens]
+              [Placeholder: TBD before pre-order opens]
             </p>
             <p>
               <strong className="text-orox-text">Estimated ship date:</strong>{" "}
-              [Placeholder — Batch 1 timeline TBD]
+              [Placeholder: Batch 1 timeline TBD]
             </p>
             <p>
               <strong className="text-orox-text">No spam guarantee:</strong>{" "}

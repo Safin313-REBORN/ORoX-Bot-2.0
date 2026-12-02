@@ -47,7 +47,7 @@ export default function FeaturesPage() {
         All 9 Capabilities
       </Badge>
       <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
-        Every detail of ORoX, interactive.
+        Interactive feature demos
       </h1>
       <p className="mt-3 max-w-2xl text-base text-orox-muted">
         Try out each of ORoX&apos;s 9 core features below—from touch and shake
