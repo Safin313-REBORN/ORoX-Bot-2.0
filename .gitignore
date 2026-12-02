@@ -5,3 +5,4 @@ out
 .data
 test-results
 playwright-report
+.vercel

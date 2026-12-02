@@ -1,58 +1,56 @@
-import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import {
-  EmotionExplorer,
+  DeskWorkbench,
   HeroRobotSection,
   OnlineOfflineSplit,
-  PhoneAppPreview,
 } from "@/components/home/HomeInteractive";
 
-const FEATURES = [
+const CAPABILITIES = [
   {
-    icon: "😊",
-    title: "Living emotions",
-    desc: "Shows many emotion faces triggered by touch, shaking, and movement.",
+    num: "01",
+    title: "Emotion faces via touch, shake, and movement",
+    desc: "Tap, nudge, or pick up ORoX to trigger expressive faces on its screen.",
   },
   {
-    icon: "🖥️",
-    title: '1.3" RGB display',
-    desc: "Crisp, colorful eyes and expressive animations on a bright 1.3-inch screen.",
+    num: "02",
+    title: "1.3-inch RGB display",
+    desc: "Sharp, colorful square screen tuned for readable eyes and desk glances.",
   },
   {
-    icon: "🔊",
-    title: "Plays sounds",
-    desc: "Playful chirps, alerts, and expressive audio feedback.",
+    num: "03",
+    title: "Built-in speaker",
+    desc: "Plays playful chirps, alerts, and spoken phrases.",
   },
   {
-    icon: "🗣️",
-    title: "Speaks your words",
-    desc: "Enter words through the phone app and ORoX speaks them (v1; voice upgrade planned later).",
+    num: "04",
+    title: "Speaks your words (v1)",
+    desc: "Type what you want ORoX to say in the phone app; a full voice upgrade is planned later.",
   },
   {
-    icon: "📳",
+    num: "05",
     title: "Haptic vibration",
-    desc: "Gentle tactile buzzes and purrs when you interact or get reminders.",
+    desc: "Tactile buzzes and gentle purrs reinforce touch reactions and reminders.",
   },
   {
-    icon: "🌤️",
-    title: "Time & weather",
-    desc: "Glanceable clock and weather updates right on your desk.",
+    num: "06",
+    title: "Time and weather",
+    desc: "Glanceable clock and weather updates right beside your keyboard.",
   },
   {
-    icon: "📱",
-    title: "Phone app too",
-    desc: "Works as a companion phone app for messaging, moods, and settings.",
+    num: "07",
+    title: "Works as a phone app too",
+    desc: "Pair with your hardware unit or use the companion app on its own.",
   },
   {
-    icon: "🌐",
-    title: "Online & offline modes",
-    desc: "Stays responsive with local emotions and timers even without Wi-Fi.",
+    num: "08",
+    title: "Online and offline modes",
+    desc: "Keeps running emotions, sensors, haptics, and timers even without Wi-Fi.",
   },
   {
-    icon: "🤝",
-    title: "Personal desk buddy",
-    desc: "Your day-to-day assistant for focus sessions, nudges, and company.",
+    num: "09",
+    title: "Personal desk buddy and daily assistant",
+    desc: "Focus timers, gentle nudges, and company through your workday.",
   },
 ];
 
@@ -73,45 +71,58 @@ export default function HomePage() {
     <div>
       <HeroRobotSection />
 
-      {/* 9-Feature Grid */}
+      {/* Asymmetric 2-Column Capability Ledger */}
       <section id="features" className="mx-auto max-w-[1120px] px-5 py-16">
-        <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
-          Built to be your desk companion
-        </h2>
-        <p className="mt-2 max-w-xl text-orox-muted">
-          Nine core capabilities that make ORoX more than a static gadget.
-        </p>
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div className="lg:sticky lg:top-24">
+            <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
+              Nine capabilities. Built for a real desk.
+            </h2>
+            <p className="mt-3 text-base text-orox-muted leading-relaxed">
+              Every hardware component in ORoX v1 serves a direct daily
+              interaction: visual expression, sound, tactile haptics, and
+              offline reliability.
+            </p>
+          </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <Card key={f.title}>
-              <span className="mb-3 block text-2xl" aria-hidden="true">
-                {f.icon}
-              </span>
-              <CardTitle>{f.title}</CardTitle>
-              <CardDescription className="mt-1.5">{f.desc}</CardDescription>
-            </Card>
-          ))}
+          <div className="min-w-0 divide-y divide-orox-border rounded-xl border border-orox-border bg-orox-card">
+            {CAPABILITIES.map((item) => (
+              <div
+                key={item.num}
+                className="flex flex-col gap-1.5 p-5 sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <span className="font-heading text-xs font-semibold text-orox-accent tabular-nums shrink-0">
+                  {item.num}
+                </span>
+                <div>
+                  <h3 className="font-heading text-base font-semibold text-orox-text">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-orox-muted">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <EmotionExplorer />
+      <DeskWorkbench />
       <OnlineOfflineSplit />
-      <PhoneAppPreview />
 
       {/* Specs Table */}
       <section id="specs" className="mx-auto max-w-[1120px] px-5 py-16">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
-            Specifications
+            Hardware Specifications
           </h2>
-          <Badge variant="placeholder">Hardware v1 · Placeholders marked</Badge>
+          <Badge variant="placeholder">v1 · Placeholders marked</Badge>
         </div>
         <p className="mt-2 text-orox-muted">
-          Core v1 capabilities are locked; placeholder items will be finalized before batch production.
+          Core v1 features are locked; placeholder items will be confirmed
+          before batch production.
         </p>
 
-        <div className="mt-6 overflow-hidden rounded-[20px] border border-orox-border bg-orox-card">
+        <div className="mt-6 overflow-hidden rounded-xl border border-orox-border bg-orox-card">
           <table className="w-full border-collapse text-left text-sm">
             <tbody>
               {SPECS.map((row) => (
@@ -122,7 +133,9 @@ export default function HomePage() {
                   <td className="w-2/5 px-6 py-4 font-medium text-orox-text">
                     {row.label}
                   </td>
-                  <td className="px-6 py-4 text-orox-muted">{row.value}</td>
+                  <td className="px-6 py-4 text-orox-muted tabular-nums">
+                    {row.value}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -132,11 +145,11 @@ export default function HomePage() {
 
       {/* Waitlist CTA */}
       <section id="join" className="mx-auto max-w-[1120px] px-5 py-16">
-        <div className="rounded-[28px] border border-orox-border bg-gradient-to-br from-[#1a2150] to-[#3a1a4a] px-6 py-14 text-center">
-          <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">
+        <div className="rounded-2xl border border-orox-border bg-orox-card px-6 py-14 text-center">
+          <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
             Be the first to meet ORoX
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[#c7ceea]">
+          <p className="mx-auto mt-2 max-w-md text-sm text-orox-muted">
             Join the waitlist for launch updates, early-bird pricing, and batch
             availability.
           </p>

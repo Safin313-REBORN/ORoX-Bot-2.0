@@ -16,26 +16,22 @@ const config: Config = {
           border: "var(--orox-border)",
           text: "var(--orox-text)",
           muted: "var(--orox-muted)",
-          indigo: "#6C7BFF",
-          mint: "#26E0C7",
-          pink: "#FF6BD6",
+          accent: "var(--orox-accent)",
+          "accent-ink": "var(--orox-accent-ink)",
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-      },
-      borderRadius: {
-        card: "20px",
+        sans: ["var(--font-work-sans)", "system-ui", "sans-serif"],
+        heading: ["var(--font-outfit)", "system-ui", "sans-serif"],
       },
       keyframes: {
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-10px)" },
+          "50%": { transform: "translateY(-6px)" },
         },
       },
       animation: {
-        float: "float 4s ease-in-out infinite",
+        float: "float 4.5s ease-in-out infinite",
       },
     },
   },

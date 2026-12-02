@@ -8,7 +8,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "w-full rounded-xl border border-orox-border bg-orox-bg px-4 py-2.5 text-sm text-orox-text placeholder:text-orox-muted/70 transition-colors focus:border-[#26E0C7] focus:outline-none disabled:opacity-50",
+      "w-full rounded-lg border border-orox-border bg-orox-bg px-3.5 py-2.5 text-sm text-orox-text placeholder:text-orox-muted/70 transition-colors focus:border-orox-accent focus:outline-none disabled:opacity-50",
       className
     )}
     {...props}
@@ -23,7 +23,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "w-full rounded-xl border border-orox-border bg-orox-bg px-4 py-3 text-sm text-orox-text placeholder:text-orox-muted/70 transition-colors focus:border-[#26E0C7] focus:outline-none disabled:opacity-50",
+      "w-full rounded-lg border border-orox-border bg-orox-bg px-3.5 py-3 text-sm text-orox-text placeholder:text-orox-muted/70 transition-colors focus:border-orox-accent focus:outline-none disabled:opacity-50",
       className
     )}
     {...props}
@@ -38,7 +38,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      "w-full rounded-xl border border-orox-border bg-orox-bg px-4 py-2.5 text-sm text-orox-text transition-colors focus:border-[#26E0C7] focus:outline-none disabled:opacity-50",
+      "w-full rounded-lg border border-orox-border bg-orox-bg px-3.5 py-2.5 text-sm text-orox-text transition-colors focus:border-orox-accent focus:outline-none disabled:opacity-50",
       className
     )}
     {...props}

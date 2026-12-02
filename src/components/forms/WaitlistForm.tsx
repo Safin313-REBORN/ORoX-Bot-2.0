@@ -72,7 +72,7 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
       <div className="mx-auto mt-6 max-w-md">
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-3 sm:flex-row sm:items-center"
+          className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
         >
           <Input
             type="email"
@@ -81,7 +81,6 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
             placeholder="you@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="rounded-full"
           />
           <Button type="submit" disabled={loading} className="shrink-0">
             {loading ? "Joining..." : "Join waitlist"}
@@ -95,7 +94,7 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
                 ? "text-red-400"
                 : result.type === "duplicate"
                 ? "text-amber-300"
-                : "text-[#26E0C7]"
+                : "text-orox-accent"
             }`}
           >
             {result.message}
@@ -187,12 +186,12 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
       {result && (
         <div
           role="status"
-          className={`rounded-xl border p-3 text-sm ${
+          className={`rounded-lg border p-3 text-sm ${
             result.type === "error"
               ? "border-red-500/40 bg-red-500/10 text-red-300"
               : result.type === "duplicate"
               ? "border-amber-400/40 bg-amber-400/10 text-amber-200"
-              : "border-[#26E0C7]/40 bg-[#26E0C7]/10 text-[#26E0C7]"
+              : "border-orox-accent/40 bg-orox-accent/10 text-orox-accent"
           }`}
         >
           {result.message}

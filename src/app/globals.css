@@ -9,16 +9,18 @@ html.dark {
   --orox-border: #232942;
   --orox-text: #eef1ff;
   --orox-muted: #9aa3c7;
-  --orox-nav-bg: rgba(11, 13, 20, 0.8);
+  --orox-accent: #26e0c7;
+  --orox-accent-ink: #081014;
 }
 
 html.light {
-  --orox-bg: #f6f7fb;
+  --orox-bg: #f4f5f8;
   --orox-card: #ffffff;
-  --orox-border: #dce1f0;
+  --orox-border: #d8dde8;
   --orox-text: #111528;
-  --orox-muted: #525b7a;
-  --orox-nav-bg: rgba(246, 247, 251, 0.85);
+  --orox-muted: #4b5573;
+  --orox-accent: #0f766e;
+  --orox-accent-ink: #ffffff;
 }
 
 @layer base {
@@ -29,7 +31,7 @@ html.light {
   body {
     background-color: var(--orox-bg);
     color: var(--orox-text);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-work-sans), system-ui, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -38,11 +40,12 @@ html.light {
   h2,
   h3,
   h4 {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
-    outline: 2px solid #26e0c7;
+    outline: 2px solid var(--orox-accent);
     outline-offset: 2px;
   }
 }

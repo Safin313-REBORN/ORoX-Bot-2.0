@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Outfit, Work_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const workSans = Work_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-work-sans",
   display: "swap",
 });
 
@@ -23,21 +23,21 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://orox.example.com"
   ),
   title: {
-    default: "ORoX — A tiny desk buddy that actually feels",
+    default: "ORoX | A tiny desk buddy that actually feels",
     template: "%s | ORoX",
   },
   description:
-    "ORoX is a small IoT desk-companion robot with a 1.3-inch RGB display, expressive emotion faces, touch & shake reactions, sound, haptics, time & weather, and online/offline modes.",
+    "ORoX is a small IoT desk-companion robot with a 1.3-inch RGB display, emotion faces triggered by touch and movement, sound, haptics, time and weather, and online/offline modes.",
   openGraph: {
     type: "website",
-    title: "ORoX — A tiny desk buddy that actually feels",
+    title: "ORoX | A tiny desk buddy that actually feels",
     description:
-      "Meet ORoX: an expressive IoT desk companion with a 1.3-inch RGB screen, touch & shake reactions, phone speech, and offline mode.",
+      "An expressive IoT desk companion with a 1.3-inch RGB screen, touch and shake reactions, phone speech, and offline mode.",
     siteName: "ORoX",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ORoX — A tiny desk buddy that actually feels",
+    title: "ORoX | A tiny desk buddy that actually feels",
     description:
       "Expressive IoT desk-companion robot with a 1.3-inch RGB display, haptics, sound, and online/offline modes.",
   },
@@ -63,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
+      className={`${outfit.variable} ${workSans.variable} dark`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">

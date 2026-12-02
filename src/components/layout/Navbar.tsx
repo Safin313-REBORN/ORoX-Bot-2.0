@@ -23,26 +23,23 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-orox-border backdrop-blur-md"
-      style={{ backgroundColor: "var(--orox-nav-bg)" }}
-    >
+    <header className="sticky top-0 z-40 border-b border-orox-border bg-orox-bg">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5">
         <Link
           href="/"
-          className="font-heading text-2xl font-extrabold tracking-tight text-orox-text"
+          className="font-heading text-2xl font-bold tracking-tight text-orox-text"
         >
-          OR<span className="text-[#26E0C7]">o</span>X
+          OR<span className="text-orox-accent">o</span>X
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
                 "text-sm font-medium transition-colors hover:text-orox-text",
-                pathname === link.href ? "text-[#26E0C7]" : "text-orox-muted"
+                pathname === link.href ? "text-orox-accent" : "text-orox-muted"
               )}
             >
               {link.label}
@@ -56,10 +53,10 @@ export function Navbar() {
             onClick={toggleSound}
             aria-label={soundEnabled ? "Mute robot chirps" : "Enable robot chirps"}
             title={soundEnabled ? "Robot chirps on" : "Robot chirps off"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-orox-border bg-orox-card text-orox-muted transition-colors hover:border-[#26E0C7] hover:text-orox-text cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orox-border bg-orox-card text-orox-muted transition-colors hover:border-orox-accent hover:text-orox-text cursor-pointer"
           >
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-[#26E0C7]" />
+              <Volume2 className="h-4 w-4 text-orox-accent" />
             ) : (
               <VolumeX className="h-4 w-4" />
             )}
@@ -69,7 +66,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-orox-border bg-orox-card text-orox-muted transition-colors hover:border-[#6C7BFF] hover:text-orox-text cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orox-border bg-orox-card text-orox-muted transition-colors hover:border-orox-text/40 hover:text-orox-text cursor-pointer"
           >
             {theme === "dark" ? (
               <Sun className="h-4 w-4" />
@@ -87,7 +84,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-orox-border bg-orox-card text-orox-text md:hidden cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orox-border bg-orox-card text-orox-text md:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -96,16 +93,16 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="border-t border-orox-border bg-orox-bg px-5 py-4 md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   pathname === link.href
-                    ? "bg-orox-card text-[#26E0C7]"
+                    ? "bg-orox-card text-orox-accent"
                     : "text-orox-muted hover:bg-orox-card hover:text-orox-text"
                 )}
               >
@@ -113,7 +110,7 @@ export function Navbar() {
               </Link>
             ))}
             <Link href="/waitlist" onClick={() => setMobileOpen(false)}>
-              <Button className="w-full mt-1">Join waitlist</Button>
+              <Button className="w-full mt-2">Join waitlist</Button>
             </Link>
           </nav>
         </div>

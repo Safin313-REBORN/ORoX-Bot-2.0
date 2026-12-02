@@ -177,7 +177,7 @@ export default function FeaturesPage() {
               transition={{ repeat: vibrating ? 4 : 0, duration: 0.1 }}
               className="rounded-xl border border-orox-border bg-orox-bg px-4 py-2 text-xs text-orox-muted"
             >
-              {vibrating ? "📳 Bzzz... haptic pulse!" : "Haptic motor idle"}
+              {vibrating ? "Haptic pulse active" : "Haptic motor idle"}
             </motion.div>
             <Button
               size="sm"
@@ -206,7 +206,7 @@ export default function FeaturesPage() {
               10:42
             </div>
             <div className="mt-1 text-xs text-orox-muted">
-              ☀️ 24°C · Clear Desk Weather
+              24°C · Clear Desk Weather
             </div>
           </div>
         </Card>

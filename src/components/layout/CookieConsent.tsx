@@ -24,13 +24,13 @@ export function CookieConsent() {
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-[20px] border border-orox-border bg-orox-card/95 p-4 shadow-2xl backdrop-blur-md sm:left-auto sm:right-6"
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-xl border border-orox-border bg-orox-card p-4 shadow-lg sm:left-auto sm:right-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-orox-muted">
-          We use essential cookies to keep ORoX working and optional analytics
+          We use essential storage for theme preferences and optional analytics
           if you allow them.{" "}
-          <Link href="/cookies" className="text-[#26E0C7] underline">
+          <Link href="/cookies" className="text-orox-accent underline">
             Cookie notice
           </Link>
         </p>

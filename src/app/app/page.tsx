@@ -45,12 +45,12 @@ export default function AppPage() {
 
       {/* Store Badges */}
       <div className="mt-7 flex flex-wrap gap-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-orox-border bg-orox-card px-5 py-2.5 text-sm text-orox-muted">
-          <span> App Store</span>
+        <div className="inline-flex items-center gap-2 rounded-lg border border-orox-border bg-orox-card px-4 py-2.5 text-sm text-orox-muted">
+          <span>iOS App Store</span>
           <Badge variant="placeholder">Coming soon</Badge>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-orox-border bg-orox-card px-5 py-2.5 text-sm text-orox-muted">
-          <span>▶ Google Play</span>
+        <div className="inline-flex items-center gap-2 rounded-lg border border-orox-border bg-orox-card px-4 py-2.5 text-sm text-orox-muted">
+          <span>Google Play</span>
           <Badge variant="placeholder">Coming soon</Badge>
         </div>
       </div>
@@ -61,19 +61,19 @@ export default function AppPage() {
           {
             title: "Speak Screen",
             time: "10:42",
-            highlight: "🗣️ “Good morning! Ready to focus?”",
+            highlight: "“Good morning! Ready to focus?”",
             sub: "Sent to ORoX speaker",
           },
           {
             title: "Mood Studio",
             time: "10:43",
-            highlight: "😍 Current Mood: Love",
+            highlight: "Current Mood: Love",
             sub: "1.3\" RGB screen synced",
           },
           {
             title: "Daily Assistant",
             time: "10:45",
-            highlight: "⏰ Focus Session · 25:00",
+            highlight: "Focus Session · 25:00",
             sub: "Haptic nudge enabled",
           },
         ].map((screen) => (
