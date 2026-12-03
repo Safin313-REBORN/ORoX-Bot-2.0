@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function WaitlistPage() {
   return (
-    <div className="mx-auto max-w-[1120px] px-5 py-14">
+    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
       <div className="grid gap-10 md:grid-cols-2 md:items-start">
         <div>
           <Badge variant="mint" className="mb-3">

@@ -23,6 +23,7 @@ export const waitlistSchema = z.object({
   useCase: z
     .enum(["desk-buddy", "focus-timer", "gift", "developer", "other", ""])
     .optional(),
+  website: z.string().max(0).optional(),
 });
 
 export type WaitlistInput = z.infer<typeof waitlistSchema>;
@@ -49,6 +50,7 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Message must be at least 10 characters")
     .max(2000, "Message is too long"),
+  website: z.string().max(0).optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

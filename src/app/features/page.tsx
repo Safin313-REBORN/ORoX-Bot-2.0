@@ -42,7 +42,7 @@ export default function FeaturesPage() {
   const secs = String(focusSec % 60).padStart(2, "0");
 
   return (
-    <div className="mx-auto max-w-[1120px] px-5 py-14">
+    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
       <Badge variant="mint" className="mb-3">
         All 9 Capabilities
       </Badge>
@@ -151,7 +151,7 @@ export default function FeaturesPage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => playMoodChirp("grumpy")}
+              onClick={() => playMoodChirp("angry")}
             >
               Grumpy buzz
             </Button>

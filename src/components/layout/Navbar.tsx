@@ -3,118 +3,122 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useAppContext } from "@/components/providers/AppProviders";
-import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
-const NAV_LINKS = [
-  { href: "/features", label: "Features" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/app", label: "App" },
+const LINKS = [
+  { href: "/#story", label: "Experience" },
+  { href: "/#features", label: "Features" },
+  { href: "/#speak", label: "Speak" },
+  { href: "/#specs", label: "Specs" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Updates" },
-  { href: "/faq", label: "FAQ" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
-  const { theme, toggleTheme, soundEnabled, toggleSound } = useAppContext();
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-orox-border bg-orox-bg">
-      <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5">
+    <>
+      <nav
+        aria-label="Primary navigation"
+        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center gap-4 md:gap-[34px] py-[10px] pr-[12px] pl-[24px] rounded-full bg-[#17171acc] backdrop-blur-[18px] border border-[rgba(255,255,255,0.09)] max-w-[calc(100vw-24px)]"
+      >
         <Link
           href="/"
-          className="font-heading text-2xl font-bold tracking-tight text-orox-text"
+          className="font-semibold tracking-[-0.03em] text-[18px] text-[#F3F3F0] shrink-0"
         >
-          OR<span className="text-orox-accent">o</span>X
+          OR<i className="not-italic text-[#FF5B2E]">o</i>X
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "text-sm font-medium transition-colors hover:text-orox-text",
-                pathname === link.href ? "text-orox-accent" : "text-orox-muted"
-              )}
-            >
-              {link.label}
-            </Link>
+        <ul className="hidden md:flex items-center gap-[26px] list-none text-[14px] text-[#8B8B92]">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className={`transition-colors hover:text-[#F3F3F0] ${
+                  pathname === l.href ? "text-[#F3F3F0]" : ""
+                }`}
+              >
+                {l.label}
+              </Link>
+            </li>
           ))}
-        </nav>
+        </ul>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label={soundEnabled ? "Mute robot chirps" : "Enable robot chirps"}
-            title={soundEnabled ? "Robot chirps on" : "Robot chirps off"}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orox-border bg-orox-card text-orox-muted transition-colors hover:border-orox-accent hover:text-orox-text cursor-pointer"
+          <Link
+            href="/waitlist"
+            className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap"
           >
-            {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-orox-accent" />
-            ) : (
-              <VolumeX className="h-4 w-4" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orox-border bg-orox-card text-orox-muted transition-colors hover:border-orox-text/40 hover:text-orox-text cursor-pointer"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
-          </button>
-
-          <Link href="/waitlist" className="hidden sm:inline-flex">
-            <Button size="sm">Join waitlist</Button>
+            Join waitlist
           </Link>
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-orox-border bg-orox-card text-orox-text md:hidden cursor-pointer"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(255,255,255,0.09)] text-[#F3F3F0]"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
-      </div>
+      </nav>
 
-      {mobileOpen && (
-        <div className="border-t border-orox-border bg-orox-bg px-5 py-4 md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  pathname === link.href
-                    ? "bg-orox-card text-orox-accent"
-                    : "text-orox-muted hover:bg-orox-card hover:text-orox-text"
-                )}
-              >
-                {link.label}
-              </Link>
+      {open && (
+        <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-[rgba(255,255,255,0.09)] bg-[#121214] p-5 md:hidden">
+          <ul className="flex flex-col gap-3 text-sm text-[#8B8B92]">
+            {LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-1.5 text-[#F3F3F0]"
+                >
+                  {l.label}
+                </Link>
+              </li>
             ))}
-            <Link href="/waitlist" onClick={() => setMobileOpen(false)}>
-              <Button className="w-full mt-2">Join waitlist</Button>
-            </Link>
-          </nav>
+            <li>
+              <Link
+                href="/features"
+                onClick={() => setOpen(false)}
+                className="block py-1.5"
+              >
+                Feature Demos
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/how-it-works"
+                onClick={() => setOpen(false)}
+                className="block py-1.5"
+              >
+                How it works
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/app"
+                onClick={() => setOpen(false)}
+                className="block py-1.5"
+              >
+                Phone App
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/faq"
+                onClick={() => setOpen(false)}
+                className="block py-1.5"
+              >
+                FAQ
+              </Link>
+            </li>
+          </ul>
         </div>
       )}
-    </header>
+    </>
   );
 }

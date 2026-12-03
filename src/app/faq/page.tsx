@@ -51,7 +51,7 @@ const FAQ_ITEMS: AccordionItemData[] = [
 
 export default function FaqPage() {
   return (
-    <div className="mx-auto max-w-[820px] px-5 py-14">
+    <div className="mx-auto max-w-[820px] px-5 pt-28 pb-16">
       <Badge variant="mint" className="mb-3">
         FAQ
       </Badge>

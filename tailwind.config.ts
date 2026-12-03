@@ -11,27 +11,20 @@ const config: Config = {
     extend: {
       colors: {
         orox: {
-          bg: "var(--orox-bg)",
-          card: "var(--orox-card)",
-          border: "var(--orox-border)",
-          text: "var(--orox-text)",
-          muted: "var(--orox-muted)",
-          accent: "var(--orox-accent)",
-          "accent-ink": "var(--orox-accent-ink)",
+          bg: "#0A0A0B",
+          card: "#121214",
+          border: "rgba(255,255,255,0.09)",
+          text: "#F3F3F0",
+          muted: "#8B8B92",
+          accent: "#FF5B2E",
+          "accent-ink": "#FFFFFF",
+          eye: "#F6EFD9",
         },
       },
       fontFamily: {
-        sans: ["var(--font-work-sans)", "system-ui", "sans-serif"],
-        heading: ["var(--font-outfit)", "system-ui", "sans-serif"],
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-6px)" },
-        },
-      },
-      animation: {
-        float: "float 4.5s ease-in-out infinite",
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        heading: ["var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
     },
   },

@@ -4,19 +4,19 @@ export type RobotMood =
   | "love"
   | "sleepy"
   | "dizzy"
-  | "grumpy";
+  | "angry"
+  | "wink"
+  | "talk";
 
-const MOOD_FREQS: Record<RobotMood, [number, number]> = {
-  idle: [520, 580],
-  happy: [587, 880],
-  love: [659, 987],
-  sleepy: [392, 294],
-  dizzy: [440, 330],
-  grumpy: [240, 180],
-};
+let sharedCtx: AudioContext | null = null;
 
-export function playMoodChirp(mood: RobotMood): void {
-  if (typeof window === "undefined") return;
+export function chirp(
+  freq = 600,
+  duration = 0.12,
+  type: OscillatorType = "sine",
+  enabled = true
+): void {
+  if (!enabled || typeof window === "undefined") return;
   const AudioCtx =
     window.AudioContext ||
     (window as unknown as { webkitAudioContext?: typeof AudioContext })
@@ -24,27 +24,55 @@ export function playMoodChirp(mood: RobotMood): void {
   if (!AudioCtx) return;
 
   try {
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const [f1, f2] = MOOD_FREQS[mood];
+    sharedCtx = sharedCtx || new AudioCtx();
+    if (sharedCtx.state === "suspended") {
+      sharedCtx.resume().catch(() => {});
+    }
+    const osc = sharedCtx.createOscillator();
+    const gain = sharedCtx.createGain();
+    const now = sharedCtx.currentTime;
 
-    osc.type = mood === "grumpy" ? "triangle" : "sine";
-    osc.frequency.setValueAtTime(f1, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + 0.14);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 1.6, now + duration);
 
-    gain.gain.setValueAtTime(0.001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration + 0.05);
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sharedCtx.destination);
     osc.start();
-    osc.stop(ctx.currentTime + 0.19);
-    setTimeout(() => {
-      ctx.close().catch(() => {});
-    }, 250);
+    osc.stop(now + duration + 0.06);
   } catch {
-    // Ignore audio context blocks when user hasn't interacted yet
+    // Ignore audio context blocks before user gesture
+  }
+}
+
+export function playMoodChirp(mood: RobotMood, enabled = true): void {
+  const freqMap: Record<RobotMood, number> = {
+    idle: 500,
+    happy: 700,
+    love: 300,
+    sleepy: 180,
+    dizzy: 200,
+    angry: 240,
+    wink: 620,
+    talk: 550,
+  };
+  const typeMap: Partial<Record<RobotMood, OscillatorType>> = {
+    love: "triangle",
+    dizzy: "sawtooth",
+    angry: "triangle",
+  };
+  chirp(freqMap[mood] ?? 600, 0.14, typeMap[mood] ?? "sine", enabled);
+}
+
+export function buzz(pattern: number | number[]): void {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+    try {
+      navigator.vibrate(pattern);
+    } catch {
+      // Ignore unsupported vibrate
+    }
   }
 }

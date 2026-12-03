@@ -31,7 +31,7 @@ const APP_FEATURES = [
 
 export default function AppPage() {
   return (
-    <div className="mx-auto max-w-[1120px] px-5 py-14">
+    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
       <Badge variant="pink" className="mb-3">
         ORoX Companion App
       </Badge>

@@ -1,0 +1,1024 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { Robot, type RobotMood, type RobotView } from "@/components/robot/Robot";
+import { useRobotStore } from "@/store/robotStore";
+import { buzz, chirp } from "@/lib/sound";
+
+const MOOD_BUTTONS: Array<{ id: RobotMood; label: string }> = [
+  { id: "idle", label: "Idle" },
+  { id: "happy", label: "Happy" },
+  { id: "love", label: "Purr" },
+  { id: "sleepy", label: "Sleepy" },
+  { id: "dizzy", label: "Dizzy" },
+  { id: "angry", label: "Grumpy" },
+  { id: "wink", label: "Wink" },
+];
+
+const VIEW_BUTTONS: Array<{ id: RobotView; label: string }> = [
+  { id: "face", label: "Face" },
+  { id: "clock", label: "Clock" },
+  { id: "weather", label: "Weather" },
+];
+
+const STORY_STEPS = [
+  {
+    num: "01 · Touch",
+    title: "A tap lights it up.",
+    desc: "Every touch gets a reaction. No two moods feel the same.",
+    mood: "happy" as RobotMood,
+    anim: "bump",
+  },
+  {
+    num: "02 · Hold",
+    title: "Hold it. It purrs.",
+    desc: "Soft haptic vibration you can feel in your palm.",
+    mood: "love" as RobotMood,
+    anim: "purr",
+  },
+  {
+    num: "03 · Shake",
+    title: "Shake it. It spins.",
+    desc: "Motion sensing turns movement into emotion.",
+    mood: "dizzy" as RobotMood,
+    anim: "wob",
+  },
+  {
+    num: "04 · Rest",
+    title: "Ignore it. It sleeps.",
+    desc: "Leave it alone and it drifts off, until you are back.",
+    mood: "sleepy" as RobotMood,
+    anim: "",
+  },
+];
+
+const BENTO_MODES = {
+  on: ["Live weather", "Phone speech", "Updates"],
+  off: ["All emotions", "Clock and timers", "Touch and vibration"],
+};
+
+export function HomeV4() {
+  const { mood, view, sound, setMood, setView, toggleSound } = useRobotStore();
+
+  // 9s idle -> sleepy timer
+  const idleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wake = React.useCallback(() => {
+    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    idleTimerRef.current = setTimeout(() => {
+      setMood("sleepy");
+    }, 9000);
+  }, [setMood]);
+
+  React.useEffect(() => {
+    wake();
+    return () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    };
+  }, [wake]);
+
+  // Mobile devicemotion > 28 -> dizzy
+  React.useEffect(() => {
+    const onMotion = (e: DeviceMotionEvent) => {
+      const a = e.accelerationIncludingGravity;
+      if (!a) return;
+      if (Math.hypot(a.x || 0, a.y || 0, a.z || 0) > 28) {
+        setMood("dizzy");
+        setTimeout(() => setMood("idle"), 2400);
+      }
+    };
+    window.addEventListener("devicemotion", onMotion);
+    return () => window.removeEventListener("devicemotion", onMotion);
+  }, [setMood]);
+
+  // Hero spotlight
+  const heroRef = React.useRef<HTMLElement>(null);
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  // Scroll progress, marquee, and pinned story
+  const pgRef = React.useRef<HTMLDivElement>(null);
+  const mq1Ref = React.useRef<HTMLDivElement>(null);
+  const mq2Ref = React.useRef<HTMLDivElement>(null);
+  const storyRef = React.useRef<HTMLElement>(null);
+  const barRef = React.useRef<HTMLDivElement>(null);
+  const storyBodyRef = React.useRef<HTMLDivElement>(null);
+  const [storyIndex, setStoryIndex] = React.useState(0);
+  const lastStoryIndexRef = React.useRef(-1);
+
+  React.useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      if (pgRef.current) {
+        pgRef.current.style.transform = `scaleX(${y / maxScroll})`;
+      }
+      if (!reduce) {
+        if (mq1Ref.current) {
+          mq1Ref.current.style.transform = `translateX(${-y * 0.35}px)`;
+        }
+        if (mq2Ref.current) {
+          mq2Ref.current.style.transform = `translateX(${-1700 + y * 0.35}px)`;
+        }
+      }
+      const story = storyRef.current;
+      if (story) {
+        const p = Math.max(
+          0,
+          Math.min(
+            0.999,
+            (y - story.offsetTop) / (story.offsetHeight - window.innerHeight)
+          )
+        );
+        const idx = Math.floor(p * 4);
+        if (barRef.current) barRef.current.style.height = `${p * 100}%`;
+        if (storyBodyRef.current) {
+          storyBodyRef.current.style.setProperty("--sr", `${(p - 0.5) * 14}deg`);
+        }
+        if (idx !== lastStoryIndexRef.current) {
+          lastStoryIndexRef.current = idx;
+          setStoryIndex(idx);
+          chirp([700, 300, 200, 150][idx], 0.2, "sine", sound);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [sound]);
+
+  // IntersectionObserver for .rv fade-ups
+  React.useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            el.classList.add("in");
+            io.unobserve(el);
+            if (el.classList.contains("bento-tile")) {
+              const delay = parseFloat(el.style.getPropertyValue("--d") || "0");
+              setTimeout(() => {
+                el.classList.remove("rv", "in");
+                el.classList.add("in-done");
+              }, 1300 + delay * 1000);
+            }
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // Bento live demos
+  const [bentoMood, setBentoMood] = React.useState<RobotMood>("happy");
+  React.useEffect(() => {
+    const list: RobotMood[] = [
+      "happy",
+      "love",
+      "dizzy",
+      "sleepy",
+      "angry",
+      "wink",
+    ];
+    let i = 0;
+    const t = setInterval(() => {
+      i = (i + 1) % list.length;
+      setBentoMood(list[i]);
+    }, 1500);
+    return () => clearInterval(t);
+  }, []);
+
+  const [typedQuote, setTypedQuote] = React.useState("");
+  React.useEffect(() => {
+    const full = "“Hello team, we start in five minutes.”";
+    let i = 0;
+    const t = setInterval(() => {
+      i = (i + 1) % (full.length + 14);
+      setTypedQuote(full.slice(0, i));
+    }, 90);
+    return () => clearInterval(t);
+  }, []);
+
+  const [bentoView, setBentoView] = React.useState<RobotView>("clock");
+  React.useEffect(() => {
+    let n = 0;
+    const t = setInterval(() => {
+      n += 1;
+      setBentoView(n % 2 === 0 ? "clock" : "weather");
+    }, 2200);
+    return () => clearInterval(t);
+  }, []);
+
+  const [bentoMode, setBentoMode] = React.useState<"on" | "off">("on");
+
+  // Tile spotlight + tilt
+  const handleTilePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty("--x", `${e.clientX - r.left}px`);
+    el.style.setProperty("--y", `${e.clientY - r.top}px`);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches && !reduce;
+    if (fine && el.classList.contains("in-done")) {
+      el.style.transform = `perspective(900px) rotateX(${-py * 5}deg) rotateY(${
+        px * 5
+      }deg)`;
+    }
+  };
+  const handleTilePointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.transform = "";
+  };
+
+  // Speak section
+  const [speakInput, setSpeakInput] = React.useState(
+    "Meeting starts in five minutes."
+  );
+  const [speakMood, setSpeakMood] = React.useState<RobotMood>("idle");
+
+  const handleSpeakSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const t = speakInput.trim();
+    if (!t) return;
+    setSpeakMood("talk");
+    const done = () => setSpeakMood("happy");
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      const u = new SpeechSynthesisUtterance(t);
+      u.onend = done;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } else {
+      setTimeout(done, t.length * 70);
+    }
+    setTimeout(() => {
+      setSpeakMood((prev) => (prev === "happy" ? "idle" : prev));
+    }, t.length * 90 + 2500);
+    buzz(30);
+  };
+
+  // Waitlist form (inline in #join)
+  const [waitlistEmail, setWaitlistEmail] = React.useState("");
+  const [honeypot, setHoneypot] = React.useState("");
+  const [waitlistMsg, setWaitlistMsg] = React.useState<string | null>(null);
+  const [waitlistBusy, setWaitlistBusy] = React.useState(false);
+
+  const handleWaitlistSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setWaitlistBusy(true);
+    setWaitlistMsg(null);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: waitlistEmail, website: honeypot }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setWaitlistMsg(data.error || "Please enter a valid email.");
+      } else {
+        setWaitlistMsg(data.message || "Thank you. ORoX says hi.");
+        if (data.status === "created") setWaitlistEmail("");
+      }
+    } catch {
+      setWaitlistMsg("Network error. Please try again.");
+    } finally {
+      setWaitlistBusy(false);
+    }
+  };
+
+  const activeStep = STORY_STEPS[storyIndex] ?? STORY_STEPS[0];
+
+  return (
+    <>
+      {/* 2px orange scroll progress bar */}
+      <div
+        ref={pgRef}
+        id="pg"
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-[#FF5B2E] origin-left scale-x-0 z-[60]"
+      />
+
+      {/* HERO */}
+      <header
+        ref={heroRef}
+        id="hero"
+        onPointerMove={handleHeroPointerMove}
+        className="relative min-h-screen grid items-center pt-[120px] pb-[60px] overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(620px circle at var(--mx, 70%) var(--my, 40%), rgba(255,255,255,0.055), transparent 60%)",
+          }}
+        />
+        <div className="mx-auto max-w-[1200px] w-full px-[28px] grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-[40px] items-center relative">
+          <div id="hl">
+            <p
+              className="mono fi mb-[22px]"
+              style={{ "--d": "0.5s" } as React.CSSProperties}
+            >
+              Desk companion · Version 1
+            </p>
+            <h1 className="text-[clamp(50px,8.4vw,116px)] font-medium tracking-[-0.055em] leading-[0.93]">
+              <span className="wd">
+                <i style={{ "--d": "0.7s" } as React.CSSProperties}>Your</i>
+              </span>{" "}
+              <span className="wd">
+                <i style={{ "--d": "0.78s" } as React.CSSProperties}>desk,</i>
+              </span>
+              <br />
+              <span className="wd text-[#55555c]">
+                <i style={{ "--d": "0.9s" } as React.CSSProperties}>alive.</i>
+              </span>
+            </h1>
+
+            <p
+              className="fi my-[30px] mb-[36px] max-w-[440px] text-[#8B8B92] text-[18px] font-light"
+              style={{ "--d": "1.1s" } as React.CSSProperties}
+            >
+              ORoX reacts to touch, shakes and movement with expressive faces.
+              It tells the time and weather, speaks for you and keeps you
+              company, online or offline.
+            </p>
+
+            <div
+              className="fi flex gap-[12px] flex-wrap"
+              style={{ "--d": "1.25s" } as React.CSSProperties}
+            >
+              <a
+                href="#join"
+                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
+              >
+                Get early access
+              </a>
+              <a
+                href="#story"
+                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full border border-[rgba(255,255,255,0.09)] text-[#F3F3F0] font-medium text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
+              >
+                See it react
+              </a>
+            </div>
+          </div>
+
+          <div className="grid justify-items-center select-none relative">
+            <div className="relative grid place-items-center w-full">
+              {/* Orbit ring */}
+              <div
+                aria-hidden="true"
+                className="orbit-ring hidden lg:block absolute w-[min(560px,118%)] aspect-square border border-dashed border-[rgba(255,255,255,0.12)] rounded-full pointer-events-none"
+              >
+                <div className="absolute inset-[12%] border border-[rgba(255,255,255,0.05)] rounded-full" />
+                <b
+                  className="absolute inset-0"
+                  style={{ transform: "rotate(20deg)" }}
+                >
+                  <span
+                    className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
+                    style={{ "--a": "20deg" } as React.CSSProperties}
+                  >
+                    08:30
+                  </span>
+                </b>
+                <b
+                  className="absolute inset-0"
+                  style={{ transform: "rotate(140deg)" }}
+                >
+                  <span
+                    className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
+                    style={{ "--a": "140deg" } as React.CSSProperties}
+                  >
+                    28° Sunny
+                  </span>
+                </b>
+                <b
+                  className="absolute inset-0"
+                  style={{ transform: "rotate(250deg)" }}
+                >
+                  <span
+                    className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
+                    style={{ "--a": "250deg" } as React.CSSProperties}
+                  >
+                    ♪ chirp
+                  </span>
+                </b>
+              </div>
+
+              <div id="hero-robot-drop">
+                <Robot
+                  mood={mood}
+                  view={view}
+                  size="lg"
+                  interactive
+                  soundEnabled={sound}
+                  dataCursor="Poke"
+                  onMoodChange={(m) => {
+                    setMood(m);
+                    wake();
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Segmented control bar */}
+            <div
+              className="fi mt-[56px] flex flex-wrap justify-center gap-[6px] p-[6px] rounded-[20px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)] max-w-[440px]"
+              style={{ "--d": "1.5s" } as React.CSSProperties}
+            >
+              {MOOD_BUTTONS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    setMood(m.id);
+                    wake();
+                    chirp(400 + Math.random() * 400, 0.12, "sine", sound);
+                  }}
+                  className={`px-[12px] py-[7px] rounded-[12px] text-[13px] transition-colors cursor-pointer ${
+                    mood === m.id
+                      ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                      : "text-[#8B8B92] hover:text-[#F3F3F0]"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+              <i className="w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[4px]" />
+              {VIEW_BUTTONS.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => {
+                    setView(v.id);
+                    chirp(500, 0.12, "sine", sound);
+                  }}
+                  className={`px-[12px] py-[7px] rounded-[12px] text-[13px] transition-colors cursor-pointer ${
+                    view === v.id
+                      ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                      : "text-[#8B8B92] hover:text-[#F3F3F0]"
+                  }`}
+                >
+                  {v.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  toggleSound();
+                  chirp(500, 0.12, "sine", !sound);
+                }}
+                className="px-[12px] py-[7px] rounded-[12px] text-[13px] text-[#8B8B92] hover:text-[#F3F3F0] cursor-pointer"
+              >
+                {sound ? "Sound on" : "Sound off"}
+              </button>
+            </div>
+
+            <p
+              className="mono fi mt-[16px]"
+              style={{ "--d": "1.6s" } as React.CSSProperties}
+            >
+              Tap · hold · drag &amp; shake the robot
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {/* MARQUEE */}
+      <div className="overflow-hidden py-[30px] grid gap-[6px]" aria-hidden="true">
+        <div
+          ref={mq1Ref}
+          className="whitespace-nowrap text-[clamp(60px,9vw,130px)] font-semibold tracking-[-0.05em] leading-none text-transparent will-change-transform"
+          style={{ WebkitTextStroke: "1px rgba(255,255,255,0.19)" }}
+        >
+          Touch<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Shake<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Speak<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Buzz<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Glow<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Touch<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Shake<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Speak<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Buzz<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
+          Glow
+        </div>
+        <div
+          ref={mq2Ref}
+          className="whitespace-nowrap text-[clamp(60px,9vw,130px)] font-semibold tracking-[-0.05em] leading-none text-[#F3F3F0] will-change-transform"
+        >
+          Play<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Remind<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Online<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Offline<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Play<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Remind<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Online<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Offline<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Play<b className="text-[#FF5B2E] font-normal mx-[0.3em]">●</b>
+          Remind
+        </div>
+      </div>
+
+      {/* PINNED STORY (420vh) */}
+      <section ref={storyRef} id="story" className="relative h-[420vh]">
+        <div className="sticky top-0 h-screen grid items-center">
+          <div className="mx-auto max-w-[1200px] w-full px-[28px] grid grid-cols-1 lg:grid-cols-2 gap-[20px] lg:gap-[60px] items-center">
+            <div className="relative pl-[30px] order-2 lg:order-1">
+              <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-[rgba(255,255,255,0.09)]" />
+              <div
+                ref={barRef}
+                className="absolute left-0 top-0 w-[1px] bg-[#FF5B2E] h-0"
+              />
+              {STORY_STEPS.map((step, i) => (
+                <div
+                  key={step.num}
+                  className={`py-[14px] lg:py-[18px] transition-all duration-500 ${
+                    storyIndex === i
+                      ? "opacity-100 translate-x-0"
+                      : "hidden lg:block opacity-25 -translate-x-2"
+                  }`}
+                >
+                  <span className="mono">{step.num}</span>
+                  <h3 className="text-[36px] lg:text-[clamp(34px,4.6vw,60px)] font-medium tracking-[-0.045em] leading-none my-[8px]">
+                    {step.title}
+                  </h3>
+                  <p className="text-[#8B8B92] max-w-[360px]">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid justify-items-center order-1 lg:order-2">
+              <Robot
+                mood={activeStep.mood}
+                size="lg"
+                className={`!w-[230px] lg:!w-[min(420px,70vw)] ${activeStep.anim}`}
+                bodyRef={storyBodyRef}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9-TILE BENTO GRID */}
+      <section id="features" className="py-[130px]">
+        <div className="mx-auto max-w-[1200px] px-[28px]">
+          <p className="mono rv">Nine things in one</p>
+          <h2 className="rv text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+            Small body.
+            <br />
+            Big personality.
+          </h2>
+          <p className="rv text-[#8B8B92] max-w-[460px] font-light text-[18px]">
+            Hover and tap the tiles. Everything here is live.
+          </p>
+
+          <div className="mt-[56px] grid grid-cols-2 lg:grid-cols-4 auto-rows-[240px] gap-[14px]">
+            {/* 01 Living emotions */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv col-span-2 lg:col-span-2 lg:row-span-2"
+              style={{ "--d": "0s" } as React.CSSProperties}
+            >
+              <span className="mono">01</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <Robot mood={bentoMood} size="sm" showBody={false} />
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Living emotions
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Touch, shake and movement trigger dozens of faces.
+                </p>
+              </div>
+            </div>
+
+            {/* 02 1.3" RGB display */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv"
+              style={{ "--d": "0.07s" } as React.CSSProperties}
+            >
+              <span className="mono">02</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <div
+                  className="w-full h-[56px] rounded-[12px]"
+                  style={{
+                    background:
+                      "linear-gradient(90deg,#f3f3f0 0 14%,#ff5b2e 0 28%,#ffd23f 0 42%,#2fd27a 0 57%,#3a5bff 0 71%,#a64bff 0 85%,#ff4b9a 0)",
+                    animation: "hueBar 8s linear infinite",
+                  }}
+                />
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  1.3″ RGB display
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Vivid colour, tiny footprint.
+                </p>
+              </div>
+            </div>
+
+            {/* 03 Sound */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv"
+              style={{ "--d": "0.14s" } as React.CSSProperties}
+            >
+              <span className="mono">03</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <div className="flex items-center gap-[4px] h-[70px]">
+                  {Array.from({ length: 18 }, (_, i) => (
+                    <i
+                      key={i}
+                      className="w-[5px] h-[8px] bg-[#F3F3F0] rounded-[9px]"
+                      style={{
+                        animation: `waveBar ${0.6 + (i % 5) * 0.12}s ease-in-out ${
+                          i * 0.07
+                        }s infinite alternate`,
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Sound
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Chirps, tones and a voice.
+                </p>
+              </div>
+            </div>
+
+            {/* 04 Speaks for you */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv col-span-2 lg:col-span-2"
+              style={{ "--d": "0.21s" } as React.CSSProperties}
+            >
+              <span className="mono">04</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <div className="text-[22px] sm:text-[24px] font-medium tracking-[-0.03em] leading-[1.15]">
+                  {typedQuote}
+                  <span className="text-[#FF5B2E] animate-pulse">|</span>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Speaks for you
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Type on your phone. ORoX says it.
+                </p>
+              </div>
+            </div>
+
+            {/* 05 Vibration */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv"
+              style={{ "--d": "0.28s" } as React.CSSProperties}
+            >
+              <span className="mono">05</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <div className="relative w-[90px] h-[90px]">
+                  <i
+                    className="absolute inset-0 border-[1.5px] border-[#FF5B2E] rounded-full"
+                    style={{ animation: "pulseRing 1.6s infinite" }}
+                  />
+                  <i
+                    className="absolute inset-0 border-[1.5px] border-[#FF5B2E] rounded-full"
+                    style={{ animation: "pulseRing 1.6s 0.5s infinite" }}
+                  />
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Vibration
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  A purr, a nudge, a reminder.
+                </p>
+              </div>
+            </div>
+
+            {/* 06 Time and weather */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv"
+              style={{ "--d": "0.35s" } as React.CSSProperties}
+            >
+              <span className="mono">06</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <Robot
+                  view={bentoView}
+                  size="sm"
+                  showBody={false}
+                  className="!w-[104px]"
+                />
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Time and weather
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">Always glanceable.</p>
+              </div>
+            </div>
+
+            {/* 07 Phone app */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv lg:row-span-2"
+              style={{ "--d": "0.42s" } as React.CSSProperties}
+            >
+              <span className="mono">07</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2">
+                <div className="w-[150px] border-[5px] border-[#2a2a2e] rounded-[26px] py-[16px] px-[10px] bg-[#0c0c0e] grid gap-[7px] text-[11px]">
+                  <div className="bg-[#1b1b1e] rounded-[9px] py-[8px] px-[10px] flex justify-between items-center">
+                    <span>Mood</span>
+                    <b>Happy</b>
+                  </div>
+                  <div className="bg-[#1b1b1e] rounded-[9px] py-[8px] px-[10px] flex justify-between items-center">
+                    <span>Speak</span>
+                    <u className="w-[26px] h-[14px] bg-[#FF5B2E] rounded-full relative block after:content-[''] after:absolute after:right-[2px] after:top-[2px] after:w-[10px] after:h-[10px] after:rounded-full after:bg-white" />
+                  </div>
+                  <div className="bg-[#1b1b1e] rounded-[9px] py-[8px] px-[10px] flex justify-between items-center">
+                    <span>Focus</span>
+                    <b>25:00</b>
+                  </div>
+                  <div className="bg-[#1b1b1e] rounded-[9px] py-[8px] px-[10px] flex justify-between items-center">
+                    <span>Sync</span>
+                    <u className="w-[26px] h-[14px] bg-[#FF5B2E] rounded-full relative block after:content-[''] after:absolute after:right-[2px] after:top-[2px] after:w-[10px] after:h-[10px] after:rounded-full after:bg-white" />
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Phone app
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Control it from your pocket.
+                </p>
+              </div>
+            </div>
+
+            {/* 08 Online and offline */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv lg:row-span-2"
+              style={{ "--d": "0.49s" } as React.CSSProperties}
+            >
+              <span className="mono">08</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2 w-full">
+                <div className="w-full">
+                  <div className="flex bg-[#1b1b1e] rounded-full p-[3px] mb-[12px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBentoMode("on");
+                        chirp(700, 0.12, "sine", sound);
+                      }}
+                      className={`flex-1 py-[8px] px-[14px] rounded-full text-[13px] transition-colors cursor-pointer ${
+                        bentoMode === "on"
+                          ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                          : "text-[#8B8B92]"
+                      }`}
+                    >
+                      Online
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBentoMode("off");
+                        chirp(400, 0.12, "sine", sound);
+                      }}
+                      className={`flex-1 py-[8px] px-[14px] rounded-full text-[13px] transition-colors cursor-pointer ${
+                        bentoMode === "off"
+                          ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                          : "text-[#8B8B92]"
+                      }`}
+                    >
+                      Offline
+                    </button>
+                  </div>
+                  <ul className="grid gap-[6px] text-[13px] w-full list-none">
+                    {BENTO_MODES[bentoMode].map((item, idx) => (
+                      <li
+                        key={`${bentoMode}-${item}`}
+                        className="bg-[#1b1b1e] py-[9px] px-[14px] rounded-[10px]"
+                        style={{
+                          animation: `slideUpItem 0.4s ${idx * 0.1}s backwards`,
+                        }}
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Online and offline
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Never a brick when Wi-Fi drops.
+                </p>
+              </div>
+            </div>
+
+            {/* 09 Desk buddy */}
+            <div
+              onPointerMove={handleTilePointerMove}
+              onPointerLeave={handleTilePointerLeave}
+              className="bento-tile rv col-span-2 lg:col-span-2"
+              style={{ "--d": "0.56s" } as React.CSSProperties}
+            >
+              <span className="mono">09</span>
+              <div className="flex-1 grid place-items-center min-h-0 my-2 w-full">
+                <ul className="grid gap-[8px] text-[14px] w-full list-none">
+                  {[
+                    "Stand up and stretch",
+                    "Drink some water",
+                    "Focus session · 25:00",
+                  ].map((todo, idx) => (
+                    <li
+                      key={todo}
+                      className="bg-[#1b1b1e] py-[11px] px-[16px] rounded-[12px] flex gap-[10px] items-center"
+                      style={{
+                        animation: `slideUpItem 0.6s ${idx * 0.2}s backwards`,
+                      }}
+                    >
+                      <span className="w-[8px] h-[8px] rounded-full border-[1.5px] border-[#FF5B2E] shrink-0" />
+                      {todo}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                  Desk buddy
+                </h3>
+                <p className="text-[14px] text-[#8B8B92]">
+                  Nudges, timers and daily company.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SPEAK DEMO */}
+      <section id="speak" className="pt-[20px] pb-[130px]">
+        <div className="mx-auto max-w-[1200px] px-[28px]">
+          <div className="rv grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[60px] items-center bg-[#121214] border border-[rgba(255,255,255,0.09)] rounded-[36px] p-[28px] lg:p-[64px]">
+            <div>
+              <p className="mono">Speech from your phone</p>
+              <h2 className="text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+                Type it.
+                <br />
+                ORoX says it.
+              </h2>
+              <p className="text-[#8B8B92] max-w-[460px] font-light text-[18px]">
+                Send words from the app and ORoX speaks them aloud. Voice input
+                arrives in the next version.
+              </p>
+              <form
+                onSubmit={handleSpeakSubmit}
+                className="flex gap-[10px] mt-[30px] flex-wrap"
+              >
+                <input
+                  value={speakInput}
+                  onChange={(e) => setSpeakInput(e.target.value)}
+                  aria-label="Message"
+                  className="flex-1 min-w-[210px] py-[14px] px-[22px] rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-[#F3F3F0] outline-none focus:border-[rgba(255,255,255,0.3)]"
+                />
+                <button
+                  type="submit"
+                  className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
+                >
+                  Speak
+                </button>
+              </form>
+            </div>
+
+            <div className="grid justify-items-center">
+              <Robot mood={speakMood} size="md" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SPECIFICATIONS */}
+      <section id="specs" className="pt-[20px] pb-[130px]">
+        <div className="mx-auto max-w-[1200px] px-[28px]">
+          <p className="mono rv">Specifications</p>
+          <h2 className="rv text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+            The essentials.
+          </h2>
+          <div className="rv mt-[40px] border-t border-[rgba(255,255,255,0.09)]">
+            {[
+              ["Display", "1.3″ RGB"],
+              ["Interaction", "Touch, shake and motion"],
+              ["Feedback", "Speaker and haptic vibration"],
+              [
+                "Connectivity",
+                "IoT with phone app · online and offline modes",
+              ],
+              ["Voice", "Speaks phone input · upgrade planned"],
+              ["Battery · size · price", "To be announced"],
+            ].map(([label, val]) => (
+              <div
+                key={label}
+                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] py-[20px] border-b border-[rgba(255,255,255,0.09)] transition-all duration-300 hover:pl-[16px] hover:bg-[rgba(255,255,255,0.02)]"
+              >
+                <span className="mono">{label}</span>
+                <span
+                  className={`text-[18px] ${
+                    val === "To be announced" ? "text-[#8B8B92]" : ""
+                  }`}
+                >
+                  {val}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WAITLIST */}
+      <section id="join" className="py-[130px] text-center">
+        <div className="mx-auto max-w-[1200px] px-[28px] rv">
+          <p className="mono">Early access</p>
+          <h2 className="text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+            Meet it first.
+          </h2>
+          <p className="text-[#8B8B92] max-w-[460px] mx-auto font-light text-[18px]">
+            Launch news and early pricing, straight to your inbox.
+          </p>
+
+          <form
+            onSubmit={handleWaitlistSubmit}
+            className="flex justify-center gap-[10px] mt-[34px] flex-wrap"
+          >
+            {/* Honeypot */}
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+            />
+            <input
+              type="email"
+              required
+              placeholder="your@email.com"
+              aria-label="Email"
+              value={waitlistEmail}
+              onChange={(e) => setWaitlistEmail(e.target.value)}
+              className="flex-[0_1_340px] min-w-[210px] py-[14px] px-[22px] rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-[#F3F3F0] outline-none focus:border-[rgba(255,255,255,0.3)]"
+            />
+            <button
+              type="submit"
+              disabled={waitlistBusy}
+              className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white disabled:opacity-50"
+            >
+              {waitlistBusy ? "Joining..." : "Join waitlist"}
+            </button>
+          </form>
+
+          {waitlistMsg && (
+            <p role="status" className="mt-4 text-sm text-[#F6EFD9]">
+              {waitlistMsg}
+            </p>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

@@ -14,7 +14,7 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="mx-auto max-w-[900px] px-5 py-14">
+    <div className="mx-auto max-w-[900px] px-5 pt-28 pb-16">
       <Badge variant="indigo" className="mb-3">
         Updates
       </Badge>

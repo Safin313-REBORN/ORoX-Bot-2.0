@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-[1120px] px-5 py-14">
+    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
       <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
         <div>
           <Badge variant="pink" className="mb-3">

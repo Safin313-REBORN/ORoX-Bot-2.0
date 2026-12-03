@@ -11,18 +11,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", ...props }, ref) => {
     const variants = {
       primary:
-        "bg-orox-accent text-orox-accent-ink font-semibold hover:opacity-90 active:translate-y-px",
+        "bg-[#F3F3F0] text-[#0A0A0B] font-medium hover:bg-[#FF5B2E] hover:text-white",
       ghost:
-        "bg-transparent border border-orox-border text-orox-text hover:border-orox-text/50 active:translate-y-px",
+        "bg-transparent border border-[rgba(255,255,255,0.09)] text-[#F3F3F0] hover:bg-[rgba(255,255,255,0.07)]",
       outline:
-        "bg-orox-card border border-orox-border text-orox-text hover:border-orox-accent active:translate-y-px",
+        "bg-[#121214] border border-[rgba(255,255,255,0.09)] text-[#F3F3F0] hover:border-[#FF5B2E]",
       secondary:
-        "bg-orox-card text-orox-text border border-orox-border hover:bg-orox-border/30 active:translate-y-px",
+        "bg-[#121214] text-[#F3F3F0] border border-[rgba(255,255,255,0.09)] hover:bg-[rgba(255,255,255,0.06)]",
     };
     const sizes = {
-      sm: "px-3.5 py-2 text-sm rounded-[8px]",
-      md: "px-5 py-2.5 text-sm rounded-[10px]",
-      lg: "px-6 py-3 text-base rounded-[10px]",
+      sm: "px-4 py-2 text-sm rounded-full",
+      md: "px-5 py-2.5 text-sm rounded-full",
+      lg: "px-6 py-3 text-base rounded-full",
     };
 
     return (

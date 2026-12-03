@@ -31,7 +31,7 @@ const STEPS = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="mx-auto max-w-[1120px] px-5 py-14">
+    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
       <Badge variant="indigo" className="mb-3">
         3-Step Setup
       </Badge>
