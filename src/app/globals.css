@@ -77,6 +77,9 @@ body {
 .cc select {
   cursor: text !important;
 }
+.cc label {
+  cursor: none !important;
+}
 .cur {
   width: 8px;
   height: 8px;
@@ -85,17 +88,21 @@ body {
   background: #fff;
   mix-blend-mode: difference;
   z-index: 1001;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
 }
 .ring {
   width: 38px;
   height: 38px;
   margin: -19px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
   place-items: center;
   z-index: 1000;
-  transition: width 0.35s var(--ease), height 0.35s var(--ease),
-    margin 0.35s var(--ease), background 0.3s, border-color 0.3s, scale 0.2s;
+  will-change: transform, opacity;
+  transition: width 0.28s var(--ease), height 0.28s var(--ease),
+    margin 0.28s var(--ease), background 0.24s ease, border-color 0.24s ease,
+    scale 0.16s ease, opacity 0.2s ease;
   font: 500 11px var(--font-jetbrains-mono), monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -609,7 +616,6 @@ body.go #hero-robot-drop {
   flex-direction: column;
   justify-content: space-between;
   transition: border-color 0.3s, transform 0.3s ease-out;
-  transform-style: preserve-3d;
 }
 .bento-tile::before {
   content: "";
