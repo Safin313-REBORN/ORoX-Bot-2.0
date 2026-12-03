@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Robot, type RobotMood, type RobotView } from "@/components/robot/Robot";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
+import { StrokeCheckbox } from "@/components/ui/StrokeCheckbox";
 import { useRobotStore } from "@/store/robotStore";
 import { buzz, chirp } from "@/lib/sound";
 
@@ -224,6 +225,11 @@ export function HomeV4() {
   }, []);
 
   const [bentoMode, setBentoMode] = React.useState<"on" | "off">("on");
+  const [checkedTodos, setCheckedTodos] = React.useState<Record<string, boolean>>({
+    "Stand up and stretch": false,
+    "Drink some water": true,
+    "Focus session · 25:00": false,
+  });
 
   // Tile spotlight + tilt
   const handleTilePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -868,13 +874,21 @@ export function HomeV4() {
                   ].map((todo, idx) => (
                     <li
                       key={todo}
-                      className="bg-[#1b1b1e] py-[11px] px-[16px] rounded-[12px] flex gap-[10px] items-center"
+                      className="bg-[#1b1b1e] py-[10px] px-[14px] rounded-[12px]"
                       style={{
                         animation: `slideUpItem 0.6s ${idx * 0.2}s backwards`,
                       }}
                     >
-                      <span className="w-[8px] h-[8px] rounded-full border-[1.5px] border-[#FF5B2E] shrink-0" />
-                      {todo}
+                      <StrokeCheckbox
+                        label={todo}
+                        size="1rem"
+                        checked={Boolean(checkedTodos[todo])}
+                        onChange={(next) => {
+                          setCheckedTodos((prev) => ({ ...prev, [todo]: next }));
+                          chirp(next ? 700 : 450, 0.1, "sine", sound);
+                        }}
+                        labelClassName="text-[13px] font-normal"
+                      />
                     </li>
                   ))}
                 </ul>

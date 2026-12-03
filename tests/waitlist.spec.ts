@@ -9,7 +9,7 @@ test("waitlist flow works end-to-end and handles duplicate email", async ({
   await page.fill("#waitlist-name", "Smoke Tester");
   await page.fill("#waitlist-email", uniqueEmail);
   await page.fill("#waitlist-country", "United States");
-  await page.selectOption("#waitlist-usecase", "desk-buddy");
+  await page.getByText("Personal desk buddy").click();
   await page.click('button[type="submit"]');
 
   await expect(page.locator('[role="status"]')).toContainText(

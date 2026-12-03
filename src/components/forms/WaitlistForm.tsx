@@ -2,8 +2,17 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { Input, Select } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
+import { StrokeCheckbox } from "@/components/ui/StrokeCheckbox";
+
+const USE_CASE_OPTIONS = [
+  { value: "desk-buddy", label: "Personal desk buddy" },
+  { value: "focus-timer", label: "Focus timer & reminders" },
+  { value: "gift", label: "Gift for someone" },
+  { value: "developer", label: "Maker / IoT enthusiast" },
+  { value: "other", label: "Other" },
+] as const;
 
 interface WaitlistFormProps {
   compact?: boolean;
@@ -145,7 +154,7 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="space-y-4">
         <div>
           <label
             htmlFor="waitlist-country"
@@ -163,24 +172,23 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
         </div>
 
         <div>
-          <label
-            htmlFor="waitlist-usecase"
-            className="mb-1.5 block text-sm font-medium text-orox-text"
-          >
+          <span className="mb-2 block text-sm font-medium text-orox-text">
             Primary use case
-          </label>
-          <Select
-            id="waitlist-usecase"
-            value={useCase}
-            onChange={(e) => setUseCase(e.target.value)}
-          >
-            <option value="">Select an option</option>
-            <option value="desk-buddy">Personal desk buddy</option>
-            <option value="focus-timer">Focus timer &amp; reminders</option>
-            <option value="gift">Gift for someone</option>
-            <option value="developer">Maker / IoT enthusiast</option>
-            <option value="other">Other</option>
-          </Select>
+          </span>
+          <div className="grid gap-2.5 sm:grid-cols-2 rounded-xl border border-orox-border bg-orox-bg p-3.5">
+            {USE_CASE_OPTIONS.map((opt) => (
+              <StrokeCheckbox
+                key={opt.value}
+                label={opt.label}
+                size="1.05rem"
+                checked={useCase === opt.value}
+                onChange={(checked) =>
+                  setUseCase(checked ? opt.value : "")
+                }
+                labelClassName="text-sm font-normal"
+              />
+            ))}
+          </div>
         </div>
       </div>
 
