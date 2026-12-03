@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
+import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 
 interface WaitlistFormProps {
   compact?: boolean;
@@ -83,7 +84,11 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
             onChange={(e) => setEmail(e.target.value)}
           />
           <Button type="submit" disabled={loading} className="shrink-0">
-            {loading ? "Joining..." : "Join waitlist"}
+            {loading ? (
+              <NewtonsCradleLoader size={20} color="currentColor" label="Joining waitlist" />
+            ) : (
+              "Join waitlist"
+            )}
           </Button>
         </form>
         {result && (
@@ -180,7 +185,11 @@ export function WaitlistForm({ compact = false }: WaitlistFormProps) {
       </div>
 
       <Button type="submit" size="lg" disabled={loading} className="w-full">
-        {loading ? "Reserving your spot..." : "Join the ORoX Waitlist"}
+        {loading ? (
+          <NewtonsCradleLoader size={22} color="currentColor" label="Reserving your spot" />
+        ) : (
+          "Join the ORoX Waitlist"
+        )}
       </Button>
 
       {result && (

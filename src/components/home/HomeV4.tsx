@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Robot, type RobotMood, type RobotView } from "@/components/robot/Robot";
+import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { useRobotStore } from "@/store/robotStore";
 import { buzz, chirp } from "@/lib/sound";
 
@@ -1008,7 +1009,11 @@ export function HomeV4() {
               disabled={waitlistBusy}
               className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white disabled:opacity-50"
             >
-              {waitlistBusy ? "Joining..." : "Join waitlist"}
+              {waitlistBusy ? (
+                <NewtonsCradleLoader size={20} color="currentColor" label="Joining waitlist" />
+              ) : (
+                "Join waitlist"
+              )}
             </button>
           </form>
 

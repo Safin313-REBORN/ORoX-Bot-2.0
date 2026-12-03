@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
+import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 
 export function ContactForm() {
   const [name, setName] = React.useState("");
@@ -117,7 +118,11 @@ export function ContactForm() {
       </div>
 
       <Button type="submit" size="lg" disabled={loading} className="w-full">
-        {loading ? "Sending..." : "Send message"}
+        {loading ? (
+          <NewtonsCradleLoader size={22} color="currentColor" label="Sending message" />
+        ) : (
+          "Send message"
+        )}
       </Button>
 
       {status && (
