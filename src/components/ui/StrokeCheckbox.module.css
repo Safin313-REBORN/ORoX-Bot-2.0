@@ -39,14 +39,14 @@ MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
   opacity: 0.9;
 }
 
-.checkbox input:focus-visible ~ .checkmark {
+.checkbox input:focus-visible~.checkmark {
   opacity: 1;
   outline: 2px solid #ff5b2e;
   outline-offset: 4px;
   border-radius: 6px;
 }
 
-.checkbox input:checked ~ .checkmark {
+.checkbox input:checked~.checkmark {
   opacity: 1;
   color: #f3f3f0;
 }
@@ -64,7 +64,7 @@ MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
   transition: stroke-dasharray 180ms ease, stroke 180ms ease;
 }
 
-.checkbox input:checked ~ .checkmark svg rect {
+.checkbox input:checked~.checkmark svg rect {
   stroke: #ff5b2e;
   stroke-dasharray: 80 18;
 }
@@ -76,6 +76,6 @@ MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
   transition: stroke-dasharray 200ms ease;
 }
 
-.checkbox input:checked ~ .checkmark svg polyline {
+.checkbox input:checked~.checkmark svg polyline {
   stroke-dasharray: 30 30;
 }

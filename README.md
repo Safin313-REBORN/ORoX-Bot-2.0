@@ -25,7 +25,12 @@ SUPABASE_SERVICE_ROLE_KEY=
 RESEND_API_KEY=
 RESEND_FROM_EMAIL=ORoX <hello@your-domain.com>
 CONTACT_TO_EMAIL=hello@your-domain.com
+STRIPE_SECRET_KEY=sk_test_...
 ```
+
+## Stripe Test Checkout
+1. Add `STRIPE_SECRET_KEY=sk_test_...` to `.env.local` (or Vercel Environment Variables).
+2. Without `STRIPE_SECRET_KEY`, `/shop/orox` checkout stays in preview mode and displays a friendly toast notification.
 
 ## Verification Commands
 ```bash

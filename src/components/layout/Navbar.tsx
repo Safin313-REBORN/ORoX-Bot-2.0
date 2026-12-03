@@ -4,12 +4,12 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { getCartTotals, useCartStore } from "@/store/cartStore";
 
 const LINKS = [
   { href: "/#story", label: "Experience" },
   { href: "/#features", label: "Features" },
-  { href: "/#speak", label: "Speak" },
-  { href: "/#specs", label: "Specs" },
+  { href: "/shop/orox", label: "Shop" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Updates" },
 ];
@@ -17,12 +17,28 @@ const LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const { items, hydrate, openCart, popCount } = useCartStore();
+  const [popping, setPopping] = React.useState(false);
+
+  React.useEffect(() => {
+    hydrate();
+  }, [hydrate]);
+
+  React.useEffect(() => {
+    if (popCount === 0) return;
+    setPopping(true);
+    const t = setTimeout(() => setPopping(false), 500);
+    return () => clearTimeout(t);
+  }, [popCount]);
+
+  const { totalQty } = getCartTotals(items);
+  const showCart = pathname.startsWith("/shop") || totalQty > 0;
 
   return (
     <>
       <nav
         aria-label="Primary navigation"
-        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center gap-4 md:gap-[34px] py-[10px] pr-[12px] pl-[24px] rounded-full bg-[#17171acc] backdrop-blur-[18px] border border-[rgba(255,255,255,0.09)] max-w-[calc(100vw-24px)]"
+        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center gap-4 md:gap-[30px] py-[10px] pr-[12px] pl-[24px] rounded-full bg-[#17171acc] backdrop-blur-[18px] border border-[rgba(255,255,255,0.09)] max-w-[calc(100vw-24px)]"
       >
         <Link
           href="/"
@@ -31,7 +47,7 @@ export function Navbar() {
           OR<i className="not-italic text-[#FF5B2E]">o</i>X
         </Link>
 
-        <ul className="hidden md:flex items-center gap-[26px] list-none text-[14px] text-[#8B8B92]">
+        <ul className="hidden md:flex items-center gap-[24px] list-none text-[14px] text-[#8B8B92]">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link
@@ -47,12 +63,29 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/waitlist"
-            className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap"
-          >
-            Join waitlist
-          </Link>
+          {showCart ? (
+            <button
+              type="button"
+              id="cartb"
+              onClick={openCart}
+              aria-label="Open cart"
+              className={`v4-btn relative flex items-center gap-2 px-[16px] py-[9px] rounded-full border border-[rgba(255,255,255,0.09)] text-[14px] text-[#F3F3F0] hover:bg-[rgba(255,255,255,0.05)] cursor-pointer ${
+                popping ? "cart-pop" : ""
+              }`}
+            >
+              <span>Cart</span>
+              <b className="min-w-[20px] h-[20px] rounded-full bg-[#FF5B2E] text-white text-[12px] grid place-items-center px-[5px] font-medium">
+                {totalQty}
+              </b>
+            </button>
+          ) : (
+            <Link
+              href="/waitlist"
+              className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap"
+            >
+              Join waitlist
+            </Link>
+          )}
 
           <button
             type="button"
@@ -82,6 +115,15 @@ export function Navbar() {
             ))}
             <li>
               <Link
+                href="/waitlist"
+                onClick={() => setOpen(false)}
+                className="block py-1.5"
+              >
+                Join waitlist
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/features"
                 onClick={() => setOpen(false)}
                 className="block py-1.5"
@@ -96,15 +138,6 @@ export function Navbar() {
                 className="block py-1.5"
               >
                 How it works
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/app"
-                onClick={() => setOpen(false)}
-                className="block py-1.5"
-              >
-                Phone App
               </Link>
             </li>
             <li>

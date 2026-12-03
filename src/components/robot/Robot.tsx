@@ -15,6 +15,7 @@ export interface RobotProps {
   showBody?: boolean;
   soundEnabled?: boolean;
   dataCursor?: string;
+  colorPalette?: [string, string, string, string];
   onMoodChange?: (mood: RobotMood) => void;
   className?: string;
   id?: string;
@@ -35,6 +36,7 @@ export function Robot({
   showBody = true,
   soundEnabled = true,
   dataCursor,
+  colorPalette,
   onMoodChange,
   className,
   id,
@@ -296,7 +298,20 @@ export function Robot({
         style={{ background: "radial-gradient(#000, transparent 70%)" }}
       />
       <div className="tilt">
-        <div ref={activeBodyRef} className="orox-body">
+        <div
+          ref={activeBodyRef}
+          className="orox-body"
+          style={
+            colorPalette
+              ? ({
+                  "--c1": colorPalette[0],
+                  "--c2": colorPalette[1],
+                  "--c3": colorPalette[2],
+                  "--ear": colorPalette[3],
+                } as React.CSSProperties)
+              : undefined
+          }
+        >
           <i className="orox-led" aria-hidden="true" />
           {screenNode}
           <i className="orox-grill" aria-hidden="true" />

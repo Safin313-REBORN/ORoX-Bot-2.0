@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     "",
+    "/shop/orox",
     "/features",
     "/how-it-works",
     "/app",
