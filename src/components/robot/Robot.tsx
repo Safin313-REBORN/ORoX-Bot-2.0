@@ -13,6 +13,7 @@ export interface RobotProps {
   size?: "sm" | "md" | "lg";
   interactive?: boolean;
   showBody?: boolean;
+  showTorso?: boolean;
   soundEnabled?: boolean;
   dataCursor?: string;
   colorPalette?: [string, string, string, string];
@@ -34,6 +35,7 @@ export function Robot({
   size = "lg",
   interactive = false,
   showBody = true,
+  showTorso = false,
   soundEnabled = true,
   dataCursor,
   colorPalette,
@@ -315,6 +317,14 @@ export function Robot({
           <div className="orox-body">
             {screenNode}
           </div>
+          {showTorso && (
+            <div className="orox-torso" aria-hidden="true">
+              <span className="orox-arm orox-arm-l" />
+              <span className="orox-arm orox-arm-r" />
+              <span className="orox-leg orox-leg-l" />
+              <span className="orox-leg orox-leg-r" />
+            </div>
+          )}
         </div>
       </div>
     </div>

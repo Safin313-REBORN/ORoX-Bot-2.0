@@ -994,7 +994,7 @@ export function HomeV4() {
             </div>
 
             <div className="grid justify-items-center">
-              <Robot mood={speakMood} size="md" />
+              <Robot mood={speakMood} size="md" showTorso />
             </div>
           </div>
         </div>
