@@ -97,6 +97,7 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     reply: llmReply || kbMatch.reply,
+    mood: kbMatch.mood,
     links: kbMatch.links ?? [],
     suggestions: kbMatch.suggestions ?? [],
   });

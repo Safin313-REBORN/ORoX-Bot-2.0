@@ -1,6 +1,15 @@
 import { COMPANY_EMAIL } from "@/config/site";
 import { OROX_PRODUCT } from "@/config/orox-product";
 
+export type AssistantMood =
+  | "idle"
+  | "happy"
+  | "love"
+  | "wink"
+  | "curious"
+  | "proud"
+  | "sleepy";
+
 export interface ChatActionLink {
   label: string;
   href: string;
@@ -8,6 +17,7 @@ export interface ChatActionLink {
 
 export interface KnowledgeMatch {
   reply: string;
+  mood: AssistantMood;
   links?: ChatActionLink[];
   suggestions?: string[];
 }
@@ -15,27 +25,28 @@ export interface KnowledgeMatch {
 const BDT_PRICE = `৳${OROX_PRODUCT.priceUsd.toLocaleString("en-BD")} BDT`;
 
 export const OROX_SYSTEM_PROMPT = `You are the official ORoX Assistant for ORoX Robotics.
-Answer visitor questions concisely, warmly, and accurately using ONLY these facts from our website:
-- Company: ORoX Robotics. Company & support email: ${COMPANY_EMAIL}.
-- Social Media: @oroxrobot on Instagram, X (Twitter), YouTube, GitHub (github.com/oroxrobot), LinkedIn, and Facebook—all linked on /contact.
-- Product: ORoX v1 is a tiny IoT desk-companion robot with a 1.3-inch RGB display, built-in speaker, and haptic vibration.
-- Specifications: 1.3" RGB display; Touch, shake & movement interaction; Speaker & haptic vibration feedback; IoT with companion phone app (online & offline modes); Speaks phone-typed input (voice upgrade planned in v1.x); Battery runtime & exact physical dimensions are TBA pending hardware validation.
-- 9 Core Features (/features): Living emotion faces (idle, happy, love, sleepy, dizzy, grumpy), touch/shake/movement reactions, sound & haptics, time & weather display, phone-typed speech, online & offline autonomy, 25:00 focus timers, and daily desk nudges ("Stand up and stretch", "Drink some water").
-- Offline & Online Modes: Works completely offline (all emotion faces, touch/shake/movement reactions, sounds, haptics, clock, and focus timers stay local—never a brick when Wi-Fi drops). Online mode adds live weather, phone-typed speech, and software updates.
-- Speech & Privacy: In v1, ORoX only speaks words you explicitly type in the companion phone app; it never continuously streams or records room audio. We do not sell personal data; deletion requests go to ${COMPANY_EMAIL}.
-- Companion App (/app): Planned for iOS (App Store) and Android (Google Play), currently marked Coming soon.
-- Pricing & Colors (/shop/orox): ${BDT_PRICE} placeholder pre-order price. Available in 3 colorways: Cloud, Graphite, and Ember. Ship date TBA.
-- Account & View-Only Mode: Visitors can browse in No-Account (View-only) mode, or create an account via Continue with Google (Google OAuth), Bangladeshi Phone Number (+880 1XXX-XXXXXX / 01XXXXXXXXX), or Direct Email Sign In (demo@gmail.com / demo is available for quick testing). Buying, posting Customer Gallery reviews, and sending contact messages require signing in.
-- Ordering & Shipping (/checkout): Add ORoX v1 to cart, click "Continue shipping", sign in or create an account, enter shipping address, and click "Pay Now". After ordering, a delivery animation and Thank You letter appear and order details are emailed to ${COMPANY_EMAIL}.
-- Updates, Blog & Customer Gallery (/blog): Includes engineering & launch posts ("Designing Offline-First Emotions for an IoT Companion", "Meet ORoX: A Tiny Desk Buddy That Actually Feels") plus the Customer Gallery where signed-in users can upload a photo with ORoX, rate 1–5 stars, and share their experience.
-- Legal & License (/terms, /privacy, /cookies): Proprietary hardware & firmware license by ORoX Robotics; third-party web libraries under MIT/Apache-2.0/BSD.
-If a user asks something outside these facts (like custom bulk orders, wholesale, or unreleased details), be honest and invite them to email ${COMPANY_EMAIL} or use /contact.`;
+Style rule: Keep EVERY answer super short, sharp, and helpful (1–2 crisp sentences max!). Occasionally add a tiny witty desk-robot joke when it fits, without losing accuracy.
+Facts from our website:
+- Company & email: ORoX Robotics (${COMPANY_EMAIL}). Socials: @oroxrobot (Instagram, X, YouTube, GitHub, LinkedIn, Facebook) on /contact.
+- Product: ORoX v1 is a tiny IoT desk companion with a 1.3" RGB display, speaker, and haptic vibration.
+- Specs: 1.3" RGB display; touch/shake/motion sensors; speaker & haptics; IoT phone app (online & offline); speaks phone-typed text (voice upgrade later); battery/dimensions TBA.
+- 9 Features (/features): Living emotion faces, touch/shake/movement reactions, sound & haptics, time & weather, phone-typed speech, offline autonomy, 25:00 focus timers, desk nudges.
+- Offline Mode: Emotions, touch, haptics, clock, and timers all work 100% offline. Online adds live weather, phone speech, and updates.
+- Privacy: Only speaks text you type; never listens or records room audio. Never sells data.
+- App (/app): iOS & Android companion app marked Coming soon.
+- Shop (/shop/orox): ${BDT_PRICE} placeholder pre-order price in Cloud, Graphite, and Ember.
+- Account: Browse in View-only mode, or sign in via Google, Bangladeshi Phone (+880 1XXX-XXXXXX / 01XXXXXXXXX), or Email (demo@gmail.com / demo for testing).
+- Checkout (/checkout): Cart -> Continue shipping -> Sign in -> Address -> Pay Now (shows Thank You letter & emails ${COMPANY_EMAIL}).
+- Blog & Gallery (/blog): Engineering posts + Customer Gallery (upload photo & 1-5 star review).
+- Theme: BB-8 toggle switches Dark & Light mode.
+- Legal (/terms, /privacy, /cookies): Proprietary hardware/firmware license; web libs under MIT/Apache-2.0/BSD.`;
 
 interface IntentRule {
   id: string;
+  mood: AssistantMood;
   keywords: string[];
   phrases?: string[];
-  reply: string;
+  replies: string[];
   links?: ChatActionLink[];
   suggestions?: string[];
 }
@@ -43,298 +54,326 @@ interface IntentRule {
 const INTENT_RULES: IntentRule[] = [
   {
     id: "greeting",
+    mood: "happy",
     keywords: ["hi", "hello", "hey", "greetings", "yo", "sup", "assalamualaikum"],
-    reply:
-      "Hi! I'm the ORoX Assistant. I know everything about ORoX v1, specs, offline mode, ৳11,900 BDT pricing, Bangladeshi phone/account sign-in, Customer Gallery, and how to contact our team.",
+    replies: [
+      "Beep-boop! I'm ORoX Assistant—smaller than your coffee mug, smarter than your alarm clock. What can I help with?",
+      "Hey human! Ask me about ORoX v1, ৳11,900 pricing, offline mode, or how to adopt a tiny desk buddy.",
+    ],
     suggestions: [
       "What is ORoX?",
       "Price & colors?",
-      "How does account & shipping work?",
-      "How can I contact you?",
+      "Does it work offline?",
+      "Tell me a joke",
     ],
   },
   {
+    id: "joke",
+    mood: "wink",
+    keywords: ["joke", "funny", "laugh", "humor", "meme", "bored", "roast"],
+    phrases: ["make me laugh", "tell me a joke"],
+    replies: [
+      "Why did ORoX refuse to go to sleep? Too many tabs open in its 1.3-inch brain. Luckily, unlike Chrome, I only need a tap!",
+      "I tried doing stand-up comedy on a desk once... then someone shook me and I got dizzy. 10/10 would wobble again.",
+      "My therapist says I have emotional range—specifically happy, sleepy, dizzy, and grumpy when ignored for 9 seconds.",
+    ],
+    suggestions: ["What is ORoX?", "Price & colors?", "Explore features"],
+  },
+  {
     id: "social_links",
+    mood: "wink",
     keywords: [
       "social",
       "instagram",
       "insta",
-      "facebook",
-      "fb",
-      "linkedin",
-      "youtube",
       "twitter",
-      "x",
+      "youtube",
+      "linkedin",
+      "facebook",
       "github",
-      "repo",
       "follow",
     ],
-    reply:
-      "You can follow and connect with ORoX Robotics (@oroxrobot) on Instagram, X (Twitter), YouTube, GitHub, LinkedIn, and Facebook—or message us directly at " +
-      COMPANY_EMAIL +
-      ". All social buttons are on our Contact page!",
-    links: [
-      { label: "Contact & Socials", href: "/contact" },
-      { label: "GitHub @oroxrobot", href: "https://github.com/oroxrobot" },
+    replies: [
+      "Follow @oroxrobot on Instagram, X, YouTube, GitHub, LinkedIn, and Facebook—no spam, just cute robot updates!",
     ],
+    links: [{ label: "Contact & Socials", href: "/contact" }],
+    suggestions: ["How can I contact you?", "Customer Gallery?"],
   },
   {
     id: "contact",
+    mood: "happy",
     keywords: [
       "contact",
       "email",
       "mail",
-      "gmail",
       "reach",
       "support",
-      "help",
+      "talk",
+      "human",
       "press",
       "partner",
-      "partnership",
-      "inquiry",
-      "message",
     ],
-    phrases: ["talk to human", "company mail", "customer service", "how to contact"],
-    reply: `You can email ORoX Robotics directly at ${COMPANY_EMAIL}, or send a message through our Contact page (requires signing in). We typically reply within 1–2 business days.`,
+    phrases: ["get in touch", "contact us", "customer support"],
+    replies: [
+      `Reach our humans anytime at ${COMPANY_EMAIL} or via /contact—they reply in 1–2 business days (faster if you bring snacks).`,
+    ],
     links: [
-      { label: `Email ${COMPANY_EMAIL}`, href: `mailto:${COMPANY_EMAIL}` },
-      { label: "Open Contact Page", href: "/contact" },
+      { label: "Contact Page", href: "/contact" },
+      { label: "Email Us", href: `mailto:${COMPANY_EMAIL}` },
     ],
     suggestions: ["What is ORoX?", "Price & colors?"],
   },
   {
     id: "account_auth",
+    mood: "curious",
     keywords: [
       "account",
       "login",
       "signin",
-      "sign",
       "signup",
       "register",
       "google",
-      "oauth",
       "phone",
-      "number",
+      "bangladesh",
       "bangladeshi",
-      "880",
       "demo",
+      "view-only",
       "guest",
-      "view",
-      "password",
     ],
-    phrases: ["view only", "no account", "create account", "how to login"],
-    reply:
-      "You can browse the site in No-Account (View-only) mode, or create an account via Continue with Google, a Bangladeshi phone number (+880 1XXX-XXXXXX / 01XXXXXXXXX), or Direct Email Sign In (demo@gmail.com / demo is available for quick testing). Buying, posting Customer Gallery reviews, and sending contact messages require an account.",
+    phrases: ["sign in", "sign up", "create account", "view only", "demo account"],
+    replies: [
+      "Browse free in View-only mode, or sign in via Google, Bangladeshi phone (+880 / 01XXXXXXXXX), or demo@gmail.com / demo for instant testing.",
+    ],
     links: [
-      { label: "Go to Checkout / Sign In", href: "/checkout" },
-      { label: "Shop ORoX v1", href: "/shop/orox" },
+      { label: "Go to Shop", href: "/shop/orox" },
+      { label: "Checkout", href: "/checkout" },
     ],
+    suggestions: ["How does shipping work?", "Price & colors?"],
   },
   {
-    id: "price_colors",
+    id: "price_order",
+    mood: "proud",
     keywords: [
       "price",
       "cost",
-      "much",
-      "bdt",
-      "taka",
-      "currency",
-      "tk",
-      "color",
-      "colors",
-      "colorway",
-      "cloud",
-      "graphite",
-      "ember",
       "buy",
       "order",
       "preorder",
       "pre-order",
+      "color",
+      "colors",
+      "cloud",
+      "graphite",
+      "ember",
+      "bdt",
+      "taka",
       "shop",
+      "cart",
     ],
-    phrases: ["how much", "what colors", "which color"],
-    reply: `ORoX v1 is priced at ${BDT_PRICE} (placeholder pre-order price) and comes in three colorways: Cloud, Graphite, and Ember. Configure yours and add it to your cart on the Shop page!`,
-    links: [{ label: "Shop ORoX v1", href: "/shop/orox" }],
-    suggestions: ["How does shipping work?", "What are the specs?"],
+    phrases: ["how much", "add to cart", "pre order"],
+    replies: [
+      `ORoX v1 is ${BDT_PRICE} (placeholder pre-order price) in Cloud, Graphite, and Ember—less than 40 fancy iced coffees, and way cuter.`,
+    ],
+    links: [
+      { label: "Shop ORoX v1", href: "/shop/orox" },
+      { label: "Join Waitlist", href: "/waitlist" },
+    ],
+    suggestions: ["How does shipping work?", "Does it work offline?"],
   },
   {
     id: "shipping_checkout",
+    mood: "happy",
     keywords: [
       "ship",
       "shipping",
+      "deliver",
       "delivery",
       "checkout",
-      "cart",
       "pay",
       "payment",
-      "thank",
-      "letter",
-      "truck",
+      "warranty",
+      "return",
+      "refund",
+      "arrive",
     ],
-    phrases: ["when will it ship", "how to order", "how to buy"],
-    reply: `To order ORoX v1, add it to your cart on /shop/orox and click "Continue shipping". Sign in (Google, Bangladeshi phone, or email), enter your shipping address, and click "Pay Now". You'll see our delivery confirmation & Thank You letter, and order details are sent to ${COMPANY_EMAIL}.`,
+    phrases: ["pay now", "continue shipping"],
+    replies: [
+      "Add ORoX to your cart, click Continue shipping, sign in, and hit Pay Now—you'll get an instant Thank You letter and email confirmation!",
+    ],
     links: [
-      { label: "Go to Shop", href: "/shop/orox" },
-      { label: "Join Waitlist", href: "/waitlist" },
+      { label: "Go to Checkout", href: "/checkout" },
+      { label: "Shop ORoX", href: "/shop/orox" },
     ],
+    suggestions: ["Account & login?", "Price & colors?"],
   },
   {
     id: "gallery_blog",
+    mood: "love",
     keywords: [
       "gallery",
       "review",
       "reviews",
       "photo",
-      "picture",
-      "pic",
-      "experience",
+      "upload",
       "blog",
-      "update",
       "updates",
       "journal",
-      "article",
-      "post",
+      "community",
+      "star",
     ],
-    phrases: ["customer gallery", "share experience", "post review"],
-    reply:
-      "On our Updates & Journal page (/blog), you can read our engineering & launch stories and explore the Customer Gallery! Signed-in users can upload a photo with their ORoX robot, rate it 1–5 stars, and share their desk experience.",
-    links: [{ label: "Updates & Customer Gallery", href: "/blog" }],
+    phrases: ["customer gallery", "post review"],
+    replies: [
+      "Check out our Updates & Customer Gallery on /blog—sign in to upload your desk setup and rate ORoX up to 5 stars!",
+    ],
+    links: [{ label: "Updates & Gallery", href: "/blog" }],
+    suggestions: ["What is ORoX?", "Account & login?"],
   },
   {
     id: "offline",
-    keywords: ["offline", "wifi", "wi-fi", "internet", "local", "online", "brick"],
-    phrases: ["without internet", "without wifi"],
-    reply:
-      "Yes! ORoX is built offline-first so it never turns into a brick when Wi-Fi drops. Without internet, all emotion faces, touch/shake/movement reactions, sounds, haptic vibration, clock, and 25:00 focus timers continue running locally. Online mode adds weather, phone-typed speech, and software updates.",
-    links: [{ label: "How It Works", href: "/how-it-works" }],
-    suggestions: ["How does ORoX handle privacy?", "What about the phone app?"],
+    mood: "proud",
+    keywords: ["offline", "wifi", "wi-fi", "internet", "connection", "cloud"],
+    phrases: ["without internet", "no wifi", "work offline"],
+    replies: [
+      "ORoX works 100% offline! Emotions, touch, haptics, clock, and timers all run locally—zero cloud drama when Wi-Fi dies.",
+    ],
+    links: [
+      { label: "How It Works", href: "/how-it-works" },
+      { label: "Features", href: "/features" },
+    ],
+    suggestions: ["Is it private?", "What are the specs?"],
   },
   {
     id: "privacy",
+    mood: "wink",
     keywords: [
       "privacy",
-      "record",
-      "recording",
-      "microphone",
-      "mic",
       "listen",
+      "mic",
+      "microphone",
+      "record",
+      "camera",
       "data",
+      "spy",
       "safe",
-      "security",
-      "delete",
-      "cookie",
-      "cookies",
     ],
-    reply: `In v1, ORoX only speaks words you explicitly type in the companion phone app—it never continuously streams or records room audio. Offline mode keeps daily desk interactions completely local. We never sell personal data, and you can request deletion anytime at ${COMPANY_EMAIL}.`,
-    links: [{ label: "Privacy Policy", href: "/privacy" }],
+    replies: [
+      "Zero spying! ORoX has no camera, never records room audio, and only speaks words you explicitly type in the app.",
+    ],
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Read FAQ", href: "/faq" },
+    ],
+    suggestions: ["Does it work offline?", "Companion app?"],
   },
   {
     id: "specs",
+    mood: "curious",
     keywords: [
       "spec",
       "specs",
-      "specification",
-      "specifications",
-      "display",
-      "screen",
-      "inch",
-      "rgb",
       "hardware",
-      "sensor",
-      "sensors",
+      "screen",
+      "display",
       "battery",
-      "charge",
       "size",
       "dimension",
-      "dimensions",
-      "warranty",
-      "return",
+      "sensor",
+      "haptic",
+      "speaker",
+      "weight",
     ],
-    phrases: ["what are the specs", "battery life"],
-    reply:
-      'ORoX v1 specs: 1.3" RGB display; touch, shake & movement interaction; built-in speaker and haptic vibration; IoT with companion phone app (online & offline modes); and phone-typed speech (voice upgrade planned in v1.x). Final battery runtime, exact physical dimensions, and regional warranty terms are being finalized during hardware validation.',
+    replies: [
+      'Specs: 1.3" RGB display, touch/shake/motion sensors, speaker, and haptic vibration. Battery & final dimensions are TBA—we\'re making sure it stays pocket-friendly!',
+    ],
     links: [
-      { label: "View FAQ", href: "/faq" },
-      { label: "Shop ORoX v1", href: "/shop/orox" },
+      { label: "View Shop & Specs", href: "/shop/orox" },
+      { label: "How It Works", href: "/how-it-works" },
     ],
+    suggestions: ["Price & colors?", "What are the 9 features?"],
   },
   {
-    id: "features_emotions",
+    id: "features",
+    mood: "love",
     keywords: [
-      "what",
       "feature",
       "features",
       "do",
+      "does",
       "emotion",
-      "emotions",
-      "touch",
-      "shake",
-      "haptic",
-      "vibrate",
+      "face",
+      "speak",
+      "talk",
+      "timer",
+      "nudge",
       "weather",
       "clock",
-      "timer",
-      "focus",
-      "nudge",
-      "nudges",
-      "speak",
-      "voice",
-      "buddy",
+      "what",
     ],
-    phrases: ["what is orox", "what can it do", "how does it work"],
-    reply:
-      "ORoX is a tiny IoT desk-companion robot with a 1.3-inch RGB display, speaker, and haptic vibration. It reacts to touch, shaking, and movement with living emotion faces (happy, love, sleepy, dizzy, grumpy, idle), shows time & weather, runs 25:00 focus timers and desk nudges, and speaks words typed from the phone app.",
+    phrases: ["what is orox", "what can it do", "9 features"],
+    replies: [
+      'ORoX v1 packs 9 features: living emotion faces, touch/shake reactions, haptics, clock & weather, phone-typed speech, offline mode, 25:00 focus timers, and desk nudges!',
+    ],
     links: [
       { label: "Explore 9 Features", href: "/features" },
       { label: "Read Our Story", href: "/about" },
     ],
+    suggestions: ["Does it work offline?", "Price & colors?"],
   },
   {
     id: "app",
-    keywords: ["app", "ios", "android", "iphone", "play", "store", "mobile"],
-    reply:
-      "The ORoX companion app is planned for both iOS (App Store) and Android (Google Play) and is currently marked Coming soon. It lets you send words for ORoX to speak, manage online features, and install firmware updates.",
+    mood: "curious",
+    keywords: ["app", "ios", "android", "iphone", "mobile", "download", "play"],
+    phrases: ["phone app", "companion app"],
+    replies: [
+      "The iOS & Android companion app handles custom speech, weather sync, and updates—currently marked Coming soon!",
+    ],
     links: [{ label: "Companion App", href: "/app" }],
+    suggestions: ["Does it work offline?", "Join waitlist?"],
   },
   {
     id: "theme_ui",
-    keywords: ["theme", "dark", "light", "white", "mode", "bb8", "star"],
-    reply:
-      "You can switch between Dark and Light themes anytime using the animated BB-8 droid toggle in the top-right corner of the site!",
+    mood: "wink",
+    keywords: ["theme", "dark", "light", "white", "bb8", "bb-8", "mode"],
+    replies: [
+      "Tap the BB-8 switch in the top-right to flip between Dark and Light mode—even robots appreciate good lighting.",
+    ],
+    suggestions: ["What is ORoX?", "Account & login?"],
   },
   {
-    id: "company_about",
+    id: "company",
+    mood: "proud",
     keywords: [
       "company",
-      "who",
       "team",
+      "about",
+      "who",
       "founder",
-      "story",
-      "roadmap",
       "license",
       "terms",
+      "legal",
       "orox",
-      "about",
     ],
-    reply: `ORoX Robotics builds tactile, offline-first desk hardware designed to feel alive without cloud bloat. v1 launches with core emotions, sensors, haptics, and timers, with v1.x planning interactive voice upgrades. Read more on our About page or email ${COMPANY_EMAIL}.`,
+    replies: [
+      "ORoX Robotics builds tactile, offline-first desk hardware designed to feel alive without cloud bloat. Check /about for our story!",
+    ],
     links: [
       { label: "About ORoX", href: "/about" },
-      { label: "Terms & License", href: "/terms#license" },
+      { label: "Terms & License", href: "/terms" },
     ],
+    suggestions: ["How can I contact you?", "Updates & Gallery?"],
   },
 ];
 
-export function answerOroxQuestion(rawQuery: string): KnowledgeMatch {
-  const q = rawQuery.toLowerCase().trim();
-  if (!q) {
+export function answerOroxQuestion(input: string): KnowledgeMatch {
+  const normalized = input.toLowerCase().trim();
+  if (!normalized) {
     return {
-      reply:
-        "Ask me anything about ORoX Robotics, our v1 desk companion, offline mode, ৳11,900 BDT pricing, Bangladeshi phone/account sign-in, Customer Gallery, or how to contact us!",
-      suggestions: ["What is ORoX?", "Does it work offline?", "Price & colors?"],
+      reply: "Ask me anything about ORoX—specs, pricing, offline mode, or even a robot joke!",
+      mood: "curious",
+      suggestions: INTENT_RULES[0].suggestions,
     };
   }
 
-  const tokens = q.replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter(Boolean);
   let bestRule: IntentRule | null = null;
   let bestScore = 0;
 
@@ -342,16 +381,15 @@ export function answerOroxQuestion(rawQuery: string): KnowledgeMatch {
     let score = 0;
     if (rule.phrases) {
       for (const phrase of rule.phrases) {
-        if (q.includes(phrase)) score += 4;
+        if (normalized.includes(phrase)) score += 4;
       }
     }
+    const tokens = normalized.split(/[^a-z0-9-]+/);
     for (const kw of rule.keywords) {
-      if (tokens.includes(kw)) {
-        score += 2;
-      } else if (kw.length > 4 && q.includes(kw)) {
-        score += 1;
-      }
+      if (tokens.includes(kw)) score += 2;
+      else if (kw.length > 3 && normalized.includes(kw)) score += 1;
     }
+
     if (score > bestScore) {
       bestScore = score;
       bestRule = rule;
@@ -359,24 +397,23 @@ export function answerOroxQuestion(rawQuery: string): KnowledgeMatch {
   }
 
   if (bestRule && bestScore > 0) {
+    const reply =
+      bestRule.replies[Math.floor(Math.random() * bestRule.replies.length)];
     return {
-      reply: bestRule.reply,
+      reply,
+      mood: bestRule.mood,
       links: bestRule.links,
       suggestions: bestRule.suggestions,
     };
   }
 
   return {
-    reply: `I don't have that exact detail in my training yet, but our team at ${COMPANY_EMAIL} will gladly answer! You can also browse our FAQ or reach out on the Contact page.`,
+    reply: `Hmm, my tiny circuits aren't 100% sure on that one! Email ${COMPANY_EMAIL} or ask about ORoX v1 features, ৳11,900 pricing, or offline mode.`,
+    mood: "sleepy",
     links: [
+      { label: "Read FAQ", href: "/faq" },
       { label: "Contact Us", href: "/contact" },
-      { label: "View FAQ", href: "/faq" },
     ],
-    suggestions: [
-      "What is ORoX?",
-      "Price & colors?",
-      "How does account & shipping work?",
-      "How can I contact you?",
-    ],
+    suggestions: ["What is ORoX?", "Price & colors?", "Tell me a joke"],
   };
 }

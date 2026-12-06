@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
-import type { ChatActionLink } from "@/lib/chatbot-kb";
+import type { AssistantMood, ChatActionLink } from "@/lib/chatbot-kb";
 
 interface ChatMessage {
   id: string;
@@ -25,26 +25,118 @@ const WELCOME_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm the ORoX Assistant. Ask me anything about ORoX Robotics, our v1 desk companion, offline mode, pricing, shipping, or how to reach us.",
+    "Beep-boop! I'm ORoX Assistant. Ask me anything short & sweet about ORoX v1, pricing, offline mode, or even a joke!",
 };
 
-function MiniRobotBadge({ thinking = false }: { thinking?: boolean }) {
+function MiniRobotBadge({
+  thinking = false,
+  mood = "idle",
+}: {
+  thinking?: boolean;
+  mood?: AssistantMood;
+}) {
+  const eyeColor =
+    mood === "love"
+      ? "#ff4d8d"
+      : mood === "curious"
+      ? "#26E0C7"
+      : mood === "proud"
+      ? "#FFB800"
+      : "#ff7b00";
+
+  const bezelColor =
+    mood === "love"
+      ? "#ff4d8d"
+      : mood === "curious"
+      ? "#26E0C7"
+      : "#ff7300";
+
+  const renderEye = (side: "left" | "right") => {
+    if (thinking) {
+      return (
+        <span
+          className="h-[6px] w-[6px] rounded-[2px] bg-[#26E0C7] shadow-[0_0_6px_#26E0C7] animate-pulse"
+          style={side === "right" ? { animationDelay: "180ms" } : undefined}
+        />
+      );
+    }
+    if (mood === "wink" && side === "right") {
+      return (
+        <span
+          className="h-[2px] w-[6px] rounded-full"
+          style={{ background: eyeColor, boxShadow: `0 0 6px ${eyeColor}` }}
+        />
+      );
+    }
+    if (mood === "sleepy") {
+      return (
+        <span
+          className="h-[2px] w-[6px] rounded-full opacity-80"
+          style={{ background: eyeColor, boxShadow: `0 0 5px ${eyeColor}` }}
+        />
+      );
+    }
+    if (mood === "happy") {
+      return (
+        <span
+          className="h-[4px] w-[6px] rounded-t-full border-t-[2px] border-x-[1.5px] bg-transparent"
+          style={{ borderColor: eyeColor }}
+        />
+      );
+    }
+    if (mood === "love") {
+      return (
+        <span
+          className="text-[7px] leading-none animate-pulse"
+          style={{ color: eyeColor, textShadow: `0 0 6px ${eyeColor}` }}
+        >
+          ♥
+        </span>
+      );
+    }
+    if (mood === "curious" && side === "right") {
+      return (
+        <span
+          className="h-[7px] w-[7px] rounded-full transition-all"
+          style={{ background: eyeColor, boxShadow: `0 0 6px ${eyeColor}` }}
+        />
+      );
+    }
+    return (
+      <span
+        className="h-[6px] w-[6px] rounded-[2px] orox-eye-blink transition-colors"
+        style={{ background: eyeColor, boxShadow: `0 0 6px ${eyeColor}` }}
+      />
+    );
+  };
+
   return (
-    <span className="relative inline-flex h-7 w-9 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#3b3b3f] to-[#232326] p-[2.5px] shadow-[0_2px_10px_rgba(255,115,0,0.28)] shrink-0">
-      <span className="absolute -left-[2.5px] top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-full bg-[#ff7300]" />
-      <span className="absolute -right-[2.5px] top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-full bg-[#ff7300]" />
-      <span className="flex h-full w-full items-center justify-center gap-[3px] rounded-[7px] border-[1.5px] border-[#ff7300] bg-[#0D0D0F] shadow-inner">
-        <span
-          className={`h-[6px] w-[6px] rounded-[2px] bg-[#ff7b00] shadow-[0_0_6px_#ff7b00] ${
-            thinking ? "animate-pulse" : "orox-eye-blink"
-          }`}
-        />
-        <span
-          className={`h-[6px] w-[6px] rounded-[2px] bg-[#ff7b00] shadow-[0_0_6px_#ff7b00] ${
-            thinking ? "animate-pulse" : "orox-eye-blink"
-          }`}
-          style={thinking ? { animationDelay: "180ms" } : undefined}
-        />
+    <span
+      className="relative inline-flex h-7 w-9 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#3b3b3f] to-[#232326] p-[2.5px] shrink-0 transition-transform duration-300"
+      style={{
+        boxShadow: `0 2px 10px ${bezelColor}44`,
+        transform:
+          mood === "happy" || mood === "love"
+            ? "scale(1.06)"
+            : mood === "curious"
+            ? "rotate(-4deg)"
+            : undefined,
+      }}
+    >
+      <span
+        className="absolute -left-[2.5px] top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-full transition-colors"
+        style={{ background: bezelColor }}
+      />
+      <span
+        className="absolute -right-[2.5px] top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-full transition-colors"
+        style={{ background: bezelColor }}
+      />
+      <span
+        className="flex h-full w-full items-center justify-center gap-[3px] rounded-[7px] border-[1.5px] bg-[#0D0D0F] shadow-inner transition-colors"
+        style={{ borderColor: bezelColor }}
+      >
+        {renderEye("left")}
+        {renderEye("right")}
       </span>
     </span>
   );
@@ -60,6 +152,7 @@ export function OroxChatbot() {
   );
   const [input, setInput] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  const [botMood, setBotMood] = React.useState<AssistantMood>("idle");
   const [resetSpin, setResetSpin] = React.useState(0);
   const listRef = React.useRef<HTMLDivElement>(null);
 
@@ -108,10 +201,16 @@ export function OroxChatbot() {
         links: Array.isArray(data.links) ? data.links : undefined,
       };
       setMessages((prev) => [...prev, botMsg]);
+      if (res.ok && data.mood) {
+        setBotMood(data.mood as AssistantMood);
+      } else if (!res.ok) {
+        setBotMood("sleepy");
+      }
       if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
         setSuggestions(data.suggestions);
       }
     } catch {
+      setBotMood("sleepy");
       setMessages((prev) => [
         ...prev,
         {
@@ -129,6 +228,7 @@ export function OroxChatbot() {
 
   function handleReset() {
     setResetSpin((s) => s - 360);
+    setBotMood("idle");
     setMessages([WELCOME_MESSAGE]);
     setSuggestions(INITIAL_SUGGESTIONS);
   }
@@ -149,7 +249,7 @@ export function OroxChatbot() {
           >
             <header className="relative flex items-center justify-between border-b border-[rgba(255,255,255,0.09)] bg-gradient-to-r from-[#26E0C7]/[0.08] via-transparent to-[#FF5B2E]/[0.06] px-4 py-3.5">
               <div className="flex items-center gap-3">
-                <MiniRobotBadge thinking={busy} />
+                <MiniRobotBadge thinking={busy} mood={botMood} />
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h2 className="text-sm font-semibold text-[#F3F3F0] leading-tight tracking-tight">
@@ -327,7 +427,7 @@ export function OroxChatbot() {
         aria-label={open ? "Close ORoX Assistant" : "Open ORoX Assistant"}
         className="group relative inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,255,255,0.16)] bg-[#17171a]/95 px-4 py-2.5 text-xs font-medium text-[#F3F3F0] shadow-[0_12px_32px_rgba(0,0,0,0.42),0_0_0_1px_rgba(38,224,199,0.12)] backdrop-blur-xl hover:border-[#26E0C7]/55 transition-colors cursor-pointer"
       >
-        <MiniRobotBadge thinking={open && busy} />
+        <MiniRobotBadge thinking={open && busy} mood={botMood} />
         <span className="hidden sm:inline tracking-tight">
           {open ? "Close chat" : "Ask ORoX"}
         </span>
