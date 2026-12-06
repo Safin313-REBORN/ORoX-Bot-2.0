@@ -294,13 +294,13 @@ export function Robot({
       {/* Floor shadow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[8%] right-[8%] -bottom-[38px] h-[34px] blur-[8px]"
+        className="pointer-events-none absolute left-[18%] right-[18%] -bottom-[18px] h-[24px] blur-[8px]"
         style={{ background: "radial-gradient(#000, transparent 70%)" }}
       />
       <div className="tilt">
         <div
           ref={activeBodyRef}
-          className="orox-body"
+          className="orox-figure"
           style={
             colorPalette
               ? ({
@@ -312,9 +312,15 @@ export function Robot({
               : undefined
           }
         >
-          <i className="orox-led" aria-hidden="true" />
-          {screenNode}
-          <i className="orox-grill" aria-hidden="true" />
+          <div className="orox-body">
+            {screenNode}
+          </div>
+          <div className="orox-torso" aria-hidden="true">
+            <span className="orox-arm orox-arm-l" />
+            <span className="orox-arm orox-arm-r" />
+            <span className="orox-leg orox-leg-l" />
+            <span className="orox-leg orox-leg-r" />
+          </div>
         </div>
       </div>
     </div>

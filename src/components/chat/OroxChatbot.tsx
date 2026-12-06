@@ -30,15 +30,17 @@ const WELCOME_MESSAGE: ChatMessage = {
 
 function MiniRobotBadge({ thinking = false }: { thinking?: boolean }) {
   return (
-    <span className="relative inline-flex h-7 w-8 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#F8F8F5] to-[#DCDCD6] p-[2.5px] shadow-[0_2px_10px_rgba(38,224,199,0.22)] shrink-0">
-      <span className="flex h-full w-full items-center justify-center gap-[4px] rounded-[7px] bg-[#0A0A0B] shadow-inner">
+    <span className="relative inline-flex h-7 w-9 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#3b3b3f] to-[#232326] p-[2.5px] shadow-[0_2px_10px_rgba(255,115,0,0.28)] shrink-0">
+      <span className="absolute -left-[2.5px] top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-full bg-[#ff7300]" />
+      <span className="absolute -right-[2.5px] top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-full bg-[#ff7300]" />
+      <span className="flex h-full w-full items-center justify-center gap-[3px] rounded-[7px] border-[1.5px] border-[#ff7300] bg-[#0D0D0F] shadow-inner">
         <span
-          className={`h-[7px] w-[3px] rounded-full bg-[#26E0C7] shadow-[0_0_6px_#26E0C7] ${
+          className={`h-[6px] w-[6px] rounded-[2px] bg-[#ff7b00] shadow-[0_0_6px_#ff7b00] ${
             thinking ? "animate-pulse" : "orox-eye-blink"
           }`}
         />
         <span
-          className={`h-[7px] w-[3px] rounded-full bg-[#26E0C7] shadow-[0_0_6px_#26E0C7] ${
+          className={`h-[6px] w-[6px] rounded-[2px] bg-[#ff7b00] shadow-[0_0_6px_#ff7b00] ${
             thinking ? "animate-pulse" : "orox-eye-blink"
           }`}
           style={thinking ? { animationDelay: "180ms" } : undefined}
