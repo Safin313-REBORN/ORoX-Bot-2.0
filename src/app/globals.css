@@ -736,14 +736,16 @@ body.go #hero-robot-drop {
   height: 11cqw;
   background: none;
   box-shadow: none;
-  border: 2.6cqw solid var(--eye);
+  border: 2.8cqw solid #ff7b00;
   border-bottom: 0;
   border-radius: 99cqw 99cqw 0 0;
   animation: none;
 }
 [data-mood="happy"] .orox-mouth {
+  opacity: 1;
   width: 22cqw;
   height: 10cqw;
+  border-color: #ff7b00;
 }
 [data-mood="love"] .orox-eye {
   background: none;
@@ -759,6 +761,7 @@ body.go #hero-robot-drop {
   line-height: 1;
 }
 [data-mood="love"] .orox-mouth {
+  opacity: 1;
   width: 20cqw;
   height: 9cqw;
   border-color: #ff6f7d;
@@ -774,10 +777,11 @@ body.go #hero-robot-drop {
   animation: none;
 }
 [data-mood="sleepy"] .orox-mouth {
+  opacity: 1;
   width: 5cqw;
   height: 2cqw;
   border: 0;
-  background: var(--eye);
+  background: #ff7b00;
   border-radius: 2cqw;
 }
 [data-mood="sleepy"] .orox-zz {
@@ -800,15 +804,16 @@ body.go #hero-robot-drop {
   --eye: #9db4ff;
 }
 [data-mood="dizzy"] .orox-eye {
-  width: 24cqw;
-  height: 24cqw;
+  width: 22cqw;
+  height: 22cqw;
   border-radius: 50%;
-  background: none;
-  box-shadow: none;
-  border: 2.4cqw dashed var(--eye);
+  background: radial-gradient(circle, rgba(157, 180, 255, 0.2) 0%, transparent 65%);
+  box-shadow: 0 0 10cqw rgba(157, 180, 255, 0.35);
+  border: 2.6cqw dashed var(--eye);
   animation: spinEye 0.9s linear infinite;
 }
 [data-mood="dizzy"] .orox-mouth {
+  opacity: 1;
   width: 9cqw;
   height: 9cqw;
   border: 2.2cqw solid var(--eye);
@@ -824,6 +829,7 @@ body.go #hero-robot-drop {
 }
 [data-mood="angry"] .orox-eye {
   height: 20cqw;
+  background: #ff7a5c;
   animation: none;
 }
 [data-mood="angry"] .orox-eye:first-child {
@@ -833,6 +839,7 @@ body.go #hero-robot-drop {
   clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 100%);
 }
 [data-mood="angry"] .orox-mouth {
+  opacity: 1;
   border-bottom: 0;
   border-top: 2.2cqw solid var(--eye);
   border-radius: 50% 50% 0 0;
@@ -842,6 +849,9 @@ body.go #hero-robot-drop {
   height: 2.4cqw;
   border-radius: 2cqw;
   animation: none;
+}
+[data-mood="wink"] .orox-mouth {
+  opacity: 1;
 }
 [data-mood="wink"] .orox-mouth {
   width: 20cqw;

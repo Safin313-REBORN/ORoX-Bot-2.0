@@ -599,20 +599,72 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv col-span-2 lg:col-span-2 lg:row-span-2"
+              className="bento-tile rv col-span-2 lg:col-span-2 lg:row-span-2 relative overflow-hidden"
               style={{ "--d": "0s" } as React.CSSProperties}
             >
-              <span className="mono">01</span>
-              <div className="flex-1 grid place-items-center min-h-0 my-2">
-                <Robot mood={bentoMood} size="sm" showBody={false} />
+              <div className="flex items-center justify-between gap-2">
+                <span className="mono">01</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,115,0,0.3)] bg-[rgba(255,115,0,0.08)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#FF7B00]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF7B00] animate-pulse" />
+                  {bentoMood}
+                </span>
               </div>
-              <div>
-                <h3 className="text-[19px] font-medium tracking-[-0.02em]">
-                  Living emotions
-                </h3>
-                <p className="text-[14px] text-[#8B8B92]">
-                  Touch, shake and movement trigger dozens of faces.
-                </p>
+
+              <div className="relative flex-1 grid place-items-center min-h-0 my-2">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-44 w-44 rounded-full blur-3xl opacity-25 transition-colors duration-500"
+                  style={{
+                    background:
+                      bentoMood === "dizzy"
+                        ? "#9db4ff"
+                        : bentoMood === "love"
+                        ? "#ff6f7d"
+                        : "#ff7300",
+                  }}
+                />
+                <div className="transition-transform duration-500 hover:scale-[1.03]">
+                  <Robot
+                    mood={bentoMood}
+                    size="sm"
+                    showBody
+                    interactive
+                    soundEnabled={sound}
+                    onMoodChange={setBentoMood}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {(["happy", "love", "dizzy", "sleepy", "wink"] as RobotMood[]).map(
+                    (m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => {
+                          setBentoMood(m);
+                          chirp(480 + Math.random() * 240, 0.1, "sine", sound);
+                        }}
+                        className={`rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                          bentoMood === m
+                            ? "bg-[#FF5B2E] text-white shadow-[0_2px_10px_rgba(255,91,46,0.35)]"
+                            : "border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] text-[#8B8B92] hover:border-[rgba(255,255,255,0.25)] hover:text-[#F3F3F0]"
+                        }`}
+                      >
+                        {m === "love" ? "purr" : m}
+                      </button>
+                    )
+                  )}
+                </div>
+                <div>
+                  <h3 className="text-[19px] font-medium tracking-[-0.02em]">
+                    Living emotions
+                  </h3>
+                  <p className="text-[14px] text-[#8B8B92]">
+                    Touch, shake and movement trigger dozens of faces.
+                  </p>
+                </div>
               </div>
             </div>
 
