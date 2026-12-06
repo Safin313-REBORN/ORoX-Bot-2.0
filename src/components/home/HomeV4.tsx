@@ -324,73 +324,26 @@ export function HomeV4() {
         ref={heroRef}
         id="hero"
         onPointerMove={handleHeroPointerMove}
-        className="relative min-h-screen grid items-center pt-[120px] pb-[60px] overflow-hidden"
+        className="relative min-h-screen flex items-center justify-center pt-[108px] pb-[64px] overflow-hidden"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(620px circle at var(--mx, 70%) var(--my, 40%), rgba(255,255,255,0.055), transparent 60%)",
+              "radial-gradient(640px circle at var(--mx, 50%) var(--my, 35%), rgba(255,115,0,0.08), transparent 60%)",
           }}
         />
-        <div className="mx-auto max-w-[1200px] w-full px-[28px] grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-[40px] items-center relative">
-          <div id="hl">
-            <p
-              className="mono fi mb-[22px]"
-              style={{ "--d": "0.5s" } as React.CSSProperties}
-            >
-              Desk companion · Version 1
-            </p>
-            <h1 className="text-[clamp(50px,8.4vw,116px)] font-medium tracking-[-0.055em] leading-[0.93]">
-              <span className="wd">
-                <i style={{ "--d": "0.7s" } as React.CSSProperties}>Your</i>
-              </span>{" "}
-              <span className="wd">
-                <i style={{ "--d": "0.78s" } as React.CSSProperties}>desk,</i>
-              </span>
-              <br />
-              <span className="wd text-[#55555c]">
-                <i style={{ "--d": "0.9s" } as React.CSSProperties}>alive.</i>
-              </span>
-            </h1>
-
-            <p
-              className="fi my-[30px] mb-[36px] max-w-[440px] text-[#8B8B92] text-[18px] font-light"
-              style={{ "--d": "1.1s" } as React.CSSProperties}
-            >
-              ORoX reacts to touch, shakes and movement with expressive faces.
-              It tells the time and weather, speaks for you and keeps you
-              company, online or offline.
-            </p>
-
-            <div
-              className="fi flex gap-[12px] flex-wrap"
-              style={{ "--d": "1.25s" } as React.CSSProperties}
-            >
-              <a
-                href="#join"
-                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
-              >
-                Get early access
-              </a>
-              <a
-                href="#story"
-                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full border border-[rgba(255,255,255,0.09)] text-[#F3F3F0] font-medium text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
-              >
-                See it react
-              </a>
-            </div>
-          </div>
-
-          <div className="grid justify-items-center select-none relative">
-            <div className="relative grid place-items-center w-full">
+        <div className="mx-auto max-w-[920px] w-full px-[24px] flex flex-col items-center text-center relative">
+          {/* Centered Auto-Moving Robot */}
+          <div className="grid justify-items-center select-none relative w-full">
+            <div className="relative grid place-items-center w-full py-4">
               {/* Orbit ring */}
               <div
                 aria-hidden="true"
-                className="orbit-ring hidden lg:block absolute w-[min(560px,118%)] aspect-square border border-dashed border-[rgba(255,255,255,0.12)] rounded-full pointer-events-none"
+                className="orbit-ring hidden sm:block absolute w-[min(440px,86vw)] aspect-square border border-dashed border-[rgba(255,255,255,0.12)] rounded-full pointer-events-none"
               >
-                <div className="absolute inset-[12%] border border-[rgba(255,255,255,0.05)] rounded-full" />
+                <div className="absolute inset-[13%] border border-[rgba(255,255,255,0.05)] rounded-full" />
                 <b
                   className="absolute inset-0"
                   style={{ transform: "rotate(20deg)" }}
@@ -430,7 +383,7 @@ export function HomeV4() {
                 <Robot
                   mood={mood}
                   view={view}
-                  size="lg"
+                  size="md"
                   interactive
                   soundEnabled={sound}
                   dataCursor="Poke"
@@ -444,8 +397,8 @@ export function HomeV4() {
 
             {/* Segmented control bar */}
             <div
-              className="fi mt-[56px] flex flex-wrap justify-center gap-[6px] p-[6px] rounded-[20px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)] max-w-[440px]"
-              style={{ "--d": "1.5s" } as React.CSSProperties}
+              className="fi mt-[28px] flex flex-wrap justify-center gap-[6px] p-[6px] rounded-[20px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)] max-w-[480px]"
+              style={{ "--d": "1.35s" } as React.CSSProperties}
             >
               {MOOD_BUTTONS.map((m) => (
                 <button
@@ -496,11 +449,59 @@ export function HomeV4() {
             </div>
 
             <p
-              className="mono fi mt-[16px]"
-              style={{ "--d": "1.6s" } as React.CSSProperties}
+              className="mono fi mt-[12px]"
+              style={{ "--d": "1.5s" } as React.CSSProperties}
             >
               Tap · hold · drag &amp; shake the robot
             </p>
+          </div>
+
+          {/* Professional Centered Typography Below Robot */}
+          <div id="hl" className="mt-[28px] flex flex-col items-center">
+            <p
+              className="mono fi mb-[14px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3.5 py-1 text-[11px]"
+              style={{ "--d": "0.5s" } as React.CSSProperties}
+            >
+              Desk companion · Version 1
+            </p>
+            <h1 className="text-[clamp(44px,6.8vw,86px)] font-semibold tracking-[-0.045em] leading-[0.98]">
+              <span className="wd">
+                <i style={{ "--d": "0.7s" } as React.CSSProperties}>Your</i>
+              </span>{" "}
+              <span className="wd">
+                <i style={{ "--d": "0.78s" } as React.CSSProperties}>desk,</i>
+              </span>{" "}
+              <span className="wd text-[#FF5B2E]">
+                <i style={{ "--d": "0.9s" } as React.CSSProperties}>alive.</i>
+              </span>
+            </h1>
+
+            <p
+              className="fi my-[18px] mb-[26px] max-w-[560px] text-[#8B8B92] text-[17px] leading-relaxed font-normal"
+              style={{ "--d": "1.1s" } as React.CSSProperties}
+            >
+              ORoX reacts to touch, shakes and movement with expressive faces.
+              It tells the time and weather, speaks for you and keeps you
+              company, online or offline.
+            </p>
+
+            <div
+              className="fi flex justify-center gap-[12px] flex-wrap"
+              style={{ "--d": "1.25s" } as React.CSSProperties}
+            >
+              <a
+                href="#join"
+                className="v4-btn inline-flex items-center gap-2 px-[24px] py-[12px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
+              >
+                Get early access
+              </a>
+              <a
+                href="#story"
+                className="v4-btn inline-flex items-center gap-2 px-[24px] py-[12px] rounded-full border border-[rgba(255,255,255,0.12)] text-[#F3F3F0] font-medium text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
+              >
+                See it react
+              </a>
+            </div>
           </div>
         </div>
       </header>
