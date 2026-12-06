@@ -948,7 +948,7 @@ export function HomeV4() {
       </section>
 
       {/* SPECIFICATIONS */}
-      <section id="specs" className="pt-[20px] pb-[130px]">
+      <section id="specs" className="pt-[20px] pb-[56px]">
         <div className="mx-auto max-w-[1200px] px-[28px]">
           <p className="mono rv">Specifications</p>
           <h2 className="rv text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
@@ -985,7 +985,7 @@ export function HomeV4() {
       </section>
 
       {/* WAITLIST */}
-      <section id="join" className="py-[130px] text-center">
+      <section id="join" className="py-[64px] text-center">
         <div className="mx-auto max-w-[1200px] px-[28px] rv">
           <p className="mono">Early access</p>
           <h2 className="text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
