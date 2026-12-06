@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight, RotateCcw, Send, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import type { ChatActionLink } from "@/lib/chatbot-kb";
 
@@ -27,12 +28,21 @@ const WELCOME_MESSAGE: ChatMessage = {
     "Hi! I'm the ORoX Assistant. Ask me anything about ORoX Robotics, our v1 desk companion, offline mode, pricing, shipping, or how to reach us.",
 };
 
-function MiniRobotBadge() {
+function MiniRobotBadge({ thinking = false }: { thinking?: boolean }) {
   return (
-    <span className="relative inline-flex h-6 w-7 items-center justify-center rounded-[8px] bg-[#F3F3F0] p-[2.5px] shrink-0">
-      <span className="flex h-full w-full items-center justify-center gap-[3.5px] rounded-[5.5px] bg-[#0A0A0B]">
-        <span className="h-[6px] w-[3px] rounded-full bg-[#26E0C7]" />
-        <span className="h-[6px] w-[3px] rounded-full bg-[#26E0C7]" />
+    <span className="relative inline-flex h-7 w-8 items-center justify-center rounded-[10px] bg-gradient-to-b from-[#F8F8F5] to-[#DCDCD6] p-[2.5px] shadow-[0_2px_10px_rgba(38,224,199,0.22)] shrink-0">
+      <span className="flex h-full w-full items-center justify-center gap-[4px] rounded-[7px] bg-[#0A0A0B] shadow-inner">
+        <span
+          className={`h-[7px] w-[3px] rounded-full bg-[#26E0C7] shadow-[0_0_6px_#26E0C7] ${
+            thinking ? "animate-pulse" : "orox-eye-blink"
+          }`}
+        />
+        <span
+          className={`h-[7px] w-[3px] rounded-full bg-[#26E0C7] shadow-[0_0_6px_#26E0C7] ${
+            thinking ? "animate-pulse" : "orox-eye-blink"
+          }`}
+          style={thinking ? { animationDelay: "180ms" } : undefined}
+        />
       </span>
     </span>
   );
@@ -48,11 +58,15 @@ export function OroxChatbot() {
   );
   const [input, setInput] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  const [resetSpin, setResetSpin] = React.useState(0);
   const listRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     if (!open || !listRef.current) return;
-    listRef.current.scrollTop = listRef.current.scrollHeight;
+    listRef.current.scrollTo({
+      top: listRef.current.scrollHeight,
+      behavior: "smooth",
+    });
   }, [messages, open, busy]);
 
   async function sendMessage(text: string) {
@@ -112,162 +126,210 @@ export function OroxChatbot() {
   }
 
   function handleReset() {
+    setResetSpin((s) => s - 360);
     setMessages([WELCOME_MESSAGE]);
     setSuggestions(INITIAL_SUGGESTIONS);
   }
 
   return (
     <div className="fixed bottom-5 right-5 z-[80] flex flex-col items-end gap-3">
-      {open && (
-        <section
-          aria-label="ORoX Assistant Chat"
-          className="flex h-[min(500px,calc(100vh-110px))] w-[min(380px,calc(100vw-28px))] flex-col overflow-hidden rounded-[22px] border border-[rgba(255,255,255,0.12)] bg-[#121214]/95 shadow-2xl backdrop-blur-md"
-        >
-          <header className="flex items-center justify-between border-b border-[rgba(255,255,255,0.09)] px-4 py-3.5">
-            <div className="flex items-center gap-2.5">
-              <MiniRobotBadge />
-              <div>
-                <h2 className="text-sm font-semibold text-[#F3F3F0] leading-tight">
-                  ORoX Assistant
-                </h2>
-                <p className="text-[11px] text-[#26E0C7]">
-                  Online · Company &amp; Product Q&amp;A
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={handleReset}
-                aria-label="Reset conversation"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#8B8B92] hover:bg-white/5 hover:text-[#F3F3F0] cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close chat"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#8B8B92] hover:bg-white/5 hover:text-[#F3F3F0] cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </header>
-
-          <div
-            ref={listRef}
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-[13px]"
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            key="orox-chat-panel"
+            aria-label="ORoX Assistant Chat"
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            style={{ transformOrigin: "bottom right" }}
+            className="flex h-[min(530px,calc(100vh-110px))] w-[min(390px,calc(100vw-28px))] flex-col overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.14)] bg-[#121214]/95 shadow-[0_24px_64px_rgba(0,0,0,0.55),0_0_0_1px_rgba(38,224,199,0.08)] backdrop-blur-xl"
           >
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`flex flex-col ${
-                  m.role === "user" ? "items-end" : "items-start"
-                }`}
-              >
-                <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
-                    m.role === "user"
-                      ? "bg-[#FF5B2E] text-white rounded-br-sm"
-                      : "border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-[#F3F3F0] rounded-bl-sm"
+            <header className="relative flex items-center justify-between border-b border-[rgba(255,255,255,0.09)] bg-gradient-to-r from-[#26E0C7]/[0.08] via-transparent to-[#FF5B2E]/[0.06] px-4 py-3.5">
+              <div className="flex items-center gap-3">
+                <MiniRobotBadge thinking={busy} />
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <h2 className="text-sm font-semibold text-[#F3F3F0] leading-tight tracking-tight">
+                      ORoX Assistant
+                    </h2>
+                    <Sparkles className="h-3 w-3 text-[#26E0C7]/80" />
+                  </div>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#26E0C7]">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#26E0C7] opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#26E0C7]" />
+                    </span>
+                    <span>Online · Company &amp; Product Q&amp;A</span>
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                <motion.button
+                  type="button"
+                  onClick={handleReset}
+                  whileTap={{ scale: 0.9 }}
+                  aria-label="Reset conversation"
+                  title="Reset conversation"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#8B8B92] hover:bg-white/10 hover:text-[#F3F3F0] transition-colors cursor-pointer"
+                >
+                  <motion.span
+                    animate={{ rotate: resetSpin }}
+                    transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                    className="inline-flex"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                  </motion.span>
+                </motion.button>
+                <motion.button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  whileTap={{ scale: 0.9 }}
+                  aria-label="Close chat"
+                  title="Close chat"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#8B8B92] hover:bg-white/10 hover:text-[#F3F3F0] transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </motion.button>
+              </div>
+            </header>
+
+            <div
+              ref={listRef}
+              className="chat-scrollbar flex-1 space-y-3.5 overflow-y-auto px-4 py-4 text-[13px]"
+            >
+              {messages.map((m) => (
+                <motion.div
+                  key={m.id}
+                  initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 26 }}
+                  className={`flex flex-col ${
+                    m.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
-                  {m.content}
-                </div>
-
-                {m.links && m.links.length > 0 && (
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {m.links.map((lnk) =>
-                      lnk.href.startsWith("mailto:") ? (
-                        <a
-                          key={lnk.href}
-                          href={lnk.href}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#26E0C7]/35 bg-[#26E0C7]/10 px-2.5 py-1 text-[11px] text-[#26E0C7] hover:bg-[#26E0C7]/20 transition-colors"
-                        >
-                          <span>{lnk.label}</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
-                      ) : (
-                        <Link
-                          key={lnk.href}
-                          href={lnk.href}
-                          onClick={() => setOpen(false)}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#26E0C7]/35 bg-[#26E0C7]/10 px-2.5 py-1 text-[11px] text-[#26E0C7] hover:bg-[#26E0C7]/20 transition-colors"
-                        >
-                          <span>{lnk.label}</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </Link>
-                      )
-                    )}
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-relaxed ${
+                      m.role === "user"
+                        ? "rounded-br-sm bg-gradient-to-br from-[#FF5B2E] to-[#e9471b] text-white shadow-[0_6px_18px_rgba(255,91,46,0.28)]"
+                        : "rounded-bl-sm border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B]/95 text-[#F3F3F0] shadow-[0_4px_14px_rgba(0,0,0,0.22)]"
+                    }`}
+                  >
+                    {m.content}
                   </div>
-                )}
-              </div>
-            ))}
 
-            {busy && (
-              <div className="flex items-start">
-                <div className="rounded-2xl rounded-bl-sm border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] px-4 py-2.5">
-                  <NewtonsCradleLoader size={18} color="#26E0C7" label="Thinking" />
-                </div>
+                  {m.links && m.links.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.links.map((lnk) =>
+                        lnk.href.startsWith("mailto:") ? (
+                          <motion.a
+                            key={lnk.href}
+                            href={lnk.href}
+                            whileHover={{ y: -1 }}
+                            whileTap={{ scale: 0.96 }}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#26E0C7]/35 bg-[#26E0C7]/10 px-2.5 py-1 text-[11px] font-medium text-[#26E0C7] hover:border-[#26E0C7]/60 hover:bg-[#26E0C7]/20 transition-colors"
+                          >
+                            <span>{lnk.label}</span>
+                            <ArrowUpRight className="h-3 w-3" />
+                          </motion.a>
+                        ) : (
+                          <motion.div
+                            key={lnk.href}
+                            whileHover={{ y: -1 }}
+                            whileTap={{ scale: 0.96 }}
+                          >
+                            <Link
+                              href={lnk.href}
+                              onClick={() => setOpen(false)}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#26E0C7]/35 bg-[#26E0C7]/10 px-2.5 py-1 text-[11px] font-medium text-[#26E0C7] hover:border-[#26E0C7]/60 hover:bg-[#26E0C7]/20 transition-colors"
+                            >
+                              <span>{lnk.label}</span>
+                              <ArrowUpRight className="h-3 w-3" />
+                            </Link>
+                          </motion.div>
+                        )
+                      )}
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+
+              {busy && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-start"
+                >
+                  <div className="rounded-2xl rounded-bl-sm border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B]/95 px-4 py-2.5">
+                    <NewtonsCradleLoader size={18} color="#26E0C7" label="Thinking" />
+                  </div>
+                </motion.div>
+              )}
+            </div>
+
+            {suggestions.length > 0 && (
+              <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-[rgba(255,255,255,0.07)] px-3 py-2.5">
+                {suggestions.map((s) => (
+                  <motion.button
+                    key={s}
+                    type="button"
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => sendMessage(s)}
+                    disabled={busy}
+                    className="shrink-0 rounded-full border border-[rgba(255,255,255,0.12)] bg-[#0A0A0B] px-3 py-1 text-[11px] font-medium text-[#8B8B92] hover:border-[#26E0C7]/50 hover:bg-[#26E0C7]/10 hover:text-[#26E0C7] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {s}
+                  </motion.button>
+                ))}
               </div>
             )}
-          </div>
 
-          {suggestions.length > 0 && (
-            <div className="flex gap-1.5 overflow-x-auto border-t border-[rgba(255,255,255,0.06)] px-3 py-2">
-              {suggestions.map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => sendMessage(s)}
-                  disabled={busy}
-                  className="shrink-0 rounded-full border border-[rgba(255,255,255,0.12)] bg-[#0A0A0B] px-2.5 py-1 text-[11px] text-[#8B8B92] hover:border-[#26E0C7]/40 hover:text-[#F3F3F0] transition-colors cursor-pointer"
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              sendMessage(input);
-            }}
-            className="flex items-center gap-2 border-t border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] px-3 py-2.5"
-          >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about ORoX..."
-              aria-label="Ask ORoX Assistant"
-              className="flex-1 bg-transparent px-2 text-xs text-[#F3F3F0] placeholder:text-[#6E6E76] outline-none"
-            />
-            <button
-              type="submit"
-              disabled={busy || !input.trim()}
-              aria-label="Send message"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF5B2E] text-white hover:bg-[#ff7448] disabled:opacity-40 transition-colors cursor-pointer"
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendMessage(input);
+              }}
+              className="border-t border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] p-2.5"
             >
-              <Send className="h-3.5 w-3.5" />
-            </button>
-          </form>
-        </section>
-      )}
+              <div className="flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[#121214] pl-3.5 pr-1.5 py-1.5 transition-all focus-within:border-[#26E0C7]/50 focus-within:ring-2 focus-within:ring-[#26E0C7]/15">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask about ORoX..."
+                  aria-label="Ask ORoX Assistant"
+                  className="flex-1 bg-transparent text-xs text-[#F3F3F0] placeholder:text-[#6E6E76] outline-none"
+                />
+                <motion.button
+                  type="submit"
+                  disabled={busy || !input.trim()}
+                  whileHover={input.trim() && !busy ? { scale: 1.06 } : undefined}
+                  whileTap={input.trim() && !busy ? { scale: 0.92 } : undefined}
+                  aria-label="Send message"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF5B2E] to-[#e9471b] text-white shadow-[0_4px_12px_rgba(255,91,46,0.35)] hover:brightness-110 disabled:opacity-35 disabled:shadow-none transition-all cursor-pointer"
+                >
+                  <Send className="h-3.5 w-3.5" />
+                </motion.button>
+              </div>
+            </form>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
-      <button
+      <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
+        whileHover={{ y: -2, scale: 1.03 }}
+        whileTap={{ scale: 0.95 }}
         aria-label={open ? "Close ORoX Assistant" : "Open ORoX Assistant"}
-        className="v4-btn inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,255,255,0.14)] bg-[#17171a]/90 px-4 py-2.5 text-xs font-medium text-[#F3F3F0] shadow-lg backdrop-blur-md hover:border-[#26E0C7]/50 transition-colors cursor-pointer"
+        className="group relative inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,255,255,0.16)] bg-[#17171a]/95 px-4 py-2.5 text-xs font-medium text-[#F3F3F0] shadow-[0_12px_32px_rgba(0,0,0,0.42),0_0_0_1px_rgba(38,224,199,0.12)] backdrop-blur-xl hover:border-[#26E0C7]/55 transition-colors cursor-pointer"
       >
-        <MiniRobotBadge />
-        <span className="hidden sm:inline">
+        <MiniRobotBadge thinking={open && busy} />
+        <span className="hidden sm:inline tracking-tight">
           {open ? "Close chat" : "Ask ORoX"}
         </span>
-      </button>
+      </motion.button>
     </div>
   );
 }

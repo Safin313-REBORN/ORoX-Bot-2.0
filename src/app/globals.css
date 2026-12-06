@@ -810,6 +810,56 @@ body.go #hero-robot-drop {
   animation: cartPop 0.5s;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+html.light .chat-scrollbar {
+  scrollbar-color: rgba(17, 21, 40, 0.18) transparent;
+}
+.chat-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(38, 224, 199, 0.45);
+}
+html.light .chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(17, 21, 40, 0.18);
+}
+html.light .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 91, 46, 0.5);
+}
+
+@keyframes oroxBlink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.15);
+  }
+}
+.orox-eye-blink {
+  animation: oroxBlink 4.2s infinite ease-in-out;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
