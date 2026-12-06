@@ -861,12 +861,12 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv col-span-2 lg:col-span-2"
+              className="bento-tile rv col-span-2 lg:col-span-2 gap-3 !h-auto min-h-[260px]"
               style={{ "--d": "0.56s" } as React.CSSProperties}
             >
               <span className="mono">09</span>
-              <div className="flex-1 grid place-items-center min-h-0 my-2 w-full">
-                <ul className="grid gap-[8px] text-[14px] w-full list-none">
+              <div className="w-full my-1">
+                <ul className="grid gap-[6px] text-[13px] w-full list-none">
                   {[
                     "Stand up and stretch",
                     "Drink some water",
@@ -874,7 +874,7 @@ export function HomeV4() {
                   ].map((todo, idx) => (
                     <li
                       key={todo}
-                      className="bg-[#1b1b1e] py-[10px] px-[14px] rounded-[12px]"
+                      className="bg-[#1b1b1e] py-[7px] px-[12px] rounded-[10px]"
                       style={{
                         animation: `slideUpItem 0.6s ${idx * 0.2}s backwards`,
                       }}
