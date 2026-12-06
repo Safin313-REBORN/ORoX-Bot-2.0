@@ -324,7 +324,7 @@ export function HomeV4() {
         ref={heroRef}
         id="hero"
         onPointerMove={handleHeroPointerMove}
-        className="relative min-h-screen flex items-center justify-center pt-[108px] pb-[64px] overflow-hidden"
+        className="relative min-h-screen flex items-center justify-center pt-[84px] pb-[28px] overflow-hidden"
       >
         <div
           aria-hidden="true"
@@ -337,42 +337,42 @@ export function HomeV4() {
         <div className="mx-auto max-w-[920px] w-full px-[24px] flex flex-col items-center text-center relative">
           {/* Centered Auto-Moving Robot */}
           <div className="grid justify-items-center select-none relative w-full">
-            <div className="relative grid place-items-center w-full py-4">
+            <div className="relative grid place-items-center w-full py-1">
               {/* Orbit ring */}
               <div
                 aria-hidden="true"
-                className="orbit-ring hidden sm:block absolute w-[min(440px,86vw)] aspect-square border border-dashed border-[rgba(255,255,255,0.12)] rounded-full pointer-events-none"
+                className="orbit-ring hidden sm:block absolute w-[min(360px,82vw)] aspect-square border border-dashed border-[rgba(255,255,255,0.12)] rounded-full pointer-events-none"
               >
                 <div className="absolute inset-[13%] border border-[rgba(255,255,255,0.05)] rounded-full" />
                 <b
                   className="absolute inset-0"
-                  style={{ transform: "rotate(-52deg)" }}
+                  style={{ transform: "rotate(-62deg)" }}
                 >
                   <span
-                    className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "-52deg" } as React.CSSProperties}
+                    className="orbit-chip absolute left-1/2 top-0 px-[11px] py-[5px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.12)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
+                    style={{ "--a": "-62deg" } as React.CSSProperties}
                   >
                     08:30
                   </span>
                 </b>
                 <b
                   className="absolute inset-0"
-                  style={{ transform: "rotate(52deg)" }}
+                  style={{ transform: "rotate(62deg)" }}
                 >
                   <span
-                    className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "52deg" } as React.CSSProperties}
+                    className="orbit-chip absolute left-1/2 top-0 px-[11px] py-[5px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.12)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
+                    style={{ "--a": "62deg" } as React.CSSProperties}
                   >
                     28° Sunny
                   </span>
                 </b>
                 <b
                   className="absolute inset-0"
-                  style={{ transform: "rotate(95deg)" }}
+                  style={{ transform: "rotate(-98deg)" }}
                 >
                   <span
-                    className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "95deg" } as React.CSSProperties}
+                    className="orbit-chip absolute left-1/2 top-0 px-[11px] py-[5px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.12)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
+                    style={{ "--a": "-98deg" } as React.CSSProperties}
                   >
                     ♪ chirp
                   </span>
@@ -383,7 +383,7 @@ export function HomeV4() {
                 <Robot
                   mood={mood}
                   view={view}
-                  size="md"
+                  size="sm"
                   interactive
                   soundEnabled={sound}
                   dataCursor="Poke"
@@ -397,7 +397,7 @@ export function HomeV4() {
 
             {/* Segmented control bar */}
             <div
-              className="fi mt-[28px] flex flex-wrap justify-center gap-[6px] p-[6px] rounded-[20px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)] max-w-[480px]"
+              className="fi mt-[16px] flex flex-wrap justify-center gap-[5px] p-[5px] rounded-[18px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)] max-w-[480px]"
               style={{ "--d": "1.35s" } as React.CSSProperties}
             >
               {MOOD_BUTTONS.map((m) => (
@@ -409,7 +409,7 @@ export function HomeV4() {
                     wake();
                     chirp(400 + Math.random() * 400, 0.12, "sine", sound);
                   }}
-                  className={`px-[12px] py-[7px] rounded-[12px] text-[13px] transition-colors cursor-pointer ${
+                  className={`px-[11px] py-[6px] rounded-[11px] text-[12px] transition-colors cursor-pointer ${
                     mood === m.id
                       ? "bg-[#F3F3F0] text-[#0A0A0B]"
                       : "text-[#8B8B92] hover:text-[#F3F3F0]"
@@ -418,7 +418,7 @@ export function HomeV4() {
                   {m.label}
                 </button>
               ))}
-              <i className="w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[4px]" />
+              <i className="w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[3px]" />
               {VIEW_BUTTONS.map((v) => (
                 <button
                   key={v.id}
@@ -427,7 +427,7 @@ export function HomeV4() {
                     setView(v.id);
                     chirp(500, 0.12, "sine", sound);
                   }}
-                  className={`px-[12px] py-[7px] rounded-[12px] text-[13px] transition-colors cursor-pointer ${
+                  className={`px-[11px] py-[6px] rounded-[11px] text-[12px] transition-colors cursor-pointer ${
                     view === v.id
                       ? "bg-[#F3F3F0] text-[#0A0A0B]"
                       : "text-[#8B8B92] hover:text-[#F3F3F0]"
@@ -442,14 +442,14 @@ export function HomeV4() {
                   toggleSound();
                   chirp(500, 0.12, "sine", !sound);
                 }}
-                className="px-[12px] py-[7px] rounded-[12px] text-[13px] text-[#8B8B92] hover:text-[#F3F3F0] cursor-pointer"
+                className="px-[11px] py-[6px] rounded-[11px] text-[12px] text-[#8B8B92] hover:text-[#F3F3F0] cursor-pointer"
               >
                 {sound ? "Sound on" : "Sound off"}
               </button>
             </div>
 
             <p
-              className="mono fi mt-[12px]"
+              className="mono fi mt-[8px] text-[10px]"
               style={{ "--d": "1.5s" } as React.CSSProperties}
             >
               Tap · hold · drag &amp; shake the robot
@@ -457,14 +457,14 @@ export function HomeV4() {
           </div>
 
           {/* Professional Centered Typography Below Robot */}
-          <div id="hl" className="mt-[28px] flex flex-col items-center">
+          <div id="hl" className="mt-[18px] flex flex-col items-center">
             <p
-              className="mono fi mb-[14px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3.5 py-1 text-[11px]"
+              className="mono fi mb-[10px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3 py-0.5 text-[10px]"
               style={{ "--d": "0.5s" } as React.CSSProperties}
             >
               Desk companion · Version 1
             </p>
-            <h1 className="text-[clamp(44px,6.8vw,86px)] font-semibold tracking-[-0.045em] leading-[0.98]">
+            <h1 className="text-[clamp(38px,5.2vw,68px)] font-semibold tracking-[-0.045em] leading-[0.98]">
               <span className="wd">
                 <i style={{ "--d": "0.7s" } as React.CSSProperties}>Your</i>
               </span>{" "}
@@ -477,7 +477,7 @@ export function HomeV4() {
             </h1>
 
             <p
-              className="fi my-[18px] mb-[26px] max-w-[560px] text-[#8B8B92] text-[17px] leading-relaxed font-normal"
+              className="fi my-[12px] mb-[18px] max-w-[540px] text-[#8B8B92] text-[15px] leading-relaxed font-normal"
               style={{ "--d": "1.1s" } as React.CSSProperties}
             >
               ORoX reacts to touch, shakes and movement with expressive faces.
@@ -491,13 +491,13 @@ export function HomeV4() {
             >
               <a
                 href="#join"
-                className="v4-btn inline-flex items-center gap-2 px-[24px] py-[12px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
+                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
               >
                 Get early access
               </a>
               <a
                 href="#story"
-                className="v4-btn inline-flex items-center gap-2 px-[24px] py-[12px] rounded-full border border-[rgba(255,255,255,0.12)] text-[#F3F3F0] font-medium text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
+                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full border border-[rgba(255,255,255,0.12)] text-[#F3F3F0] font-medium text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
               >
                 See it react
               </a>
