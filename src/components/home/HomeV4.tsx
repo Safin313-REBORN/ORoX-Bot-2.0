@@ -426,8 +426,7 @@ export function HomeV4() {
       <div className="overflow-hidden py-[30px] grid gap-[6px]" aria-hidden="true">
         <div
           ref={mq1Ref}
-          className="whitespace-nowrap text-[clamp(60px,9vw,130px)] font-semibold tracking-[-0.05em] leading-none text-transparent will-change-transform"
-          style={{ WebkitTextStroke: "1px rgba(255,255,255,0.19)" }}
+          className="mq-outline whitespace-nowrap text-[clamp(60px,9vw,130px)] font-semibold tracking-[-0.05em] leading-none text-transparent will-change-transform"
         >
           Touch<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
           Shake<b className="text-[#FF5B2E] font-normal mx-[0.3em]" style={{ WebkitTextStroke: 0 }}>●</b>
