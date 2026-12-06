@@ -278,3 +278,21 @@
 - **Phase 2 (Core Business & E-commerce):** Migrate `.data/*.json` to Supabase/PostgreSQL, integrate SSLCommerz / bKash + COD payment flow, add Order Tracking page.
 - **Phase 3 (Trust, Legal & SEO):** Add Refund/Shipping/Warranty policy pages, update fallback URLs + canonical tags, add B2B Quote form & Contact info placeholders (`[TODO]`).
 - **Phase 4 (Performance & Polish):** Run live Lighthouse audit, add optional system cursor accessibility toggle & Bangla language support.
+
+---
+
+## 8. Fix Status (`audit-fixes` branch)
+
+| ID | Status | What Was Done / Manual Action Needed |
+|---|---|---|
+| **[SEC-001]** | ✅ **Fixed** | Removed hardcoded `"orox-admin-bridge-2026"` fallback in `src/app/api/admin/overview/route.ts` & `manage/route.ts`; now uses `crypto.timingSafeEqual` and returns `503` if `OROX_ADMIN_API_KEY` is unset. **Manual:** Set the same `OROX_ADMIN_API_KEY` in Vercel env vars for both `orox-website` and `ORoX_Bot_Admin_panel`. |
+| **[SEC-002]** | ✅ **Fixed** | Added `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and `poweredByHeader: false` in `next.config.mjs`. |
+| **[SEC-003]** | ⚠️ **Remaining** | Ephemeral `.data/*.json` storage still active. **Manual/Next:** Provision Supabase/PostgreSQL tables and migrate orders, accounts, and gallery. |
+| **[SEC-004]** | ⚠️ **Remaining** | Real payment gateway (SSLCommerz / bKash / Stripe) requires merchant account keys & business registration. **Manual:** Provide merchant credentials when ready. |
+| **[SEC-005]** | ✅ **Fixed** | Added `secure: process.env.NODE_ENV === "production"` to Google OAuth cookies in `src/app/api/auth/google/route.ts` and `callback/route.ts`. |
+| **[SEC-006]** | ⚠️ **Partial** | Ran `npm audit fix`; remaining 9 advisories require breaking major upgrades (`next@16.5.0`, `vitest@5.1.2`, `zod@4.6.7`) — deferred to avoid breaking changes. |
+| **[SEO-001]** | ✅ **Fixed** | Replaced `orox.example.com` with `https://orox-website.vercel.app` in `layout.tsx`, `sitemap.ts`, `robots.ts` and added `alternates: { canonical: "./" }`. |
+| **[BIZ-001]** | ✅ **Added** | Added `/refund-policy`, `/shipping-policy`, `/warranty`, `/track-order` (`/api/orders/track`), and linked them in `Footer.tsx` & `sitemap.ts`. **Manual:** Replace `[TODO: ...]` placeholders with real return windows, delivery fees, warranty duration, trade license, phone, and office address. |
+| **[CFG-001]** | ✅ **Fixed** | Added `.env` to `.gitignore` and created `.env.example`. |
+| **[UX-001]** | ⚠️ **Remaining** | Custom cursor system kept intact per user preference; Bangla (`BN`) translation & system-cursor toggle remain optional future enhancements. |
+

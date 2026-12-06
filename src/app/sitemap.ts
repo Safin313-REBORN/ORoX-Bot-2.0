@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://orox.example.com";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://orox-website.vercel.app";
 
   const routes = [
     "",
@@ -20,6 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/cookies",
+    "/refund-policy",
+    "/shipping-policy",
+    "/warranty",
+    "/track-order",
   ];
 
   return routes.map((route) => ({

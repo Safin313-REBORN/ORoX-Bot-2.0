@@ -77,6 +77,11 @@ export function Footer() {
                   Join Waitlist
                 </Link>
               </li>
+              <li>
+                <Link href="/track-order" className="hover:text-[#F3F3F0] transition-colors">
+                  Track Order
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -131,6 +136,21 @@ export function Footer() {
               <li>
                 <Link href="/cookies" className="hover:text-[#F3F3F0] transition-colors">
                   Cookie Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/refund-policy" className="hover:text-[#F3F3F0] transition-colors">
+                  Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-policy" className="hover:text-[#F3F3F0] transition-colors">
+                  Shipping Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/warranty" className="hover:text-[#F3F3F0] transition-colors">
+                  Warranty Policy
                 </Link>
               </li>
             </ul>

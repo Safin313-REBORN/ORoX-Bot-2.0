@@ -31,8 +31,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://orox.example.com"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://orox-website.vercel.app"
   ),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "ORoX – Your desk, alive.",
     template: "%s | ORoX",

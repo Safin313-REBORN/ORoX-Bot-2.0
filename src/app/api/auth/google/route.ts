@@ -23,16 +23,19 @@ export async function GET(req: NextRequest) {
   googleAuthUrl.searchParams.set("prompt", "select_account");
   googleAuthUrl.searchParams.set("state", state);
 
+  const isProd = process.env.NODE_ENV === "production";
   const res = NextResponse.redirect(googleAuthUrl);
   res.cookies.set("orox_oauth_state", state, {
     httpOnly: true,
     sameSite: "lax",
+    secure: isProd,
     path: "/",
     maxAge: 600,
   });
   res.cookies.set("orox_oauth_next", safeNext, {
     httpOnly: true,
     sameSite: "lax",
+    secure: isProd,
     path: "/",
     maxAge: 600,
   });

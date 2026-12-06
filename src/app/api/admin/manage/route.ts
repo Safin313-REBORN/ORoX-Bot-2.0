@@ -1,13 +1,20 @@
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 
-function isAuthorized(req: NextRequest): boolean {
-  const expected = process.env.OROX_ADMIN_API_KEY || "orox-admin-bridge-2026";
+function checkAdminAuth(req: NextRequest): "ok" | "unconfigured" | "unauthorized" {
+  const expected = process.env.OROX_ADMIN_API_KEY;
+  if (!expected) return "unconfigured";
   const provided = req.headers.get("x-orox-admin-key") || "";
-  return provided.length > 0 && provided === expected;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return "unauthorized";
+  }
+  return "ok";
 }
 
 async function readJson<T>(filename: string, fallback: T): Promise<T> {
@@ -29,7 +36,14 @@ async function writeJson(filename: string, data: unknown): Promise<void> {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  const auth = checkAdminAuth(req);
+  if (auth === "unconfigured") {
+    return NextResponse.json(
+      { error: "Admin bridge API key is not configured on server." },
+      { status: 503 }
+    );
+  }
+  if (auth === "unauthorized") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

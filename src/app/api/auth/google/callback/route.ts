@@ -80,6 +80,7 @@ export async function GET(req: NextRequest) {
     res.cookies.set("orox_oauth_user", JSON.stringify(account), {
       httpOnly: false,
       sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
       path: "/",
       maxAge: 120,
     });
