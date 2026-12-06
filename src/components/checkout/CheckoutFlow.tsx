@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { TruckDeliveryLoader } from "@/components/ui/TruckDeliveryLoader";
 import { PayNowButton } from "@/components/ui/PayNowButton";
+import { ThankYouEnvelope } from "@/components/ui/ThankYouEnvelope";
 import type { PublicAccount } from "@/lib/accounts";
 
 const ACCOUNT_STORAGE_KEY = "orox-account";
@@ -252,6 +253,8 @@ export function CheckoutFlow() {
     return (
       <div className="mx-auto max-w-[640px] rounded-[24px] border border-[#26E0C7]/35 bg-[#121214] p-8 text-center space-y-5">
         <TruckDeliveryLoader />
+
+        <ThankYouEnvelope customerName={account?.name} />
 
         <div className="inline-flex items-center gap-2 rounded-full border border-[#26E0C7]/35 bg-[#26E0C7]/10 px-3 py-1 text-xs text-[#26E0C7]">
           <Check className="h-3.5 w-3.5" />
