@@ -207,7 +207,7 @@ export function OroxProductPage() {
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-[30px] lg:gap-[56px] items-start">
-          <div className="rv">
+          <div className="rv lg:sticky lg:top-28">
             <Gallery
               activeSlide={activeSlide}
               onSlideChange={setActiveSlide}
