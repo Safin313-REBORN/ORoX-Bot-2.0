@@ -193,14 +193,6 @@ export function CursorMotionSystem() {
           el.style.setProperty("--gy", `${12 + ny * 30}%`);
         });
 
-        document.querySelectorAll<HTMLElement>(".v4-btn").forEach((b) => {
-          const r = b.getBoundingClientRect();
-          const dx = mx - r.left - r.width / 2;
-          const dy = my - r.top - r.height / 2;
-          b.style.translate =
-            Math.hypot(dx, dy) < 90 ? `${dx * 0.25}px ${dy * 0.35}px` : "0 0";
-        });
-
         const hl = document.getElementById("hl");
         if (hl && window.scrollY < window.innerHeight) {
           hl.style.translate = `${-nx * 22}px ${-ny * 12}px`;
