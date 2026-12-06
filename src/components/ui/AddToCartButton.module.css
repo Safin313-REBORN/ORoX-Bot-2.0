@@ -24,7 +24,18 @@ MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
   overflow: hidden;
 }
 
+.iconSlot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .cartIcon {
+  position: relative;
   z-index: 2;
   flex-shrink: 0;
 }
@@ -35,13 +46,14 @@ MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
 
 .productIcon {
   position: absolute;
-  width: 12px;
+  width: 11px;
   border-radius: 3px;
-  left: 23px;
-  bottom: 23px;
+  left: 3px;
+  bottom: 7px;
   opacity: 0;
   z-index: 1;
   fill: rgb(211, 211, 211);
+  pointer-events: none;
 }
 
 .cartBtn:hover .productIcon {
