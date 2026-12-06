@@ -8,22 +8,6 @@ import { StrokeCheckbox } from "@/components/ui/StrokeCheckbox";
 import { useRobotStore } from "@/store/robotStore";
 import { buzz, chirp } from "@/lib/sound";
 
-const MOOD_BUTTONS: Array<{ id: RobotMood; label: string }> = [
-  { id: "idle", label: "Idle" },
-  { id: "happy", label: "Happy" },
-  { id: "love", label: "Purr" },
-  { id: "sleepy", label: "Sleepy" },
-  { id: "dizzy", label: "Dizzy" },
-  { id: "angry", label: "Grumpy" },
-  { id: "wink", label: "Wink" },
-];
-
-const VIEW_BUTTONS: Array<{ id: RobotView; label: string }> = [
-  { id: "face", label: "Face" },
-  { id: "clock", label: "Clock" },
-  { id: "weather", label: "Weather" },
-];
-
 const STORY_STEPS = [
   {
     num: "01 · Touch",
@@ -61,23 +45,18 @@ const BENTO_MODES = {
 };
 
 export function HomeV4() {
-  const { mood, view, sound, setMood, setView, toggleSound } = useRobotStore();
+  const { mood, view, sound, setMood } = useRobotStore();
 
-  // 9s idle -> sleepy timer
-  const idleTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const wake = React.useCallback(() => {
-    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-    idleTimerRef.current = setTimeout(() => {
-      setMood("sleepy");
-    }, 9000);
-  }, [setMood]);
-
+  // Hero auto-cycling mood & face demo
   React.useEffect(() => {
-    wake();
-    return () => {
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-    };
-  }, [wake]);
+    const cycle: RobotMood[] = ["idle", "happy", "love", "wink", "sleepy"];
+    let idx = 0;
+    const id = window.setInterval(() => {
+      idx = (idx + 1) % cycle.length;
+      setMood(cycle[idx]);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [setMood]);
 
   // Mobile devicemotion > 28 -> dizzy
   React.useEffect(() => {
@@ -387,77 +366,14 @@ export function HomeV4() {
                   interactive
                   soundEnabled={sound}
                   dataCursor="Poke"
-                  onMoodChange={(m) => {
-                    setMood(m);
-                    wake();
-                  }}
+                  onMoodChange={setMood}
                 />
               </div>
             </div>
-
-            {/* Segmented control bar */}
-            <div
-              className="fi mt-[16px] flex flex-wrap justify-center gap-[5px] p-[5px] rounded-[18px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)] max-w-[480px]"
-              style={{ "--d": "1.35s" } as React.CSSProperties}
-            >
-              {MOOD_BUTTONS.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => {
-                    setMood(m.id);
-                    wake();
-                    chirp(400 + Math.random() * 400, 0.12, "sine", sound);
-                  }}
-                  className={`px-[11px] py-[6px] rounded-[11px] text-[12px] transition-colors cursor-pointer ${
-                    mood === m.id
-                      ? "bg-[#F3F3F0] text-[#0A0A0B]"
-                      : "text-[#8B8B92] hover:text-[#F3F3F0]"
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
-              <i className="w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[3px]" />
-              {VIEW_BUTTONS.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => {
-                    setView(v.id);
-                    chirp(500, 0.12, "sine", sound);
-                  }}
-                  className={`px-[11px] py-[6px] rounded-[11px] text-[12px] transition-colors cursor-pointer ${
-                    view === v.id
-                      ? "bg-[#F3F3F0] text-[#0A0A0B]"
-                      : "text-[#8B8B92] hover:text-[#F3F3F0]"
-                  }`}
-                >
-                  {v.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  toggleSound();
-                  chirp(500, 0.12, "sine", !sound);
-                }}
-                className="px-[11px] py-[6px] rounded-[11px] text-[12px] text-[#8B8B92] hover:text-[#F3F3F0] cursor-pointer"
-              >
-                {sound ? "Sound on" : "Sound off"}
-              </button>
-            </div>
-
-            <p
-              className="mono fi mt-[8px] text-[10px]"
-              style={{ "--d": "1.5s" } as React.CSSProperties}
-            >
-              Tap · hold · drag &amp; shake the robot
-            </p>
           </div>
 
           {/* Professional Centered Typography Below Robot */}
-          <div id="hl" className="mt-[18px] flex flex-col items-center">
+          <div id="hl" className="mt-[22px] flex flex-col items-center">
             <p
               className="mono fi mb-[10px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3 py-0.5 text-[10px]"
               style={{ "--d": "0.5s" } as React.CSSProperties}

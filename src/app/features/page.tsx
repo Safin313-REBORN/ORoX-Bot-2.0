@@ -13,14 +13,34 @@ import {
   Volume2,
   WifiOff,
 } from "lucide-react";
+import { Robot, type RobotView } from "@/components/robot/Robot";
 import { RobotFace, type RobotMood } from "@/components/robot/RobotFace";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { playMoodChirp } from "@/lib/sound";
+import { chirp, playMoodChirp } from "@/lib/sound";
+
+const STUDIO_MOODS: Array<{ id: RobotMood; label: string }> = [
+  { id: "idle", label: "Idle" },
+  { id: "happy", label: "Happy" },
+  { id: "love", label: "Purr" },
+  { id: "sleepy", label: "Sleepy" },
+  { id: "dizzy", label: "Dizzy" },
+  { id: "angry", label: "Grumpy" },
+  { id: "wink", label: "Wink" },
+];
+
+const STUDIO_VIEWS: Array<{ id: RobotView; label: string }> = [
+  { id: "face", label: "Face" },
+  { id: "clock", label: "Clock" },
+  { id: "weather", label: "Weather" },
+];
 
 export default function FeaturesPage() {
+  const [studioMood, setStudioMood] = React.useState<RobotMood>("idle");
+  const [studioView, setStudioView] = React.useState<RobotView>("face");
+  const [studioSound, setStudioSound] = React.useState(true);
   const [touchMood, setTouchMood] = React.useState<RobotMood>("idle");
   const [shaken, setShaken] = React.useState(false);
   const [vibrating, setVibrating] = React.useState(false);
@@ -53,6 +73,69 @@ export default function FeaturesPage() {
         Try out each of ORoX&apos;s 9 core features below—from touch and shake
         reactions to phone-to-robot speech and offline autonomy.
       </p>
+
+      {/* Interactive Mood & View Studio (moved from Hero) */}
+      <Card className="mt-8 flex flex-col items-center gap-6 p-6 sm:p-8 text-center">
+        <Robot
+          mood={studioMood}
+          view={studioView}
+          size="md"
+          interactive
+          soundEnabled={studioSound}
+          onMoodChange={setStudioMood}
+        />
+        <div className="flex flex-wrap justify-center gap-[6px] p-[6px] rounded-[20px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.025)]">
+          {STUDIO_MOODS.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() => {
+                setStudioMood(m.id);
+                chirp(400 + Math.random() * 400, 0.12, "sine", studioSound);
+              }}
+              className={`px-[12px] py-[7px] rounded-[12px] text-[13px] transition-colors cursor-pointer ${
+                studioMood === m.id
+                  ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                  : "text-[#8B8B92] hover:text-[#F3F3F0]"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+          <i className="w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[4px]" />
+          {STUDIO_VIEWS.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              onClick={() => {
+                setStudioView(v.id);
+                chirp(500, 0.12, "sine", studioSound);
+              }}
+              className={`px-[12px] py-[7px] rounded-[12px] text-[13px] transition-colors cursor-pointer ${
+                studioView === v.id
+                  ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                  : "text-[#8B8B92] hover:text-[#F3F3F0]"
+              }`}
+            >
+              {v.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              const next = !studioSound;
+              setStudioSound(next);
+              chirp(500, 0.12, "sine", next);
+            }}
+            className="px-[12px] py-[7px] rounded-[12px] text-[13px] text-[#8B8B92] hover:text-[#F3F3F0] cursor-pointer"
+          >
+            {studioSound ? "Sound on" : "Sound off"}
+          </button>
+        </div>
+        <p className="font-mono text-[11px] uppercase tracking-wider text-orox-muted">
+          Tap · hold · drag &amp; shake the robot
+        </p>
+      </Card>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {/* 1. Touch */}
