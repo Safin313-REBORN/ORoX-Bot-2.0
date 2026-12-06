@@ -923,11 +923,11 @@ body.go #hero-robot-drop {
   }
 }
 .orbit-ring {
-  animation: orbitSpin 46s linear infinite;
+  animation: none;
 }
 .orbit-chip {
   transform: translate(-50%, -50%) rotate(calc(var(--a) * -1));
-  animation: orbitCounter 46s linear infinite;
+  animation: none;
 }
 
 @keyframes hueBar {

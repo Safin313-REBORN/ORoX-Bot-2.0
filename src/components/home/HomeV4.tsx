@@ -346,33 +346,33 @@ export function HomeV4() {
                 <div className="absolute inset-[13%] border border-[rgba(255,255,255,0.05)] rounded-full" />
                 <b
                   className="absolute inset-0"
-                  style={{ transform: "rotate(20deg)" }}
+                  style={{ transform: "rotate(-52deg)" }}
                 >
                   <span
                     className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "20deg" } as React.CSSProperties}
+                    style={{ "--a": "-52deg" } as React.CSSProperties}
                   >
                     08:30
                   </span>
                 </b>
                 <b
                   className="absolute inset-0"
-                  style={{ transform: "rotate(140deg)" }}
+                  style={{ transform: "rotate(52deg)" }}
                 >
                   <span
                     className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "140deg" } as React.CSSProperties}
+                    style={{ "--a": "52deg" } as React.CSSProperties}
                   >
                     28° Sunny
                   </span>
                 </b>
                 <b
                   className="absolute inset-0"
-                  style={{ transform: "rotate(250deg)" }}
+                  style={{ transform: "rotate(95deg)" }}
                 >
                   <span
                     className="orbit-chip absolute left-1/2 top-0 px-[12px] py-[6px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.09)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "250deg" } as React.CSSProperties}
+                    style={{ "--a": "95deg" } as React.CSSProperties}
                   >
                     ♪ chirp
                   </span>
