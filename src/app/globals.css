@@ -19,8 +19,6 @@
   --orox-muted: #8b8b92;
   --orox-accent: #ff5b2e;
   --orox-accent-ink: #ffffff;
-  --font-inter: "Doto", "Geist Pixel", ui-monospace, monospace;
-  --font-jetbrains-mono: "Geist Pixel", "Doto", ui-monospace, monospace;
 }
 
 html.light {
