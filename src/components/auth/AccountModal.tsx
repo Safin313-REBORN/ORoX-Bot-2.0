@@ -45,10 +45,6 @@ export function AccountModal() {
 
   const [authTab, setAuthTab] = React.useState<"phone" | "email">("phone");
   const [emailMode, setEmailMode] = React.useState<"signin" | "signup">("signup");
-  const [showGoogleForm, setShowGoogleForm] = React.useState(false);
-
-  const [googleName, setGoogleName] = React.useState("");
-  const [googleEmail, setGoogleEmail] = React.useState("");
 
   const [phoneName, setPhoneName] = React.useState("");
   const [phone, setPhone] = React.useState("");
@@ -205,55 +201,20 @@ export function AccountModal() {
           </div>
         ) : (
           <>
-            {/* Google */}
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowGoogleForm((v) => !v);
-                  setError(null);
-                }}
-                className="w-full flex items-center justify-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-[#111528] hover:bg-[#F3F3F0] transition-colors cursor-pointer"
-              >
-                <GoogleIcon />
-                <span>Continue with Google</span>
-              </button>
-
-              {showGoogleForm && (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    submitAccount({
-                      provider: "google",
-                      name: googleName,
-                      email: googleEmail,
-                    });
-                  }}
-                  className="rounded-2xl border border-[rgba(255,255,255,0.12)] bg-[#0A0A0B] p-4 space-y-3"
-                >
-                  <Input
-                    required
-                    placeholder="Full name"
-                    value={googleName}
-                    onChange={(e) => setGoogleName(e.target.value)}
-                  />
-                  <Input
-                    type="email"
-                    required
-                    placeholder="yourname@gmail.com"
-                    value={googleEmail}
-                    onChange={(e) => setGoogleEmail(e.target.value)}
-                  />
-                  <Button type="submit" disabled={busy} className="w-full">
-                    {busy ? (
-                      <NewtonsCradleLoader size={18} color="currentColor" label="Connecting" />
-                    ) : (
-                      "Confirm Google Account"
-                    )}
-                  </Button>
-                </form>
-              )}
-            </div>
+            {/* Continue with Google (Direct Google Cloud Console OAuth) */}
+            <button
+              type="button"
+              onClick={() => {
+                const next = encodeURIComponent(
+                  window.location.pathname || "/"
+                );
+                window.location.href = `/api/auth/google?next=${next}`;
+              }}
+              className="w-full flex items-center justify-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-[#111528] hover:bg-[#F3F3F0] transition-colors cursor-pointer"
+            >
+              <GoogleIcon />
+              <span>Continue with Google</span>
+            </button>
 
             <div className="relative flex items-center py-0.5">
               <div className="flex-grow border-t border-[rgba(255,255,255,0.09)]" />

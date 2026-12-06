@@ -51,11 +51,6 @@ export function CheckoutFlow() {
   } = useAuthStore();
   const [authTab, setAuthTab] = React.useState<"phone" | "email">("phone");
   const [emailMode, setEmailMode] = React.useState<"signin" | "signup">("signin");
-  const [showGoogleForm, setShowGoogleForm] = React.useState(false);
-
-  // Google form
-  const [googleName, setGoogleName] = React.useState("");
-  const [googleEmail, setGoogleEmail] = React.useState("");
 
   // Phone form
   const [phoneName, setPhoneName] = React.useState("");
@@ -133,15 +128,6 @@ export function CheckoutFlow() {
     } finally {
       setAuthBusy(false);
     }
-  }
-
-  function handleGoogleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    submitAccount({
-      provider: "google",
-      name: googleName,
-      email: googleEmail,
-    });
   }
 
   function handlePhoneStep(e: React.FormEvent) {
@@ -330,57 +316,17 @@ export function CheckoutFlow() {
               </p>
             </div>
 
-            {/* Continue with Google */}
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowGoogleForm((v) => !v);
-                  setAuthError(null);
-                }}
-                className="w-full flex items-center justify-center gap-3 rounded-full bg-white px-5 py-3.5 text-sm font-medium text-[#111528] hover:bg-[#F3F3F0] transition-colors cursor-pointer"
-              >
-                <GoogleIcon />
-                <span>Continue with Google</span>
-              </button>
-
-              {showGoogleForm && (
-                <form
-                  onSubmit={handleGoogleSubmit}
-                  className="rounded-2xl border border-[rgba(255,255,255,0.12)] bg-[#0A0A0B] p-4 space-y-3"
-                >
-                  <p className="text-xs text-[#8B8B92]">
-                    Enter your Google account details to continue:
-                  </p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <Input
-                      required
-                      placeholder="Full name"
-                      value={googleName}
-                      onChange={(e) => setGoogleName(e.target.value)}
-                    />
-                    <Input
-                      type="email"
-                      required
-                      placeholder="yourname@gmail.com"
-                      value={googleEmail}
-                      onChange={(e) => setGoogleEmail(e.target.value)}
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    disabled={authBusy}
-                    className="w-full"
-                  >
-                    {authBusy ? (
-                      <NewtonsCradleLoader size={18} color="currentColor" label="Connecting Google" />
-                    ) : (
-                      "Confirm Google Account"
-                    )}
-                  </Button>
-                </form>
-              )}
-            </div>
+            {/* Continue with Google (Direct Google Cloud Console OAuth) */}
+            <button
+              type="button"
+              onClick={() => {
+                window.location.href = "/api/auth/google?next=/checkout";
+              }}
+              className="w-full flex items-center justify-center gap-3 rounded-full bg-white px-5 py-3.5 text-sm font-medium text-[#111528] hover:bg-[#F3F3F0] transition-colors cursor-pointer"
+            >
+              <GoogleIcon />
+              <span>Continue with Google</span>
+            </button>
 
             <div className="relative flex items-center py-1">
               <div className="flex-grow border-t border-[rgba(255,255,255,0.09)]" />

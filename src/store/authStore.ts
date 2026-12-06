@@ -29,19 +29,63 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     if (get().hydrated || typeof window === "undefined") return;
     let account: PublicAccount | null = null;
     let guestMode = false;
+    let authModalOpen = false;
+    let authPromptReason: string | null = null;
+
     try {
-      const rawAcc = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
-      if (rawAcc) {
-        const parsed = JSON.parse(rawAcc) as PublicAccount;
-        if (parsed?.id) account = parsed;
+      const oauthMatch = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("orox_oauth_user="));
+      if (oauthMatch) {
+        const rawCookie = decodeURIComponent(oauthMatch.split("=")[1] || "");
+        const parsedOAuth = JSON.parse(rawCookie) as PublicAccount;
+        if (parsedOAuth?.id) {
+          account = parsedOAuth;
+          window.localStorage.setItem(
+            ACCOUNT_STORAGE_KEY,
+            JSON.stringify(parsedOAuth)
+          );
+          window.localStorage.removeItem(GUEST_STORAGE_KEY);
+          document.cookie = "orox_oauth_user=; path=/; max-age=0";
+        }
+      }
+
+      if (!account) {
+        const rawAcc = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
+        if (rawAcc) {
+          const parsed = JSON.parse(rawAcc) as PublicAccount;
+          if (parsed?.id) account = parsed;
+        }
       }
       if (!account) {
         guestMode = window.localStorage.getItem(GUEST_STORAGE_KEY) === "1";
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const googleErr = params.get("google_auth");
+      if (googleErr) {
+        authModalOpen = true;
+        authPromptReason =
+          googleErr === "unconfigured"
+            ? "Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET from Google Cloud Console."
+            : "Google sign-in could not be completed. Please try again.";
+        params.delete("google_auth");
+        const cleanQuery = params.toString();
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ""}`
+        );
+      }
     } catch {
       // ignore storage errors
     }
-    set({ account, guestMode, hydrated: true });
+    set({
+      account,
+      guestMode,
+      hydrated: true,
+      ...(authModalOpen ? { authModalOpen, authPromptReason } : {}),
+    });
   },
 
   setAccount: (account) => {
