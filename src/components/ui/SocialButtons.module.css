@@ -53,6 +53,14 @@ MIT License, Copyright (c) asgardOP (asgard)
   background: black;
 }
 
+.socialBtnLinkedin {
+  background: #0a66c2;
+}
+
+.socialBtnFacebook {
+  background: #1877f2;
+}
+
 .socialBtn:active {
   transform: scale(0.85);
 }

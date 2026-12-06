@@ -126,6 +126,53 @@ export function SocialButtons() {
           />
         </svg>
       </a>
+
+      <a
+        href="https://linkedin.com/company/oroxrobot"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="ORoX on LinkedIn"
+        className={`${styles.socialBtn} ${styles.socialBtnLinkedin}`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          height="24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            clipRule="evenodd"
+            d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-.988 1.483 1.595 1.595 0 0 1-1.743-.348A1.607 1.607 0 0 1 5.6 4.5a1.601 1.601 0 0 1 1.6 1.606Z"
+            fillRule="evenodd"
+          />
+          <path d="M7.2 8.809H4V19.5h3.2V8.809Z" />
+        </svg>
+      </a>
+
+      <a
+        href="https://facebook.com/oroxrobot"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="ORoX on Facebook"
+        className={`${styles.socialBtn} ${styles.socialBtnFacebook}`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          height="24"
+          width="24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            clipRule="evenodd"
+            d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z"
+            fillRule="evenodd"
+          />
+        </svg>
+      </a>
     </div>
   );
 }
