@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { Robot } from "@/components/robot/Robot";
+import { ErrorFaceCard } from "@/components/ui/ErrorFaceCard";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex max-w-[600px] flex-col items-center px-5 pt-36 pb-20 text-center">
-      <Robot mood="sleepy" size="md" />
-      <p className="mono mt-10">Error 404</p>
-      <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] text-[#F3F3F0]">
-        ORoX dozed off here.
+    <div className="mx-auto flex max-w-[600px] flex-col items-center px-5 pt-28 pb-20 text-center">
+      <ErrorFaceCard />
+      <p className="mono mt-4">Error 404</p>
+      <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] text-orox-text">
+        ORoX couldn&apos;t find this page.
       </h1>
-      <p className="mt-3 text-base text-[#8B8B92]">
-        We couldn&apos;t find the page you were looking for.
+      <p className="mt-3 text-base text-orox-muted">
+        The page you&apos;re looking for doesn&apos;t exist or may have moved.
       </p>
       <Link
         href="/"
