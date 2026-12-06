@@ -315,12 +315,6 @@ export function Robot({
           <div className="orox-body">
             {screenNode}
           </div>
-          <div className="orox-torso" aria-hidden="true">
-            <span className="orox-arm orox-arm-l" />
-            <span className="orox-arm orox-arm-r" />
-            <span className="orox-leg orox-leg-l" />
-            <span className="orox-leg orox-leg-r" />
-          </div>
         </div>
       </div>
     </div>
