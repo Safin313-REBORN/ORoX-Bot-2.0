@@ -76,8 +76,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2 shrink-0">
-          <ThemeSwitch />
-
           <button
             type="button"
             onClick={() => openAuthModal()}
@@ -129,6 +127,10 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+
+      <div className="fixed top-[22px] right-[20px] z-50 hidden sm:block">
+        <ThemeSwitch />
+      </div>
 
       {open && (
         <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-[rgba(255,255,255,0.09)] bg-[#121214] p-5 lg:hidden">
