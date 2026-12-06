@@ -1,0 +1,142 @@
+/*
+From Uiverse.io by fthisilak - https://uiverse.io/fthisilak/bitter-termite-36
+MIT License, Copyright (c) fthisilak (Apollo Palette)
+*/
+
+.payBtn {
+  position: relative;
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 16px;
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.payBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.payBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.iconContainer {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  color: #22c55e;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.defaultIcon {
+  opacity: 1;
+  visibility: visible;
+}
+
+.payBtn:hover:not(:disabled) .icon {
+  animation: none;
+}
+
+.payBtn:hover:not(:disabled) .walletIcon {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.payBtn:hover:not(:disabled) .cardIcon {
+  animation: oroxIconRotate 2.5s infinite;
+  animation-delay: 0s;
+}
+
+.payBtn:hover:not(:disabled) .paymentIcon {
+  animation: oroxIconRotate 2.5s infinite;
+  animation-delay: 0.5s;
+}
+
+.payBtn:hover:not(:disabled) .dollarIcon {
+  animation: oroxIconRotate 2.5s infinite;
+  animation-delay: 1s;
+}
+
+.payBtn:hover:not(:disabled) .checkIcon {
+  animation: oroxIconRotate 2.5s infinite;
+  animation-delay: 1.5s;
+}
+
+.payBtn:active:not(:disabled) .icon {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.payBtn:active:not(:disabled) .checkIcon {
+  animation: oroxCheckmarkAppear 0.6s ease forwards;
+  visibility: visible;
+}
+
+.btnText {
+  font-weight: 600;
+}
+
+@keyframes oroxIconRotate {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.5);
+  }
+  5% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+  15% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.5);
+  }
+}
+
+@keyframes oroxCheckmarkAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-45deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}

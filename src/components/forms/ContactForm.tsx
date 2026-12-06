@@ -4,8 +4,11 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
+import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
+import { useAuthStore } from "@/store/authStore";
 
 export function ContactForm() {
+  const { account, hydrated, openAuthModal } = useAuthStore();
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [subject, setSubject] = React.useState("");
@@ -14,10 +17,17 @@ export function ContactForm() {
   const [status, setStatus] = React.useState<{
     type: "success" | "error";
     text: string;
+    mailtoHref?: string;
   } | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!account) {
+      openAuthModal(
+        "Create an account to send a contact message. View-only mode only allows browsing."
+      );
+      return;
+    }
     setLoading(true);
     setStatus(null);
 
@@ -35,7 +45,14 @@ export function ContactForm() {
           text: data.error || "Could not send message. Please check your inputs.",
         });
       } else {
-        setStatus({ type: "success", text: data.message });
+        const mailtoHref = data.emailSent
+          ? undefined
+          : `${COMPANY_MAILTO}?subject=${encodeURIComponent(
+              `[ORoX Contact] ${subject}`
+            )}&body=${encodeURIComponent(
+              `Name: ${name}\nEmail: ${email}\n\n${message}`
+            )}`;
+        setStatus({ type: "success", text: data.message, mailtoHref });
         setName("");
         setEmail("");
         setSubject("");
@@ -117,13 +134,43 @@ export function ContactForm() {
         />
       </div>
 
-      <Button type="submit" size="lg" disabled={loading} className="w-full">
-        {loading ? (
-          <NewtonsCradleLoader size={22} color="currentColor" label="Sending message" />
-        ) : (
-          "Send message"
-        )}
-      </Button>
+      {hydrated && !account ? (
+        <div className="rounded-xl border border-[#FF5B2E]/35 bg-[#FF5B2E]/10 p-4 space-y-3 text-center">
+          <p className="text-xs text-[#F3F3F0]">
+            Account required to contact us. In view-only mode you can browse the
+            site, but sending messages requires an account.
+          </p>
+          <Button
+            type="button"
+            onClick={() =>
+              openAuthModal(
+                "Create an account to send a message to the ORoX team."
+              )
+            }
+            className="w-full"
+          >
+            Create Account / Sign In to Send Message
+          </Button>
+        </div>
+      ) : (
+        <Button type="submit" size="lg" disabled={loading} className="w-full">
+          {loading ? (
+            <NewtonsCradleLoader size={22} color="currentColor" label="Sending message" />
+          ) : (
+            "Send message"
+          )}
+        </Button>
+      )}
+
+      <p className="text-center text-xs text-orox-muted">
+        Or email us directly at{" "}
+        <a
+          href={COMPANY_MAILTO}
+          className="text-orox-text underline underline-offset-4 hover:text-[#26E0C7] transition-colors"
+        >
+          {COMPANY_EMAIL}
+        </a>
+      </p>
 
       {status && (
         <div
@@ -134,7 +181,17 @@ export function ContactForm() {
               : "border-[#26E0C7]/40 bg-[#26E0C7]/10 text-[#26E0C7]"
           }`}
         >
-          {status.text}
+          <p>{status.text}</p>
+          {status.mailtoHref && (
+            <p className="mt-2">
+              <a
+                href={status.mailtoHref}
+                className="underline underline-offset-4 hover:text-white transition-colors"
+              >
+                Open in your email app to send to {COMPANY_EMAIL} &rarr;
+              </a>
+            </p>
+          )}
         </div>
       )}
     </form>

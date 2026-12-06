@@ -22,9 +22,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        sans: ['"Doto"', '"Geist Pixel"', "ui-monospace", "monospace"],
+        heading: ['"Doto"', '"Geist Pixel"', "ui-monospace", "monospace"],
+        mono: ['"Geist Pixel"', '"Doto"', "ui-monospace", "monospace"],
+        serif: ['"Cinzel"', '"Forum"', "Georgia", "serif"],
       },
     },
   },

@@ -34,12 +34,15 @@ export async function POST(req: NextRequest) {
   }
 
   await saveContactMessage(parsed.data);
-  await sendContactNotification(parsed.data);
+  const { sent: emailSent } = await sendContactNotification(parsed.data);
 
   return NextResponse.json(
     {
       status: "sent",
-      message: "Thanks for reaching out! We'll reply within 1–2 business days.",
+      emailSent,
+      message: emailSent
+        ? "Your message has been sent directly to our mail! We'll reply within 1–2 business days."
+        : "Thanks for reaching out! Your message has been saved and we'll reply within 1–2 business days.",
     },
     { status: 201 }
   );

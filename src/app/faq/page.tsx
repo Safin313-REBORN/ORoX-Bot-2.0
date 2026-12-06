@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Accordion, type AccordionItemData } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -73,7 +74,14 @@ export default function FaqPage() {
             Still have a question?
           </h2>
           <p className="text-sm text-orox-muted">
-            Send us a message and our team will get back to you.
+            Send us a message or mail us at{" "}
+            <a
+              href={COMPANY_MAILTO}
+              className="text-orox-text underline underline-offset-4 hover:text-[#26E0C7] transition-colors"
+            >
+              {COMPANY_EMAIL}
+            </a>{" "}
+            for any details.
           </p>
         </div>
         <Link href="/contact">

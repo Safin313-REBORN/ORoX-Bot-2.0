@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,18 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { IntroCurtain } from "@/components/motion/IntroCurtain";
 import { CursorMotionSystem } from "@/components/motion/CursorMotionSystem";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+import { StarfieldBackground } from "@/components/ui/StarfieldBackground";
+import { OroxChatbot } from "@/components/chat/OroxChatbot";
+import { AccountModal } from "@/components/auth/AccountModal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -63,24 +53,35 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Doto:wght@100..900&family=Forum&family=Geist+Pixel&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-screen antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PRODUCT_JSON_LD) }}
         />
         <AppProviders>
+          <StarfieldBackground />
           <IntroCurtain />
           <CursorMotionSystem />
-          <div className="flex min-h-screen flex-col">
+          <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
             <CookieConsent />
+            <OroxChatbot />
+            <AccountModal />
           </div>
         </AppProviders>
       </body>

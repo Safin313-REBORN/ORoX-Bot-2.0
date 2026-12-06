@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { formatUsd, OROX_PRODUCT } from "@/config/orox-product";
 import { getCartTotals, useCartStore } from "@/store/cartStore";
 import { Robot } from "@/components/robot/Robot";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
-import { createCheckoutSession } from "@/app/shop/orox/actions";
 import { chirp } from "@/lib/sound";
 
 export interface CartDrawerProps {
@@ -14,6 +14,7 @@ export interface CartDrawerProps {
 }
 
 export function CartDrawer({ onToast, onBeginCheckout }: CartDrawerProps) {
+  const router = useRouter();
   const { items, isOpen, closeCart, updateQty, removeItem } = useCartStore();
   const drawerRef = React.useRef<HTMLElement>(null);
   const closeBtnRef = React.useRef<HTMLButtonElement>(null);
@@ -60,30 +61,14 @@ export function CartDrawer({ onToast, onBeginCheckout }: CartDrawerProps) {
     setTimeout(() => document.getElementById("cartb")?.focus(), 50);
   };
 
-  const handleCheckout = async () => {
+  const handleCheckout = () => {
     if (items.length === 0) return;
     setCheckingOut(true);
     setLocalNotice(null);
     onBeginCheckout?.(subtotal, totalQty);
-
-    try {
-      const res = await createCheckoutSession({ items });
-      if (res.ok && res.url) {
-        window.location.href = res.url;
-        return;
-      }
-      if (onToast) {
-        onToast(res.message);
-      } else {
-        setLocalNotice(res.message);
-      }
-    } catch {
-      const msg = "Checkout unavailable right now. Please try again.";
-      if (onToast) onToast(msg);
-      else setLocalNotice(msg);
-    } finally {
-      setCheckingOut(false);
-    }
+    closeCart();
+    setCheckingOut(false);
+    router.push("/checkout");
   };
 
   return (
@@ -236,10 +221,10 @@ export function CartDrawer({ onToast, onBeginCheckout }: CartDrawerProps) {
                 <NewtonsCradleLoader
                   size={20}
                   color="#ffffff"
-                  label="Starting checkout"
+                  label="Continuing to shipping"
                 />
               ) : (
-                "Checkout"
+                "Continue shipping"
               )}
             </button>
             <button

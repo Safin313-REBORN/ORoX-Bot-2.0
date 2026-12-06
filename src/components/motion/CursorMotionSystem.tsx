@@ -111,13 +111,21 @@ export function CursorMotionSystem() {
         "[data-cur],a,button,input,label,.bento-tile"
       );
       const label = target?.dataset.cur;
+      cur.classList.toggle("h", Boolean(target) && !label);
+      cur.classList.toggle("l", Boolean(label));
       ring.classList.toggle("h", Boolean(target) && !label);
       ring.classList.toggle("l", Boolean(label));
       if (rl) rl.textContent = label || "";
     };
 
-    const onPointerDown = () => ring.classList.add("p");
-    const onPointerUp = () => ring.classList.remove("p");
+    const onPointerDown = () => {
+      cur.classList.add("p");
+      ring.classList.add("p");
+    };
+    const onPointerUp = () => {
+      cur.classList.remove("p");
+      ring.classList.remove("p");
+    };
 
     if (fine) {
       document.documentElement.classList.add("cc");
@@ -219,8 +227,18 @@ export function CursorMotionSystem() {
   return (
     <>
       <canvas ref={canvasRef} id="cv" aria-hidden="true" />
-      <div ref={curRef} className="cur" aria-hidden="true" />
-      <div ref={ringRef} className="ring" aria-hidden="true">
+      <div ref={curRef} className="cur" aria-hidden="true">
+        <span className="cur-bot">
+          <span className="cur-bot-ant" />
+          <span className="cur-bot-head">
+            <span className="cur-bot-screen">
+              <span className="cur-bot-eye" />
+              <span className="cur-bot-eye" />
+            </span>
+          </span>
+        </span>
+      </div>
+      <div ref={ringRef} className="orox-cur-halo" aria-hidden="true">
         <span id="rl" />
       </div>
     </>

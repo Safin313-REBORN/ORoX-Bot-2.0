@@ -1,0 +1,44 @@
+/*
+From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/kind-otter-31
+MIT License, Copyright (c) kamehame-ha (kameHame HA)
+*/
+
+.githubBtn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 15px;
+  gap: 15px;
+  background-color: #181717;
+  outline: 3px #181717 solid;
+  outline-offset: -3px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: 400ms;
+  text-decoration: none;
+}
+
+.githubBtnText {
+  color: white;
+  font-weight: 700;
+  font-size: 1em;
+  margin: 0;
+  transition: 400ms;
+}
+
+.githubBtn svg path {
+  transition: 400ms;
+}
+
+.githubBtn:hover {
+  background-color: transparent;
+}
+
+.githubBtn:hover .githubBtnText {
+  color: #181717;
+}
+
+.githubBtn:hover svg path {
+  fill: #181717;
+}

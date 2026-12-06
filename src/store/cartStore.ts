@@ -92,6 +92,7 @@ interface CartStore {
   addItem: (colorIndex: number, qty: number) => void;
   updateQty: (colorIndex: number, delta: number) => void;
   removeItem: (colorIndex: number) => void;
+  clearCart: () => void;
   openCart: () => void;
   closeCart: () => void;
   triggerPop: () => void;
@@ -122,6 +123,10 @@ export const useCartStore = create<CartStore>((set, get) => ({
     const next = removeCartItem(get().items, colorIndex);
     writeStoredCart(next);
     set({ items: next });
+  },
+  clearCart: () => {
+    writeStoredCart([]);
+    set({ items: [] });
   },
   openCart: () => set({ isOpen: true }),
   closeCart: () => set({ isOpen: false }),

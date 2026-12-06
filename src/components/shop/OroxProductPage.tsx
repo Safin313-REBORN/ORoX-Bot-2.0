@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { OROX_PRODUCT } from "@/config/orox-product";
 import { useCartStore } from "@/store/cartStore";
+import { useAuthStore } from "@/store/authStore";
 import type { RobotMood } from "@/components/robot/Robot";
 import { Gallery } from "@/components/shop/Gallery";
 import { BuyBox } from "@/components/shop/BuyBox";
@@ -21,6 +22,7 @@ function trackShopEvent(name: string, payload: Record<string, unknown>) {
 
 export function OroxProductPage() {
   const { addItem, openCart, triggerPop, hydrate } = useCartStore();
+  const { account, openAuthModal } = useAuthStore();
 
   const [activeSlide, setActiveSlide] = React.useState(0);
   const [colorIndex, setColorIndex] = React.useState(0);
@@ -144,6 +146,13 @@ export function OroxProductPage() {
   };
 
   const handleAddToCart = (sourceEl: HTMLElement) => {
+    if (!account) {
+      showToast("Account required to buy");
+      openAuthModal(
+        "Create an account to buy ORoX. View-only mode only allows browsing."
+      );
+      return;
+    }
     const color = OROX_PRODUCT.colors[colorIndex] ?? OROX_PRODUCT.colors[0];
     addItem(colorIndex, qty);
     setTemporaryMood("happy", 1500);
@@ -159,6 +168,13 @@ export function OroxProductPage() {
   };
 
   const handleBuyNow = () => {
+    if (!account) {
+      showToast("Account required to buy");
+      openAuthModal(
+        "Create an account to buy ORoX. View-only mode only allows browsing."
+      );
+      return;
+    }
     const color = OROX_PRODUCT.colors[colorIndex] ?? OROX_PRODUCT.colors[0];
     addItem(colorIndex, qty);
     setTemporaryMood("love", 1800);

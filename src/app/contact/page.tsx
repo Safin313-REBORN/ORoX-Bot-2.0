@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Mail, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { GithubButton } from "@/components/ui/GithubButton";
+import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -21,18 +23,30 @@ export default function ContactPage() {
             Say hello to the ORoX team.
           </h1>
           <p className="mt-4 text-base text-orox-muted leading-relaxed">
-            Have questions about ORoX v1, hardware partnerships, or press? Drop
-            us a note and we&apos;ll reply soon.
+            Have questions about ORoX v1, hardware partnerships, press, or any
+            other details? Send us a message or mail us directly and we&apos;ll
+            reply soon.
           </p>
 
           <div className="mt-8 space-y-4 text-sm text-orox-muted">
             <div className="flex items-center gap-3">
               <Mail className="h-5 w-5 text-[#26E0C7]" />
-              <span>hello@orox.example.com</span>
+              <a
+                href={COMPANY_MAILTO}
+                className="text-orox-text hover:text-[#26E0C7] transition-colors"
+              >
+                {COMPANY_EMAIL}
+              </a>
             </div>
             <div className="flex items-center gap-3">
               <MessageCircle className="h-5 w-5 text-[#6C7BFF]" />
               <span>@oroxrobot (X / Instagram / GitHub)</span>
+            </div>
+            <div className="pt-2">
+              <GithubButton
+                href="https://github.com/oroxrobot"
+                label="GitHub @oroxrobot"
+              />
             </div>
           </div>
         </div>

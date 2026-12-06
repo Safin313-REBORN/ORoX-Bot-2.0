@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
+import { getGalleryReviews } from "@/lib/gallery";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { CustomerGallery } from "@/components/blog/CustomerGallery";
 
 export const metadata: Metadata = {
   title: "Blog & Updates",
@@ -10,8 +12,11 @@ export const metadata: Metadata = {
     "Product milestones, engineering notes, and updates from the ORoX team.",
 };
 
-export default function BlogPage() {
+export const dynamic = "force-dynamic";
+
+export default async function BlogPage() {
   const posts = getAllPosts();
+  const reviews = await getGalleryReviews();
 
   return (
     <div className="mx-auto max-w-[900px] px-5 pt-28 pb-16">
@@ -39,6 +44,8 @@ export default function BlogPage() {
           </Link>
         ))}
       </div>
+
+      <CustomerGallery initialReviews={reviews} />
     </div>
   );
 }

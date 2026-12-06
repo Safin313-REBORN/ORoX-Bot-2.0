@@ -29,19 +29,32 @@ const ROADMAP = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
-      <Badge variant="indigo" className="mb-3">
-        Our Story
-      </Badge>
-      <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
-        Why we built ORoX
-      </h1>
-      <p className="mt-4 max-w-2xl text-base text-orox-muted leading-relaxed">
-        ORoX started with a simple observation: we spend hours every day next
-        to screens and gadgets that never acknowledge us unless we tap them for
-        work. We wanted a tiny desk buddy that actually feels—one that reacts
-        to a gentle tap, purrs with haptics, and keeps working even when Wi-Fi
-        goes away.
-      </p>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <Badge variant="indigo" className="mb-3">
+            Our Story
+          </Badge>
+          <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
+            Why we built ORoX
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-orox-muted leading-relaxed">
+            ORoX started with a simple observation: we spend hours every day next
+            to screens and gadgets that never acknowledge us unless we tap them for
+            work. We wanted a tiny desk buddy that actually feels—one that reacts
+            to a gentle tap, purrs with haptics, and keeps working even when Wi-Fi
+            goes away.
+          </p>
+        </div>
+        <div className="shrink-0 self-start rounded-[20px] bg-[#F3F3F0] p-4 shadow-sm">
+          <img
+            src="/images/orox-logo-stacked.png"
+            alt="ORoX Bot Brand Mark"
+            width={110}
+            height={165}
+            className="h-[130px] w-auto object-contain"
+          />
+        </div>
+      </div>
 
       <div className="mt-10 rounded-[24px] border border-orox-border bg-orox-card p-6 sm:p-8">
         <h2 className="font-heading text-xl font-bold text-orox-text">

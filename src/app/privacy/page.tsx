@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -19,7 +20,14 @@ export default function PrivacyPage() {
       </p>
       <p>
         We do not sell your personal data. You may request deletion of your
-        waitlist or contact data at any time by emailing hello@orox.example.com.
+        waitlist or contact data at any time by emailing{" "}
+        <a
+          href={COMPANY_MAILTO}
+          className="text-orox-text underline underline-offset-4 hover:text-[#FF5B2E] transition-colors"
+        >
+          {COMPANY_EMAIL}
+        </a>
+        .
       </p>
     </div>
   );
