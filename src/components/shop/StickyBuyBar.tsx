@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { formatUsd, OROX_PRODUCT } from "@/config/orox-product";
+import { AddToCartButton } from "@/components/ui/AddToCartButton";
 
 export function StickyBuyBar({
   visible,
@@ -23,13 +24,9 @@ export function StickyBuyBar({
           {formatUsd(OROX_PRODUCT.priceUsd)}
         </b>
       </div>
-      <button
-        type="button"
+      <AddToCartButton
         onClick={(e) => onAddToCart(e.currentTarget)}
-        className="v4-btn px-[22px] py-[11px] rounded-full bg-[#FF5B2E] text-white font-medium text-[14px] hover:bg-[#ff7448] cursor-pointer"
-      >
-        Add to cart
-      </button>
+      />
     </div>
   );
 }

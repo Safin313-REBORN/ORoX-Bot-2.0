@@ -4,6 +4,7 @@ import * as React from "react";
 import { formatUsd, OROX_PRODUCT } from "@/config/orox-product";
 import { ColorSwatches } from "@/components/shop/ColorSwatches";
 import { QuantityStepper } from "@/components/shop/QuantityStepper";
+import { AddToCartButton } from "@/components/ui/AddToCartButton";
 import {
   ShopAccordion,
   type ShopAccordionItem,
@@ -140,14 +141,11 @@ export function BuyBox({
         <span className="mono block mb-[12px]">Quantity</span>
         <div className="flex gap-[12px] items-stretch">
           <QuantityStepper value={qty} onChange={onChangeQty} />
-          <button
+          <AddToCartButton
             ref={addBtnRef}
-            type="button"
             onClick={(e) => onAddToCart(e.currentTarget)}
-            className="v4-btn flex-1 min-w-[150px] py-[16px] px-[24px] rounded-full border border-[rgba(255,255,255,0.19)] text-[#F3F3F0] font-medium text-[15px] hover:bg-[rgba(255,255,255,0.07)] transition-colors cursor-pointer"
-          >
-            Add to cart
-          </button>
+            className="flex-1"
+          />
         </div>
       </div>
 

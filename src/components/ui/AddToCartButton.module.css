@@ -1,0 +1,75 @@
+/*
+From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/rare-stingray-41
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+*/
+
+.cartBtn {
+  min-width: 155px;
+  height: 50px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  position: relative;
+  background-color: rgb(29, 29, 29);
+  box-shadow: 0 20px 30px -7px rgba(27, 27, 27, 0.219);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.cartIcon {
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.cartBtn:active {
+  transform: scale(0.96);
+}
+
+.productIcon {
+  position: absolute;
+  width: 12px;
+  border-radius: 3px;
+  left: 23px;
+  bottom: 23px;
+  opacity: 0;
+  z-index: 1;
+  fill: rgb(211, 211, 211);
+}
+
+.cartBtn:hover .productIcon {
+  animation: oroxSlideInTop 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes oroxSlideInTop {
+  0% {
+    transform: translateY(-30px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(-90deg);
+    opacity: 1;
+  }
+}
+
+.cartBtn:hover .cartIcon {
+  animation: oroxSlideInLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes oroxSlideInLeft {
+  0% {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
