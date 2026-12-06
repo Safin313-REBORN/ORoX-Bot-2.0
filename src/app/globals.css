@@ -279,6 +279,98 @@ body {
 .orox-cur-halo.p {
   scale: 0.8;
 }
+
+/* Topic-based button press cursor animations */
+.cur.cur--burst .cur-bot {
+  animation: curTopicPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cur.cur--topic-cart .cur-bot-eye {
+  background: #ffb800;
+  box-shadow: 0 0 8px rgba(255, 184, 0, 0.95);
+  transform: scaleY(1.35);
+}
+.cur.cur--topic-cart .cur-bot-ant::before {
+  background: #ffb800;
+  box-shadow: 0 0 10px #ffb800;
+}
+.cur.cur--topic-chat .cur-bot-eye {
+  background: #26e0c7;
+  box-shadow: 0 0 10px #26e0c7;
+  transform: scale(1.25);
+}
+.cur.cur--topic-theme .cur-bot {
+  animation: curTopicSpin 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cur.cur--topic-theme .cur-bot-eye {
+  background: #ffd166;
+  box-shadow: 0 0 9px rgba(255, 209, 102, 0.9);
+}
+.cur.cur--topic-emotion .cur-bot {
+  animation: curTopicWiggle 0.5s ease-in-out;
+}
+.cur.cur--topic-emotion .cur-bot-eye {
+  background: #ff4d8d;
+  box-shadow: 0 0 9px rgba(255, 77, 141, 0.9);
+  transform: scaleY(0.65) scaleX(1.25);
+}
+.cur.cur--topic-auth .cur-bot-eye {
+  background: #4ade80;
+  box-shadow: 0 0 9px rgba(74, 222, 128, 0.9);
+}
+.cur.cur--topic-social .cur-bot-eye {
+  background: #a78bfa;
+  box-shadow: 0 0 9px rgba(167, 139, 250, 0.9);
+}
+.cur.cur--topic-color .cur-bot-eye {
+  background: var(--burst-color, #26e0c7);
+  box-shadow: 0 0 9px var(--burst-color, #26e0c7);
+}
+.orox-cur-halo.orox-cur-halo--burst {
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border: 1.5px solid var(--burst-color, rgba(38, 224, 199, 0.7));
+  box-shadow: 0 0 18px var(--burst-glow, rgba(38, 224, 199, 0.35));
+}
+
+@keyframes curTopicPop {
+  0% {
+    transform: scale(0.82) translateY(2px);
+  }
+  45% {
+    transform: scale(1.28) translateY(-3px) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+@keyframes curTopicSpin {
+  0% {
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.22) rotate(180deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+@keyframes curTopicWiggle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.22) rotate(-14deg);
+  }
+  55% {
+    transform: scale(1.2) rotate(12deg);
+  }
+  80% {
+    transform: scale(1.1) rotate(-6deg);
+  }
+}
+
 #cv {
   width: 100vw;
   height: 100vh;
