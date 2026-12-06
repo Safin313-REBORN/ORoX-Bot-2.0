@@ -21,11 +21,18 @@ export function Footer() {
                 className="h-[34px] w-auto object-contain"
               />
             </Link>
-            <p className="max-w-[300px] text-[13px] leading-relaxed text-[#8B8B92]">
-              A tactile desk companion robot with a 1.3-inch RGB display,
-              expressive emotion states, haptic feedback, and offline-first
-              privacy.
-            </p>
+            <div className="space-y-1.5">
+              <p className="font-heading text-[15px] font-semibold tracking-tight text-[#F3F3F0]">
+                Your desk,{" "}
+                <span className="bg-gradient-to-r from-[#26E0C7] to-[#FF5B2E] bg-clip-text text-transparent">
+                  alive.
+                </span>
+              </p>
+              <p className="max-w-[310px] text-[13px] leading-relaxed text-[#8B8B92]">
+                Tactile companion hardware with a 1.3″ RGB display, living
+                emotions, haptic feedback, and offline-first privacy.
+              </p>
+            </div>
             <div className="pt-1 space-y-1.5 text-[13px]">
               <a
                 href={COMPANY_MAILTO}
