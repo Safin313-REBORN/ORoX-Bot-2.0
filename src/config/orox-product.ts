@@ -10,8 +10,9 @@ export const OROX_PRODUCT = {
   eyebrow: "Desk companion · Version 1",
   tagline:
     "A tiny desk buddy that actually feels. Touch it, shake it, talk through it.",
-  priceUsd: 99,
-  priceLabel: "Placeholder price",
+  priceUsd: 11900,
+  priceBdt: 11900,
+  priceLabel: "Placeholder price (BDT)",
   shipDateLabel: "Pre-order · Ship date TBA",
   maxQtyPerColor: 9,
   colors: [
@@ -34,9 +35,7 @@ export const OROX_PRODUCT = {
 } as const;
 
 export function formatUsd(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
+  return `৳${new Intl.NumberFormat("en-BD", {
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(amount)}`;
 }

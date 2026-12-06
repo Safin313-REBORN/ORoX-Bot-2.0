@@ -19,7 +19,11 @@ const phoneSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9\s\-()]{7,20}$/, "Please enter a valid phone number"),
+    .transform((v) => v.replace(/[\s\-()]/g, ""))
+    .refine(
+      (v) => /^(?:\+880|880|0)1[3-9]\d{8}$/.test(v),
+      "Please enter a valid Bangladeshi phone number (e.g. +880 1712-345678 or 01712345678)"
+    ),
   name: z.string().trim().min(2, "Please enter your name").max(80),
 });
 

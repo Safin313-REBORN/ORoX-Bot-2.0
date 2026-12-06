@@ -104,8 +104,11 @@ export function AccountModal() {
         setError("Please enter your name.");
         return;
       }
-      if (!/^\+?[0-9\s\-()]{7,20}$/.test(phone.trim())) {
-        setError("Please enter a valid phone number.");
+      const cleanedPhone = phone.replace(/[\s\-()]/g, "");
+      if (!/^(?:\+880|880|0)1[3-9]\d{8}$/.test(cleanedPhone)) {
+        setError(
+          "Please enter a valid Bangladeshi phone number (e.g. +880 1712-345678 or 01712345678)."
+        );
         return;
       }
       const code = String(Math.floor(100000 + Math.random() * 900000));
@@ -270,7 +273,7 @@ export function AccountModal() {
                 <Input
                   type="tel"
                   required
-                  placeholder="+1 555 234 5678"
+                  placeholder="+880 1712-345678"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={Boolean(otpSent)}

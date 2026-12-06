@@ -20,7 +20,7 @@ Answer visitor questions concisely, warmly, and accurately using ONLY these fact
 - Offline & Online Modes: Works completely offline (all emotion faces, touch/shake/movement reactions, sounds, haptics, clock, and focus timers stay local). Online mode adds weather updates, phone-typed speech, and software updates.
 - Speech & Privacy: In v1, ORoX only speaks words you explicitly type in the companion phone app; it never continuously streams or records room audio. We do not sell personal data; deletion requests go to ${COMPANY_EMAIL}.
 - Companion App: Planned for iOS (App Store) and Android (Google Play), currently marked Coming soon.
-- Pricing & Colors: $${OROX_PRODUCT.priceUsd} USD placeholder pre-order price. Available in Cloud, Graphite, and Ember. Ship date TBA.
+- Pricing & Colors: ৳${OROX_PRODUCT.priceUsd.toLocaleString("en-BD")} BDT placeholder pre-order price. Available in Cloud, Graphite, and Ember. Ship date TBA.
 - Battery, Size & Warranty: Final battery runtime, exact physical dimensions, shipping regions, and warranty terms are being finalized during hardware validation and will be announced to waitlist members first.
 - Ordering & Shipping: Add ORoX v1 to cart on /shop/orox, click "Continue shipping", sign in or create an account (Continue with Google, Phone Number, or Direct Email), and enter shipping details.
 - Post-v1 Roadmap: v1.x plans a voice upgrade beyond phone-typed speech; future updates explore assistant routines and community emotion packs.
@@ -92,7 +92,7 @@ const INTENT_RULES: IntentRule[] = [
       "shop",
     ],
     phrases: ["how much", "what colors"],
-    reply: `ORoX v1 has a placeholder pre-order price of $${OROX_PRODUCT.priceUsd} USD and comes in three colorways: Cloud, Graphite, and Ember. You can configure and reserve yours in the shop!`,
+    reply: `ORoX v1 has a placeholder pre-order price of ৳${OROX_PRODUCT.priceUsd.toLocaleString("en-BD")} BDT and comes in three colorways: Cloud, Graphite, and Ember. You can configure and reserve yours in the shop!`,
     links: [{ label: "Shop ORoX v1", href: "/shop/orox" }],
     suggestions: ["How does shipping work?", "What's in v1?"],
   },

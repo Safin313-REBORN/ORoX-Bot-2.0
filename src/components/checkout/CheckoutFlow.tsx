@@ -138,8 +138,11 @@ export function CheckoutFlow() {
         setAuthError("Please enter your name.");
         return;
       }
-      if (!/^\+?[0-9\s\-()]{7,20}$/.test(phone.trim())) {
-        setAuthError("Please enter a valid phone number.");
+      const cleanedPhone = phone.replace(/[\s\-()]/g, "");
+      if (!/^(?:\+880|880|0)1[3-9]\d{8}$/.test(cleanedPhone)) {
+        setAuthError(
+          "Please enter a valid Bangladeshi phone number (e.g. +880 1712-345678 or 01712345678)."
+        );
         return;
       }
       const code = String(Math.floor(100000 + Math.random() * 900000));
@@ -256,7 +259,7 @@ export function CheckoutFlow() {
 
         <div className="rounded-xl border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] p-4 text-xs text-[#8B8B92] space-y-1.5 text-left">
           <p className="text-[#F3F3F0] font-medium">
-            Order ID: {orderDone.orderId} · ${orderDone.subtotalUsd} USD
+            Order ID: {orderDone.orderId} · ৳{orderDone.subtotalUsd.toLocaleString("en-BD")} BDT
           </p>
           <p>Items: {orderDone.itemsSummary}</p>
           <p>
@@ -391,7 +394,7 @@ export function CheckoutFlow() {
                   <Input
                     type="tel"
                     required
-                    placeholder="+1 555 234 5678"
+                    placeholder="+880 1712-345678"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     disabled={Boolean(otpSent)}
@@ -582,7 +585,7 @@ export function CheckoutFlow() {
                     required
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
-                    placeholder="10001"
+                    placeholder="1205"
                   />
                 </div>
                 <div>
@@ -593,7 +596,7 @@ export function CheckoutFlow() {
                     required
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    placeholder="United States"
+                    placeholder="Bangladesh"
                   />
                 </div>
               </div>

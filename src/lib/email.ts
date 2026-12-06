@@ -133,18 +133,18 @@ export async function sendOrderNotification(params: {
   return sendEmail({
     to,
     replyTo: params.replyTo,
-    subject: `[ORoX Order] ${params.orderId} - $${params.subtotalUsd}`,
+    subject: `[ORoX Order] ${params.orderId} - ৳${params.subtotalUsd}`,
     text: [
       `Order ID: ${params.orderId}`,
       `Customer: ${params.customerName} (${params.customerContact} via ${params.provider})`,
       `Items: ${params.itemsSummary}`,
-      `Subtotal: $${params.subtotalUsd} USD`,
+      `Subtotal: ৳${params.subtotalUsd} BDT`,
       `Shipping Address: ${params.shippingAddress}`,
     ].join("\n"),
     html: `<h2>New ORoX Order: ${escapeHtml(params.orderId)}</h2>
 <p><strong>Customer:</strong> ${escapeHtml(params.customerName)} (${escapeHtml(params.customerContact)} via ${escapeHtml(params.provider)})</p>
 <p><strong>Items:</strong> ${escapeHtml(params.itemsSummary)}</p>
-<p><strong>Subtotal:</strong> $${params.subtotalUsd} USD</p>
+<p><strong>Subtotal:</strong> ৳${params.subtotalUsd} BDT</p>
 <p><strong>Shipping Address:</strong> ${escapeHtml(params.shippingAddress)}</p>`,
   });
 }
