@@ -33,7 +33,7 @@ const emailSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
   password: z
     .string()
-    .min(6, "Password must be at least 6 characters")
+    .min(4, "Password must be at least 4 characters")
     .max(128),
   name: z.string().trim().max(80).optional(),
 });

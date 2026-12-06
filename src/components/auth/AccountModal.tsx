@@ -351,11 +351,27 @@ export function AccountModal() {
                 <Input
                   type="password"
                   required
-                  minLength={6}
-                  placeholder="Password (min 6 characters)"
+                  minLength={4}
+                  placeholder="Password (min 4 characters)"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                {emailMode === "signin" && (
+                  <div className="flex items-center justify-between text-[11px] text-[#8B8B92]">
+                    <span>Demo: demo@gmail.com / demo</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmail("demo@gmail.com");
+                        setPassword("demo");
+                        setError(null);
+                      }}
+                      className="text-[#26E0C7] hover:underline cursor-pointer"
+                    >
+                      Use demo
+                    </button>
+                  </div>
+                )}
                 <Button type="submit" disabled={busy} className="w-full">
                   {busy ? (
                     <NewtonsCradleLoader size={18} color="currentColor" label="Signing in" />
