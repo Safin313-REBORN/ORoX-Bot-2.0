@@ -20,6 +20,7 @@ const LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const [activeSection, setActiveSection] = React.useState<string>("");
   const { items, hydrate, openCart, popCount } = useCartStore();
   const { account, guestMode, hydrate: hydrateAuth, openAuthModal } =
     useAuthStore();
@@ -29,6 +30,44 @@ export function Navbar() {
     hydrate();
     hydrateAuth();
   }, [hydrate, hydrateAuth]);
+
+  // Track active homepage section (#story / #features) on scroll or hash change
+  React.useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection("");
+      return;
+    }
+    const updateFromScroll = () => {
+      const storyEl = document.getElementById("story");
+      const featEl = document.getElementById("features");
+      const y = window.scrollY + 180;
+      if (featEl && y >= featEl.offsetTop) {
+        setActiveSection("/#features");
+      } else if (storyEl && y >= storyEl.offsetTop) {
+        setActiveSection("/#story");
+      } else {
+        setActiveSection("");
+      }
+    };
+    updateFromScroll();
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    window.addEventListener("hashchange", updateFromScroll);
+    return () => {
+      window.removeEventListener("scroll", updateFromScroll);
+      window.removeEventListener("hashchange", updateFromScroll);
+    };
+  }, [pathname]);
+
+  function isLinkActive(href: string): boolean {
+    if (href.startsWith("/#")) {
+      return (
+        pathname === "/" && activeSection === href
+      ) || (href === "/#features" && pathname === "/features");
+    }
+    if (href === "/blog") return pathname.startsWith("/blog");
+    if (href === "/shop/orox") return pathname.startsWith("/shop");
+    return pathname === href;
+  }
 
   React.useEffect(() => {
     if (popCount === 0) return;
@@ -60,19 +99,31 @@ export function Navbar() {
           />
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-4 xl:gap-5 list-none text-[13px] text-[#8B8B92] whitespace-nowrap">
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <Link
-                href={l.href}
-                className={`transition-colors hover:text-[#F3F3F0] ${
-                  pathname === l.href ? "text-[#F3F3F0]" : ""
-                }`}
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="hidden lg:flex items-center gap-1.5 list-none text-[13px] text-[#8B8B92] whitespace-nowrap">
+          {LINKS.map((l) => {
+            const active = isLinkActive(l.href);
+            return (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => {
+                    if (l.href.startsWith("/#")) setActiveSection(l.href);
+                  }}
+                  aria-current={active ? "page" : undefined}
+                  className={`nav-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:text-[#F3F3F0] ${
+                    active
+                      ? "nav-pill-active bg-[#FF5B2E]/15 text-[#FF5B2E] border border-[#FF5B2E]/35 shadow-[0_0_12px_rgba(255,91,46,0.18)]"
+                      : "border border-transparent"
+                  }`}
+                >
+                  {active && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF5B2E]" />
+                  )}
+                  <span>{l.label}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -80,7 +131,11 @@ export function Navbar() {
             type="button"
             onClick={() => openAuthModal()}
             aria-label="Account"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,255,255,0.12)] px-3.5 py-2 text-[13px] text-[#F3F3F0] hover:bg-[rgba(255,255,255,0.06)] transition-colors cursor-pointer whitespace-nowrap"
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#26E0C7]/45 cursor-pointer whitespace-nowrap ${
+              account
+                ? "border-[#26E0C7]/45 bg-[#26E0C7]/10 text-[#F3F3F0]"
+                : "border-[rgba(255,255,255,0.12)] text-[#F3F3F0]"
+            }`}
           >
             <User className="h-3.5 w-3.5 text-[#26E0C7]" />
             <span>
@@ -98,7 +153,7 @@ export function Navbar() {
               id="cartb"
               onClick={openCart}
               aria-label="Open cart"
-              className={`relative flex items-center gap-2 px-3.5 py-2 rounded-full border border-[rgba(255,255,255,0.12)] text-[13px] text-[#F3F3F0] hover:bg-[rgba(255,255,255,0.06)] transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative flex items-center gap-2 px-3.5 py-2 rounded-full border border-[rgba(255,255,255,0.12)] text-[13px] text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 popping ? "cart-pop" : ""
               }`}
             >
@@ -110,7 +165,12 @@ export function Navbar() {
           ) : (
             <Link
               href="/waitlist"
-              className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap"
+              aria-current={pathname === "/waitlist" ? "page" : undefined}
+              className={`v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full font-medium text-[14px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
+                pathname === "/waitlist"
+                  ? "bg-[#FF5B2E] text-white shadow-[0_6px_18px_rgba(255,91,46,0.35)]"
+                  : "bg-[#F3F3F0] text-[#0A0A0B]"
+              }`}
             >
               Join waitlist
             </Link>
@@ -135,17 +195,27 @@ export function Navbar() {
       {open && (
         <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-[rgba(255,255,255,0.09)] bg-[#121214] p-5 lg:hidden">
           <ul className="flex flex-col gap-3 text-sm text-[#8B8B92]">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-1.5 text-[#F3F3F0]"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            {LINKS.map((l) => {
+              const active = isLinkActive(l.href);
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-center justify-between rounded-xl px-3 py-2 transition-colors ${
+                      active
+                        ? "bg-[#FF5B2E]/15 text-[#FF5B2E] font-medium"
+                        : "text-[#F3F3F0] hover:bg-white/5"
+                    }`}
+                  >
+                    <span>{l.label}</span>
+                    {active && (
+                      <span className="h-2 w-2 rounded-full bg-[#FF5B2E]" />
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
             <li>
               <Link
                 href="/waitlist"

@@ -97,6 +97,18 @@ html.light .orbit-chip {
   border-color: rgba(17, 21, 40, 0.14);
   color: #4a5068;
 }
+html.light .nav-pill {
+  color: #4a5068;
+}
+html.light .nav-pill:hover {
+  background-color: rgba(17, 21, 40, 0.07);
+  color: #111528;
+}
+html.light .nav-pill-active {
+  background-color: rgba(255, 91, 46, 0.12);
+  color: #e24317;
+  border-color: rgba(255, 91, 46, 0.35);
+}
 
 html.light .cur-bot-head {
   background: #111528;
