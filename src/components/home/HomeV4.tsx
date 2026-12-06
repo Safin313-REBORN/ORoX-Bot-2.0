@@ -317,47 +317,6 @@ export function HomeV4() {
           {/* Centered Auto-Moving Robot */}
           <div className="grid justify-items-center select-none relative w-full">
             <div className="relative grid place-items-center w-full py-1">
-              {/* Orbit ring */}
-              <div
-                aria-hidden="true"
-                className="orbit-ring hidden sm:block absolute w-[min(360px,82vw)] aspect-square border border-dashed border-[rgba(255,255,255,0.12)] rounded-full pointer-events-none"
-              >
-                <div className="absolute inset-[13%] border border-[rgba(255,255,255,0.05)] rounded-full" />
-                <b
-                  className="absolute inset-0"
-                  style={{ transform: "rotate(-62deg)" }}
-                >
-                  <span
-                    className="orbit-chip absolute left-1/2 top-0 px-[11px] py-[5px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.12)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "-62deg" } as React.CSSProperties}
-                  >
-                    08:30
-                  </span>
-                </b>
-                <b
-                  className="absolute inset-0"
-                  style={{ transform: "rotate(62deg)" }}
-                >
-                  <span
-                    className="orbit-chip absolute left-1/2 top-0 px-[11px] py-[5px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.12)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "62deg" } as React.CSSProperties}
-                  >
-                    28° Sunny
-                  </span>
-                </b>
-                <b
-                  className="absolute inset-0"
-                  style={{ transform: "rotate(-98deg)" }}
-                >
-                  <span
-                    className="orbit-chip absolute left-1/2 top-0 px-[11px] py-[5px] rounded-full bg-[#17171a] border border-[rgba(255,255,255,0.12)] font-mono font-medium text-[11px] text-[#8B8B92] whitespace-nowrap"
-                    style={{ "--a": "-98deg" } as React.CSSProperties}
-                  >
-                    ♪ chirp
-                  </span>
-                </b>
-              </div>
-
               <div id="hero-robot-drop">
                 <Robot
                   mood={mood}
