@@ -3,6 +3,7 @@ import { Mail, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { GithubButton } from "@/components/ui/GithubButton";
+import { SocialButtons } from "@/components/ui/SocialButtons";
 import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -42,7 +43,8 @@ export default function ContactPage() {
               <MessageCircle className="h-5 w-5 text-[#6C7BFF]" />
               <span>@oroxrobot (X / Instagram / GitHub)</span>
             </div>
-            <div className="pt-2">
+            <div className="pt-2 space-y-4">
+              <SocialButtons />
               <GithubButton
                 href="https://github.com/oroxrobot"
                 label="GitHub @oroxrobot"
