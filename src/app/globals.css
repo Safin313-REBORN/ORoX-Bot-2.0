@@ -775,16 +775,19 @@ body.go #hero-robot-drop {
   border-color: #ff7b00;
 }
 [data-mood="love"] .orox-eye {
+  width: 22cqw;
+  height: 22cqw;
   background: none;
   box-shadow: none;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   animation: heartBeat 0.6s infinite;
 }
 [data-mood="love"] .orox-eye::after {
   content: "♥";
   color: #ff6f7d;
-  font-size: 30cqw;
+  font-size: 24cqw;
   line-height: 1;
 }
 [data-mood="love"] .orox-mouth {

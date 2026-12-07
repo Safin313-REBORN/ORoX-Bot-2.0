@@ -316,12 +316,16 @@ export function HomeV4() {
         <div className="mx-auto max-w-[920px] w-full px-[24px] flex flex-col items-center text-center relative">
           {/* Centered Auto-Moving Robot */}
           <div className="grid justify-items-center select-none relative w-full">
-            <div className="relative grid place-items-center w-full py-1">
+            <div className="relative grid place-items-center w-full py-2">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-[300px] w-[360px] rounded-full bg-[#FF7300]/12 blur-[85px]"
+              />
               <div id="hero-robot-drop">
                 <Robot
                   mood={mood}
                   view={view}
-                  size="sm"
+                  size="lg"
                   interactive
                   soundEnabled={sound}
                   dataCursor="Poke"
@@ -332,14 +336,14 @@ export function HomeV4() {
           </div>
 
           {/* Professional Centered Typography Below Robot */}
-          <div id="hl" className="mt-[22px] flex flex-col items-center">
+          <div id="hl" className="mt-[26px] flex flex-col items-center">
             <p
-              className="mono fi mb-[10px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3 py-0.5 text-[10px]"
+              className="mono fi mb-[12px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3.5 py-1 text-[11px]"
               style={{ "--d": "0.5s" } as React.CSSProperties}
             >
               Desk companion · Version 1
             </p>
-            <h1 className="text-[clamp(38px,5.2vw,68px)] font-semibold tracking-[-0.045em] leading-[0.98]">
+            <h1 className="text-[clamp(46px,6.2vw,84px)] font-semibold tracking-[-0.045em] leading-[0.98]">
               <span className="wd">
                 <i style={{ "--d": "0.7s" } as React.CSSProperties}>Your</i>
               </span>{" "}
