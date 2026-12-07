@@ -316,31 +316,16 @@ export function CursorMotionSystem() {
       }
       if (particles.length > 140) particles = particles.slice(-140);
 
-      // Spawn expanding shockwave ring
-      shockwaves.push({
-        x: bx,
-        y: by,
-        r: 6,
-        maxR: style.topic === "cart" || style.topic === "theme" ? 48 : 38,
-        l: 1,
-        color: style.primaryRgb,
-      });
-
-      // Trigger robot cursor topic reaction
+      // Trigger robot cursor topic reaction (without expanding circle ring)
       window.clearTimeout(burstTimer);
       cur.classList.remove(...TOPIC_CLASSES);
-      ring.classList.remove("orox-cur-halo--burst");
       // Force reflow so consecutive clicks replay the CSS animation
       void cur.offsetWidth;
       cur.style.setProperty("--burst-color", style.hex);
-      ring.style.setProperty("--burst-color", style.hex);
-      ring.style.setProperty("--burst-glow", style.glow);
       cur.classList.add("cur--burst", `cur--topic-${style.topic}`);
-      ring.classList.add("orox-cur-halo--burst");
 
       burstTimer = window.setTimeout(() => {
         cur.classList.remove(...TOPIC_CLASSES);
-        ring.classList.remove("orox-cur-halo--burst");
       }, 520);
     };
     const onPointerUp = () => {
@@ -397,19 +382,7 @@ export function CursorMotionSystem() {
           }
         }
         particles = particles.filter((p) => p.l > 0);
-
-        for (const s of shockwaves) {
-          s.r += (s.maxR - s.r) * (1 - Math.exp(-12 * dt));
-          s.l -= 0.042 * (dt * 60);
-          if (s.l > 0) {
-            g.beginPath();
-            g.strokeStyle = `rgba(${s.color},${s.l * 0.72})`;
-            g.lineWidth = 2 * s.l;
-            g.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            g.stroke();
-          }
-        }
-        shockwaves = shockwaves.filter((s) => s.l > 0);
+        shockwaves = [];
 
         const nx = mx / window.innerWidth - 0.5;
         const ny = my / window.innerHeight - 0.5;

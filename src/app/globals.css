@@ -354,13 +354,6 @@ body {
   background: var(--burst-color, #26e0c7);
   box-shadow: 0 0 9px var(--burst-color, #26e0c7);
 }
-.orox-cur-halo.orox-cur-halo--burst {
-  width: 56px;
-  height: 56px;
-  margin: -28px;
-  border: 1.5px solid var(--burst-color, rgba(38, 224, 199, 0.7));
-  box-shadow: 0 0 18px var(--burst-glow, rgba(38, 224, 199, 0.35));
-}
 
 @keyframes curTopicPop {
   0% {
