@@ -509,39 +509,61 @@ export function HomeV4() {
         </div>
       </div>
 
-      {/* PINNED STORY (420vh) */}
-      <section ref={storyRef} id="story" className="relative h-[420vh]">
-        <div className="sticky top-0 h-screen grid items-center">
-          <div className="mx-auto max-w-[1200px] w-full px-[28px] grid grid-cols-1 lg:grid-cols-2 gap-[20px] lg:gap-[60px] items-center">
-            <div className="relative pl-[30px] order-2 lg:order-1">
+      {/* PINNED STORY (250vh) */}
+      <section ref={storyRef} id="story" className="relative h-[250vh]">
+        <div className="sticky top-0 h-screen flex items-center pt-16">
+          <div className="mx-auto max-w-[1160px] w-full px-[24px] grid grid-cols-1 lg:grid-cols-2 gap-[28px] lg:gap-[56px] items-center">
+            <div className="relative pl-[24px] lg:pl-[30px] order-2 lg:order-1">
               <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-[rgba(255,255,255,0.09)]" />
               <div
                 ref={barRef}
                 className="absolute left-0 top-0 w-[1px] bg-[#FF5B2E] h-0"
               />
+              {/* Compact step indicator pills on mobile/tablet */}
+              <div className="mb-4 flex flex-wrap gap-1.5 lg:hidden">
+                {STORY_STEPS.map((s, i) => (
+                  <button
+                    key={s.num}
+                    type="button"
+                    onClick={() => setStoryIndex(i)}
+                    className={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                      storyIndex === i
+                        ? "bg-[#FF5B2E] text-white"
+                        : "border border-[rgba(255,255,255,0.12)] text-[#8B8B92]"
+                    }`}
+                  >
+                    {s.num}
+                  </button>
+                ))}
+              </div>
               {STORY_STEPS.map((step, i) => (
                 <div
                   key={step.num}
-                  className={`py-[14px] lg:py-[18px] transition-all duration-500 ${
+                  onClick={() => setStoryIndex(i)}
+                  className={`py-[10px] lg:py-[14px] transition-all duration-500 cursor-pointer ${
                     storyIndex === i
                       ? "opacity-100 translate-x-0"
-                      : "hidden lg:block opacity-25 -translate-x-2"
+                      : "hidden lg:block opacity-30 hover:opacity-60 -translate-x-2"
                   }`}
                 >
                   <span className="mono">{step.num}</span>
-                  <h3 className="text-[36px] lg:text-[clamp(34px,4.6vw,60px)] font-medium tracking-[-0.045em] leading-none my-[8px]">
+                  <h3 className="text-[32px] lg:text-[clamp(32px,4.2vw,54px)] font-medium tracking-[-0.045em] leading-none my-[8px]">
                     {step.title}
                   </h3>
-                  <p className="text-[#8B8B92] max-w-[360px]">{step.desc}</p>
+                  <p className="text-[#8B8B92] max-w-[380px]">{step.desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="grid justify-items-center order-1 lg:order-2">
+            <div className="relative grid justify-items-center order-1 lg:order-2">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-[240px] w-[280px] rounded-full bg-[#FF7300]/10 blur-[75px]"
+              />
               <Robot
                 mood={activeStep.mood}
                 size="lg"
-                className={`!w-[230px] lg:!w-[min(420px,70vw)] ${activeStep.anim}`}
+                className={`!w-[min(320px,74vw)] lg:!w-[min(420px,42vw)] ${activeStep.anim}`}
                 bodyRef={storyBodyRef}
               />
             </div>
@@ -550,7 +572,7 @@ export function HomeV4() {
       </section>
 
       {/* 9-TILE BENTO GRID */}
-      <section id="features" className="py-[130px]">
+      <section id="features" className="py-[90px]">
         <div className="mx-auto max-w-[1200px] px-[28px]">
           <p className="mono rv">Nine things in one</p>
           <h2 className="rv text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
