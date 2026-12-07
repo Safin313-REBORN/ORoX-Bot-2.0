@@ -46,8 +46,8 @@ export default function AboutPage() {
             goes away.
           </p>
         </div>
-        <div className="shrink-0 self-start rounded-[20px] border border-orox-border bg-orox-card p-5 shadow-sm">
-          <OroxLogo variant="secondary" size={130} alt="ORoX Bot Brand Mark" />
+        <div className="shrink-0 self-start rounded-[20px] border border-orox-border bg-orox-card p-6 shadow-sm">
+          <OroxLogo variant="stacked" height={150} alt="ORoX Bot Brand Mark" />
         </div>
       </div>
 

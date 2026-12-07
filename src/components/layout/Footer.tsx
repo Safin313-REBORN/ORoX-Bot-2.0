@@ -14,7 +14,7 @@ export function Footer() {
               aria-label="ORoX Home"
               className="inline-flex items-center rounded-xl py-1 transition-transform hover:scale-[1.04]"
             >
-              <OroxLogo size={46} />
+              <OroxLogo variant="horizontal" height={44} />
             </Link>
             <div className="space-y-1.5">
               <p className="font-heading text-[15px] font-semibold tracking-tight text-[#F3F3F0]">

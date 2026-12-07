@@ -2,44 +2,45 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface OroxLogoProps {
-  variant?: "primary" | "secondary";
-  size?: number;
+  variant?: "horizontal" | "stacked" | "mark";
+  height?: number;
   className?: string;
   alt?: string;
 }
 
+const RATIO_MAP = {
+  horizontal: 508 / 278,
+  stacked: 485 / 735,
+  mark: 152 / 198,
+};
+
 export function OroxLogo({
-  variant = "primary",
-  size = 36,
+  variant = "horizontal",
+  height = 34,
   className,
   alt = "ORoX",
 }: OroxLogoProps) {
-  const lightSrc =
-    variant === "secondary" ? "/images/orox-logo-2.svg" : "/images/orox-logo.svg";
-  const darkSrc =
-    variant === "secondary"
-      ? "/images/orox-logo-2-dark.svg"
-      : "/images/orox-logo-dark.svg";
+  const lightSrc = `/images/orox-logo-${variant}.svg`;
+  const darkSrc = `/images/orox-logo-${variant}-dark.svg`;
+  const width = Math.round(height * RATIO_MAP[variant]);
 
   return (
     <span className={cn("inline-flex items-center justify-center", className)}>
-      {/* Shown in dark theme */}
       <img
         src={darkSrc}
         alt={alt}
-        width={size}
-        height={size}
+        width={width}
+        height={height}
         className="orox-logo-dark object-contain"
-        style={{ width: size, height: size }}
+        style={{ height, width: "auto" }}
       />
-      {/* Shown in light theme */}
       <img
         src={lightSrc}
         alt={alt}
-        width={size}
-        height={size}
+        width={width}
+        height={height}
         className="orox-logo-light object-contain"
-        style={{ width: size, height: size }}
+        style={{ height, width: "auto" }}
       />
     </span>
   );

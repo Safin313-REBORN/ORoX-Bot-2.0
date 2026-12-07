@@ -22,7 +22,7 @@ const SEED_REVIEWS: GalleryReview[] = [
     colorway: "Ember",
     review:
       "Kept ORoX next to my monitor during a 3-hour focus sprint. The gentle haptic purr when you tap its head makes a real difference.",
-    imageUrl: "/images/orox-logo.svg",
+    imageUrl: "/images/orox-logo-stacked.svg",
     createdAt: "2026-11-28T10:15:00.000Z",
   },
   {
@@ -32,7 +32,7 @@ const SEED_REVIEWS: GalleryReview[] = [
     colorway: "Cloud",
     review:
       "Offline mode is my favorite part—even without Wi-Fi it still shows emotions, clock, and focus timers right on the desk.",
-    imageUrl: "/images/orox-logo-2.svg",
+    imageUrl: "/images/orox-logo-horizontal.svg",
     createdAt: "2026-12-01T14:30:00.000Z",
   },
 ];
