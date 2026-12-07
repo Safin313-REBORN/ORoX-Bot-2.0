@@ -589,10 +589,10 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv col-span-2 lg:col-span-2 lg:row-span-2 relative overflow-hidden"
+              className="bento-tile rv col-span-2 row-span-2 relative overflow-hidden flex flex-col justify-between"
               style={{ "--d": "0s" } as React.CSSProperties}
             >
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 shrink-0">
                 <span className="mono">01</span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,115,0,0.3)] bg-[rgba(255,115,0,0.08)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#FF7B00]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FF7B00] animate-pulse" />
@@ -600,10 +600,10 @@ export function HomeV4() {
                 </span>
               </div>
 
-              <div className="relative flex-1 grid place-items-center min-h-0 my-2">
+              <div className="relative flex-1 flex items-center justify-center min-h-0 py-3">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute h-44 w-44 rounded-full blur-3xl opacity-25 transition-colors duration-500"
+                  className="pointer-events-none absolute h-36 w-36 rounded-full blur-3xl opacity-25 transition-colors duration-500"
                   style={{
                     background:
                       bentoMood === "dizzy"
@@ -617,6 +617,7 @@ export function HomeV4() {
                   <Robot
                     mood={bentoMood}
                     size="sm"
+                    className="!w-[185px] sm:!w-[215px]"
                     showBody
                     interactive
                     soundEnabled={sound}
@@ -625,7 +626,7 @@ export function HomeV4() {
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5 shrink-0 relative z-10">
                 <div className="flex flex-wrap gap-1.5">
                   {(["happy", "love", "dizzy", "sleepy", "wink"] as RobotMood[]).map(
                     (m) => (
