@@ -326,6 +326,7 @@ export function HomeV4() {
                   mood={mood}
                   view={view}
                   size="lg"
+                  className="!w-[min(470px,88vw)]"
                   interactive
                   soundEnabled={sound}
                   dataCursor="Poke"
