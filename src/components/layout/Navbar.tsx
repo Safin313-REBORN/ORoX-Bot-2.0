@@ -91,7 +91,7 @@ export function Navbar() {
           aria-label="ORoX Home"
           className="inline-flex items-center rounded-full px-2.5 py-1 shrink-0 transition-transform hover:scale-[1.04]"
         >
-          <OroxLogo variant="horizontal" height={34} />
+          <OroxLogo variant="horizontal" height={38} />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-1.5 list-none text-[13px] text-[#8B8B92] whitespace-nowrap">

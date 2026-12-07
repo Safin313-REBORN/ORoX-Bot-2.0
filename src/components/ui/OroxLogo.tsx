@@ -9,19 +9,19 @@ interface OroxLogoProps {
 }
 
 const RATIO_MAP = {
-  horizontal: 508 / 278,
-  stacked: 485 / 735,
-  mark: 152 / 198,
+  horizontal: 665 / 359,
+  stacked: 630 / 961,
+  mark: 189 / 249,
 };
 
 export function OroxLogo({
   variant = "horizontal",
-  height = 34,
+  height = 38,
   className,
   alt = "ORoX",
 }: OroxLogoProps) {
-  const lightSrc = `/images/orox-logo-${variant}.svg`;
-  const darkSrc = `/images/orox-logo-${variant}-dark.svg`;
+  const lightSrc = `/images/orox-logo-${variant}.png`;
+  const darkSrc = `/images/orox-logo-${variant}-dark.png`;
   const width = Math.round(height * RATIO_MAP[variant]);
 
   return (
