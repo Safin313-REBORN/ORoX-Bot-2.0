@@ -663,19 +663,53 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv"
+              className="bento-tile rv flex flex-col justify-between"
               style={{ "--d": "0.07s" } as React.CSSProperties}
             >
-              <span className="mono">02</span>
+              <div className="flex items-center justify-between">
+                <span className="mono">02</span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#26E0C7]">
+                  65K RGB
+                </span>
+              </div>
               <div className="flex-1 grid place-items-center min-h-0 my-2">
-                <div
-                  className="w-full h-[56px] rounded-[12px]"
-                  style={{
-                    background:
-                      "linear-gradient(90deg,#f3f3f0 0 14%,#ff5b2e 0 28%,#ffd23f 0 42%,#2fd27a 0 57%,#3a5bff 0 71%,#a64bff 0 85%,#ff4b9a 0)",
-                    animation: "hueBar 8s linear infinite",
-                  }}
-                />
+                <div className="w-full rounded-2xl border border-[#FF7300]/45 bg-[#090A0E] p-2.5 shadow-[0_0_24px_rgba(255,115,0,0.15)]">
+                  <div className="grid grid-cols-6 gap-1.5">
+                    {[
+                      "#FF5B2E",
+                      "#FFD23F",
+                      "#26E0C7",
+                      "#3A86FF",
+                      "#A64BFF",
+                      "#FF4D8D",
+                      "#FF7B00",
+                      "#2FD27A",
+                      "#26E0C7",
+                      "#6C7BFF",
+                      "#FF4D8D",
+                      "#FFD23F",
+                    ].map((hex, i) => (
+                      <motion.span
+                        key={i}
+                        animate={{
+                          opacity: [0.35, 1, 0.45],
+                          scale: [0.86, 1.08, 0.9],
+                        }}
+                        transition={{
+                          duration: 1.8,
+                          delay: (i % 6) * 0.14 + Math.floor(i / 6) * 0.25,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                        className="h-4 rounded-md block"
+                        style={{
+                          backgroundColor: hex,
+                          boxShadow: `0 0 10px ${hex}66`,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
               <div>
                 <h3 className="text-[19px] font-medium tracking-[-0.02em]">
