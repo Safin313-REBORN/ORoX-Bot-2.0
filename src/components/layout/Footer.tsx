@@ -14,11 +14,11 @@ export function Footer() {
               className="inline-flex items-center rounded-xl bg-[#F3F3F0] px-3.5 py-2 transition-transform hover:scale-[1.02]"
             >
               <img
-                src="/images/orox-logo-horizontal.png"
+                src="/images/orox-logo.svg"
                 alt="ORoX"
-                width={108}
-                height={60}
-                className="h-[34px] w-auto object-contain"
+                width={40}
+                height={40}
+                className="h-[38px] w-[38px] object-contain"
               />
             </Link>
             <div className="space-y-1.5">

@@ -47,11 +47,11 @@ export default function AboutPage() {
         </div>
         <div className="shrink-0 self-start rounded-[20px] bg-[#F3F3F0] p-4 shadow-sm">
           <img
-            src="/images/orox-logo-stacked.png"
+            src="/images/orox-logo.svg"
             alt="ORoX Bot Brand Mark"
-            width={110}
-            height={165}
-            className="h-[130px] w-auto object-contain"
+            width={130}
+            height={130}
+            className="h-[130px] w-[130px] object-contain"
           />
         </div>
       </div>

@@ -91,11 +91,11 @@ export function Navbar() {
           className="inline-flex items-center rounded-full bg-[#F3F3F0] px-3.5 py-1.5 shrink-0 transition-transform hover:scale-[1.03]"
         >
           <img
-            src="/images/orox-logo-horizontal.png"
+            src="/images/orox-logo.svg"
             alt="ORoX"
-            width={96}
-            height={54}
-            className="h-[30px] w-auto object-contain"
+            width={34}
+            height={34}
+            className="h-[32px] w-[32px] object-contain"
           />
         </Link>
 
