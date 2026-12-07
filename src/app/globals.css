@@ -84,10 +84,12 @@ html.light footer [aria-hidden="true"] {
 }
 
 .mq-outline {
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  color: rgba(243, 243, 240, 0.08);
+  -webkit-text-stroke: 1.5px rgba(243, 243, 240, 0.58);
 }
 html.light .mq-outline {
-  -webkit-text-stroke: 1.5px rgba(17, 21, 40, 0.3);
+  color: rgba(17, 21, 40, 0.06);
+  -webkit-text-stroke: 1.5px rgba(17, 21, 40, 0.55);
 }
 html.light .orbit-ring {
   border-color: rgba(17, 21, 40, 0.16);
