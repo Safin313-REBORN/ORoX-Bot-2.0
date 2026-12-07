@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Robot, type RobotMood, type RobotView } from "@/components/robot/Robot";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { StrokeCheckbox } from "@/components/ui/StrokeCheckbox";
@@ -313,10 +314,57 @@ export function HomeV4() {
               "radial-gradient(640px circle at var(--mx, 50%) var(--my, 35%), rgba(255,115,0,0.08), transparent 60%)",
           }}
         />
-        <div className="mx-auto max-w-[920px] w-full px-[24px] flex flex-col items-center text-center relative">
-          {/* Centered Auto-Moving Robot */}
-          <div className="grid justify-items-center select-none relative w-full">
-            <div className="relative grid place-items-center w-full py-2">
+        <div className="mx-auto max-w-[1140px] w-full px-[24px] flex flex-col items-center text-center relative">
+          {/* Centered Auto-Moving Robot with Animated Side Panels */}
+          <div className="relative grid w-full items-center justify-items-center select-none md:grid-cols-[1fr_auto_1fr] md:gap-6">
+            {/* Left Side Animated Telemetry */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0, x: -24 }}
+              animate={{ opacity: 1, x: 0, y: [0, -7, 0] }}
+              transition={{
+                opacity: { duration: 0.7, delay: 0.6 },
+                x: { duration: 0.7, delay: 0.6 },
+                y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="hidden md:flex flex-col items-end gap-3 justify-self-end text-right"
+            >
+              <div className="w-[205px] rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#121214]/75 p-3.5 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.32)]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#26E0C7]">
+                    Haptics · Live
+                  </span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#26E0C7] animate-ping" />
+                </div>
+                <div className="mt-2.5 flex items-end justify-end gap-1 h-6">
+                  {[0.45, 0.9, 0.6, 1, 0.7, 0.85, 0.4].map((h, idx) => (
+                    <motion.span
+                      key={idx}
+                      animate={{ scaleY: [h, Math.min(1, h + 0.35), 0.35, h] }}
+                      transition={{
+                        duration: 1.4 + idx * 0.15,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      style={{ transformOrigin: "bottom" }}
+                      className="w-1.5 h-full rounded-full bg-gradient-to-t from-[#FF5B2E] to-[#26E0C7]"
+                    />
+                  ))}
+                </div>
+                <p className="mt-2 text-[11px] text-[#8B8B92]">
+                  Touch &amp; shake reactive
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[#121214]/75 px-3.5 py-1.5 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#26E0C7]" />
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#F3F3F0]">
+                  100% Offline Ready
+                </span>
+              </div>
+            </motion.div>
+
+            <div className="relative grid place-items-center py-2">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute h-[300px] w-[360px] rounded-full bg-[#FF7300]/12 blur-[85px]"
@@ -334,6 +382,47 @@ export function HomeV4() {
                 />
               </div>
             </div>
+
+            {/* Right Side Animated Mood & Spec Telemetry */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0, y: [0, 7, 0] }}
+              transition={{
+                opacity: { duration: 0.7, delay: 0.7 },
+                x: { duration: 0.7, delay: 0.7 },
+                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="hidden md:flex flex-col items-start gap-3 justify-self-start text-left"
+            >
+              <div className="w-[205px] rounded-2xl border border-[rgba(255,255,255,0.1)] bg-[#121214]/75 p-3.5 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.32)]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#FF7B00]">
+                    Mood Engine
+                  </span>
+                  <span className="rounded-full bg-[#FF5B2E]/15 px-2 py-0.5 font-mono text-[10px] uppercase text-[#FF7B00]">
+                    {mood}
+                  </span>
+                </div>
+                <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                  <motion.div
+                    animate={{ x: ["-40%", "100%"] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: "linear" }}
+                    className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#FF7B00] to-transparent"
+                  />
+                </div>
+                <p className="mt-2 text-[11px] text-[#8B8B92]">
+                  Auto-cycling expressions
+                </p>
+              </div>
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[#121214]/75 px-3.5 py-1.5 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF5B2E]" />
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#F3F3F0]">
+                  1.3″ RGB · Speech
+                </span>
+              </div>
+            </motion.div>
           </div>
 
           {/* Professional Centered Typography Below Robot */}
