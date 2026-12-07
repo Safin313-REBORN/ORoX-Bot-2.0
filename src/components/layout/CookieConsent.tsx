@@ -24,7 +24,7 @@ export function CookieConsent() {
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl rounded-xl border border-orox-border bg-orox-card p-4 shadow-lg sm:left-auto sm:right-6"
+      className="fixed bottom-20 left-4 right-4 z-50 max-w-xl rounded-2xl border border-orox-border bg-orox-card/95 p-4 shadow-xl backdrop-blur-md sm:bottom-5 sm:left-6 sm:right-auto"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-orox-muted">
