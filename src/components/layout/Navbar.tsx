@@ -8,6 +8,7 @@ import { getCartTotals, useCartStore } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
+import { OroxLogo } from "@/components/ui/OroxLogo";
 
 const LINKS = [
   { href: "/#story", label: "Experience" },
@@ -88,15 +89,9 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="ORoX Home"
-          className="inline-flex items-center rounded-full bg-[#F3F3F0] px-3.5 py-1.5 shrink-0 transition-transform hover:scale-[1.03]"
+          className="inline-flex items-center rounded-full px-2 py-1 shrink-0 transition-transform hover:scale-[1.05]"
         >
-          <img
-            src="/images/orox-logo.svg"
-            alt="ORoX"
-            width={34}
-            height={34}
-            className="h-[32px] w-[32px] object-contain"
-          />
+          <OroxLogo size={34} />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-1.5 list-none text-[13px] text-[#8B8B92] whitespace-nowrap">

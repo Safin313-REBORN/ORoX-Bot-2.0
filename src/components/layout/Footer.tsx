@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { OroxLogo } from "@/components/ui/OroxLogo";
 import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
 
 export function Footer() {
@@ -11,15 +12,9 @@ export function Footer() {
             <Link
               href="/"
               aria-label="ORoX Home"
-              className="inline-flex items-center rounded-xl bg-[#F3F3F0] px-3.5 py-2 transition-transform hover:scale-[1.02]"
+              className="inline-flex items-center rounded-xl py-1 transition-transform hover:scale-[1.04]"
             >
-              <img
-                src="/images/orox-logo.svg"
-                alt="ORoX"
-                width={40}
-                height={40}
-                className="h-[38px] w-[38px] object-contain"
-              />
+              <OroxLogo size={46} />
             </Link>
             <div className="space-y-1.5">
               <p className="font-heading text-[15px] font-semibold tracking-tight text-[#F3F3F0]">

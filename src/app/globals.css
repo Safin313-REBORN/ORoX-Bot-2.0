@@ -110,6 +110,19 @@ html.light .nav-pill-active {
   border-color: rgba(255, 91, 46, 0.35);
 }
 
+.orox-logo-dark {
+  display: block;
+}
+.orox-logo-light {
+  display: none;
+}
+html.light .orox-logo-dark {
+  display: none;
+}
+html.light .orox-logo-light {
+  display: block;
+}
+
 html.light .cur-bot-head {
   background: #111528;
 }

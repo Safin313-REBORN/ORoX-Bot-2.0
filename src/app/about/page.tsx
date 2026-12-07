@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { OroxLogo } from "@/components/ui/OroxLogo";
 
 export const metadata: Metadata = {
   title: "About & Story",
@@ -45,14 +46,8 @@ export default function AboutPage() {
             goes away.
           </p>
         </div>
-        <div className="shrink-0 self-start rounded-[20px] bg-[#F3F3F0] p-4 shadow-sm">
-          <img
-            src="/images/orox-logo.svg"
-            alt="ORoX Bot Brand Mark"
-            width={130}
-            height={130}
-            className="h-[130px] w-[130px] object-contain"
-          />
+        <div className="shrink-0 self-start rounded-[20px] border border-orox-border bg-orox-card p-5 shadow-sm">
+          <OroxLogo variant="secondary" size={130} alt="ORoX Bot Brand Mark" />
         </div>
       </div>
 
