@@ -1,6 +1,13 @@
 # ORoX Website
 
+**Live Demo:** [https://orox-website.vercel.app](https://orox-website.vercel.app)
+
 Production website for **ORoX** (*"A tiny desk buddy that actually feels."*).
+
+![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
+![Vercel](https://img.shields.io/badge/Hosted-Vercel-000000?style=flat-square&logo=vercel)
 
 ## Tech Stack
 - Next.js 14 (App Router) + TypeScript
