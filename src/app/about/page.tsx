@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { OroxLogo } from "@/components/ui/OroxLogo";
@@ -51,6 +52,27 @@ export default function AboutPage() {
           <OroxLogo variant="stacked" height={150} alt="ORoX Bot Brand Mark" />
         </div>
       </div>
+
+      <figure className="mt-10 overflow-hidden rounded-[20px] sm:rounded-[24px] border border-orox-border bg-orox-card shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+        <div className="relative aspect-[16/9] w-full">
+          <Image
+            src="/images/about-orox-desk.jpg"
+            alt="Two ORoX desk companion robots side by side on a wooden desk showing sleepy and curious orange glowing eyes"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 1080px"
+            className="object-cover"
+          />
+        </div>
+        <figcaption className="flex flex-col gap-1 border-t border-orox-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span className="text-xs sm:text-[13px] text-orox-muted">
+            ORoX v1 — Built to bring warmth and quiet personality to your desk.
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6E6E76]">
+            MATTE CHARCOAL · 1.3″ RGB
+          </span>
+        </figcaption>
+      </figure>
 
       <div className="mt-10 rounded-[24px] border border-orox-border bg-orox-card p-6 sm:p-8">
         <h2 className="font-heading text-xl font-bold text-orox-text">
