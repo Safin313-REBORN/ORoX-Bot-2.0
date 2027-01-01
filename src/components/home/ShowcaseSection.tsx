@@ -19,26 +19,6 @@ export function ShowcaseSection() {
   return (
     <section id="showcase" className="py-[72px] sm:py-[96px]">
       <div className="mx-auto max-w-[1080px] px-[24px]">
-        {/* Intro callout card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
-          className="showcase-card mx-auto mb-[64px] sm:mb-[84px] flex max-w-[780px] flex-col items-center gap-4 rounded-[24px] border border-white/12 bg-[#121214]/90 px-6 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.4)] sm:flex-row sm:gap-5"
-        >
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#F9840A]/30 bg-[#0A0A0B] p-1.5 shadow-[0_0_24px_rgba(249,132,10,0.2)]">
-            <img
-              src="/images/robot-front.png"
-              alt="ORoX"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <p className="text-center text-[14px] leading-relaxed text-[#cfcfd4] sm:text-start sm:text-[15px]">
-            {t.showcase.intro}
-          </p>
-        </motion.div>
-
         {/* 5 alternating zig-zag topic rows */}
         <div className="space-y-16 sm:space-y-24">
           {SHOWCASE_IMAGES.map((imgSrc, index) => {
