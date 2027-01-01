@@ -9,9 +9,9 @@ interface OroxLogoProps {
 }
 
 const RATIO_MAP = {
-  horizontal: 665 / 359,
-  stacked: 630 / 961,
-  mark: 189 / 249,
+  horizontal: 1594 / 565,
+  stacked: 1050 / 1083,
+  mark: 1046 / 953,
 };
 
 export function OroxLogo({

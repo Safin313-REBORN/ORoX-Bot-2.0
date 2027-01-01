@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ErrorFaceCard } from "@/components/ui/ErrorFaceCard";
+import { Robot3D } from "@/components/robot/Robot3DClient";
 
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-[600px] flex-col items-center px-5 pt-28 pb-20 text-center">
-      <ErrorFaceCard />
+      <Robot3D mood="sleepy" interactive={false} className="w-[180px]" />
       <p className="mono mt-4">Error 404</p>
       <h1 className="mt-3 text-4xl font-medium tracking-[-0.04em] text-orox-text">
         ORoX couldn&apos;t find this page.

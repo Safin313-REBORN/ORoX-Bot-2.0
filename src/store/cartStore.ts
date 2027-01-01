@@ -48,10 +48,17 @@ export function removeCartItem(
 
 export function getCartTotals(
   items: CartItem[],
-  unitPrice = OROX_PRODUCT.priceUsd
+  unitPrice?: number
 ): { totalQty: number; subtotal: number } {
   const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
-  return { totalQty, subtotal: totalQty * unitPrice };
+  const subtotal = items.reduce((sum, item) => {
+    const price =
+      unitPrice ??
+      OROX_PRODUCT.colors[item.colorIndex]?.priceUsd ??
+      OROX_PRODUCT.priceUsd;
+    return sum + item.qty * price;
+  }, 0);
+  return { totalQty, subtotal };
 }
 
 function readStoredCart(): CartItem[] {

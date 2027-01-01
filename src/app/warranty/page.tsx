@@ -14,8 +14,9 @@ export default function WarrantyPage() {
       </h1>
       <p>
         Every ORoX v1 hardware unit is covered against manufacturing defects in
-        display, sensors, speaker, and haptic actuators for [TODO: confirm
-        warranty duration, e.g. 6 months / 1 year] from the date of delivery.
+        display, sensors, speaker, and haptic actuators for{" "}
+        <strong className="text-orox-text">90 days</strong> from the date of
+        delivery.
       </p>
       <p>
         <strong className="text-orox-text">What is not covered:</strong>{" "}

@@ -7,3 +7,6 @@ out
 test-results
 playwright-report
 .vercel
+tsconfig.tsbuildinfo
+night-watch/
+mochi-tft-studio/

@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Robot, type RobotMood, type RobotView } from "@/components/robot/Robot";
+import { Robot3D, type Mood } from "@/components/robot/Robot3DClient";
+import type { RobotMood } from "@/components/robot/Robot";
 import { OROX_PRODUCT } from "@/config/orox-product";
 import { chirp } from "@/lib/sound";
 
@@ -44,32 +45,20 @@ export function Gallery({
   onHeroMoodChange,
   soundEnabled,
 }: GalleryProps) {
-  const [screenMood, setScreenMood] = React.useState<RobotMood>("happy");
-  const [clockView, setClockView] = React.useState<RobotView>("clock");
+  const [yaw, setYaw] = React.useState(0);
+  const [screenMood, setScreenMood] = React.useState<Mood>("happy");
   const swipeStartX = React.useRef(0);
 
   // Slide 02: cycle faces every 1.4s
   React.useEffect(() => {
     if (activeSlide !== 1) return;
-    const moods: RobotMood[] = ["happy", "love", "dizzy", "sleepy", "wink"];
+    const moods: Mood[] = ["happy", "love", "dizzy", "sleepy", "wink"];
     let i = 0;
     setScreenMood("happy");
     const t = setInterval(() => {
       i = (i + 1) % moods.length;
       setScreenMood(moods[i]);
     }, 1400);
-    return () => clearInterval(t);
-  }, [activeSlide]);
-
-  // Slide 03: alternate clock/weather every 2.2s
-  React.useEffect(() => {
-    if (activeSlide !== 2) return;
-    let n = 0;
-    setClockView("clock");
-    const t = setInterval(() => {
-      n += 1;
-      setClockView(n % 2 === 0 ? "clock" : "weather");
-    }, 2200);
     return () => clearInterval(t);
   }, [activeSlide]);
 
@@ -100,7 +89,7 @@ export function Gallery({
         data-cur={activeSlide === 0 ? "Poke" : "Next"}
         onPointerDown={handleStagePointerDown}
         onPointerUp={handleStagePointerUp}
-        className="relative aspect-[1/0.92] rounded-[36px] border border-[rgba(255,255,255,0.09)] overflow-hidden grid place-items-center select-none touch-pan-y"
+        className="relative min-h-[430px] sm:min-h-0 sm:aspect-[1/0.92] rounded-[36px] border border-[rgba(255,255,255,0.09)] overflow-hidden grid place-items-center select-none touch-pan-y"
         style={{
           background:
             "radial-gradient(70% 60% at 50% 38%, rgba(255,255,255,0.07), transparent 70%), #121214",
@@ -116,48 +105,63 @@ export function Gallery({
           {OROX_PRODUCT.shipDateLabel}
         </span>
 
-        {/* Slide 01: Front interactive Robot */}
+        {/* Slide 01: Front interactive 3D Robot + Turntable */}
         <div
-          className={`absolute inset-0 grid place-items-center transition-all duration-500 ${
+          className={`absolute inset-0 flex flex-col items-center justify-center pt-10 pb-10 sm:py-0 transition-all duration-500 ${
             activeSlide === 0
               ? "opacity-100 pointer-events-auto scale-100"
               : "opacity-0 pointer-events-none scale-[0.96]"
           }`}
         >
-          <div className="shop-robot-wrap">
-            <Robot
-              mood={heroMood}
-              size="md"
+          <div className="shop-robot-wrap w-full max-w-[230px] sm:max-w-[330px]">
+            <Robot3D
+              mood={heroMood as Mood}
+              yaw={yaw}
+              showHead={activeColor.showHead}
+              showTorso={activeColor.showBody}
               interactive
-              soundEnabled={soundEnabled}
-              colorPalette={activeColor.palette}
-              onMoodChange={onHeroMoodChange}
-              className="!w-[min(290px,62vw)]"
+              onMood={(m) => onHeroMoodChange(m as RobotMood)}
+              className="w-full"
             />
           </div>
 
           <div
             onPointerDown={(e) => e.stopPropagation()}
-            className="shop-moods absolute bottom-[44px] left-1/2 -translate-x-1/2 z-[4] flex gap-[4px] p-[5px] rounded-[16px] border border-[rgba(255,255,255,0.09)] bg-[#0a0a0bb3] backdrop-blur-[10px]"
+            className="shop-moods mt-2 sm:mt-0 sm:absolute sm:bottom-[44px] sm:left-1/2 sm:-translate-x-1/2 z-[4] flex flex-wrap items-center justify-center gap-2 max-w-[94%]"
           >
-            {MOOD_CONTROLS.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onHeroMoodChange(m.id);
-                  chirp(400 + Math.random() * 400, 0.12, "sine", soundEnabled);
-                }}
-                className={`px-[11px] py-[6px] rounded-[11px] text-[12px] transition-colors cursor-pointer ${
-                  heroMood === m.id
-                    ? "bg-[#F3F3F0] text-[#0A0A0B]"
-                    : "text-[#8B8B92] hover:text-[#F3F3F0]"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
+            <div className="flex gap-[4px] p-[5px] rounded-[16px] border border-[rgba(255,255,255,0.09)] bg-[#0a0a0bb3] backdrop-blur-[10px]">
+              {MOOD_CONTROLS.map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onHeroMoodChange(m.id);
+                    chirp(400 + Math.random() * 400, 0.12, "sine", soundEnabled);
+                  }}
+                  className={`px-[10px] py-[5px] rounded-[11px] text-[12px] transition-colors cursor-pointer ${
+                    heroMood === m.id
+                      ? "bg-[#F3F3F0] text-[#0A0A0B]"
+                      : "text-[#8B8B92] hover:text-[#F3F3F0]"
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+            <label className="flex items-center gap-2 rounded-[14px] border border-[rgba(255,255,255,0.09)] bg-[#0a0a0bb3] px-3 py-1.5 text-[11px] font-mono text-[#8B8B92] backdrop-blur-[10px]">
+              <span>360°</span>
+              <input
+                type="range"
+                min={0}
+                max={6.283}
+                step={0.02}
+                value={yaw}
+                aria-label="Rotate 3D robot"
+                onChange={(e) => setYaw(Number(e.target.value))}
+                className="w-20 accent-[#F9840A] cursor-pointer"
+              />
+            </label>
           </div>
         </div>
 
@@ -169,11 +173,12 @@ export function Gallery({
               : "opacity-0 pointer-events-none scale-[0.96]"
           }`}
         >
-          <Robot
+          <Robot3D
             mood={screenMood}
-            showBody={false}
-            size="md"
-            className="!w-[min(320px,68%)]"
+            showHead={activeColor.showHead}
+            showTorso={activeColor.showBody}
+            interactive={false}
+            className="w-full max-w-[320px]"
           />
         </div>
 
@@ -185,38 +190,46 @@ export function Gallery({
               : "opacity-0 pointer-events-none scale-[0.96]"
           }`}
         >
-          <Robot
-            view={clockView}
-            showBody={false}
-            size="md"
-            className="!w-[min(320px,68%)]"
+          <Robot3D
+            mood="focus"
+            showHead={activeColor.showHead}
+            showTorso={activeColor.showBody}
+            interactive={false}
+            className="w-full max-w-[320px]"
           />
         </div>
 
-        {/* Slide 04: App mockup */}
+        {/* Slide 04: App mockup + Product */}
         <div
-          className={`absolute inset-0 grid place-items-center transition-all duration-500 ${
+          className={`absolute inset-0 flex items-center justify-center gap-4 sm:gap-6 px-5 transition-all duration-500 ${
             activeSlide === 3
               ? "opacity-100 pointer-events-auto scale-100"
               : "opacity-0 pointer-events-none scale-[0.96]"
           }`}
         >
-          <div className="w-[210px] border-[6px] border-[#2a2a2e] rounded-[34px] py-[22px] px-[14px] bg-[#0c0c0e] grid gap-[9px] text-[13px]">
-            <div className="bg-[#1b1b1e] rounded-[12px] py-[11px] px-[13px] flex justify-between items-center">
+          <Robot3D
+            mood="happy"
+            showHead={activeColor.showHead}
+            showTorso={activeColor.showBody}
+            interactive={false}
+            className="w-full max-w-[210px] shrink-0"
+          />
+          <div className="w-[175px] sm:w-[190px] shrink-0 border-[5px] border-[#2a2a2e] rounded-[28px] py-[16px] px-[12px] bg-[#0c0c0e] grid gap-[8px] text-[12px]">
+            <div className="bg-[#1b1b1e] rounded-[10px] py-[9px] px-[11px] flex justify-between items-center">
               <span>Mood</span>
               <b>Happy</b>
             </div>
-            <div className="bg-[#1b1b1e] rounded-[12px] py-[11px] px-[13px] flex justify-between items-center">
+            <div className="bg-[#1b1b1e] rounded-[10px] py-[9px] px-[11px] flex justify-between items-center">
               <span>Say something</span>
-              <u className="w-[32px] h-[17px] bg-[#FF5B2E] rounded-full relative block after:content-[''] after:absolute after:right-[2px] after:top-[2px] after:w-[13px] after:h-[13px] after:rounded-full after:bg-white" />
+              <u className="w-[28px] h-[15px] bg-[#FF5B2E] rounded-full relative block after:content-[''] after:absolute after:right-[2px] after:top-[2px] after:w-[11px] after:h-[11px] after:rounded-full after:bg-white" />
             </div>
-            <div className="bg-[#1b1b1e] rounded-[12px] py-[11px] px-[13px] flex justify-between items-center">
+            <div className="bg-[#1b1b1e] rounded-[10px] py-[9px] px-[11px] flex justify-between items-center">
               <span>Focus timer</span>
               <b>25:00</b>
             </div>
-            <div className="bg-[#1b1b1e] rounded-[12px] py-[11px] px-[13px] flex justify-between items-center">
+            <div className="bg-[#1b1b1e] rounded-[10px] py-[9px] px-[11px] flex justify-between items-center">
               <span>Weather sync</span>
-              <u className="w-[32px] h-[17px] bg-[#FF5B2E] rounded-full relative block after:content-[''] after:absolute after:right-[2px] after:top-[2px] after:w-[13px] after:h-[13px] after:rounded-full after:bg-white" />
+              <u className="w-[28px] h-[15px] bg-[#FF5B2E] rounded-full relative block after:content-[''] after:absolute after:right-[2px] after:top-[2px] after:w-[11px] after:h-[11px] after:rounded-full after:bg-white" />
             </div>
           </div>
         </div>

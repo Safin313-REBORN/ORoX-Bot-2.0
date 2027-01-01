@@ -48,7 +48,7 @@ export function AccountModal() {
 
   const [phoneName, setPhoneName] = React.useState("");
   const [phone, setPhone] = React.useState("");
-  const [otpSent, setOtpSent] = React.useState<string | null>(null);
+  const [otpSent, setOtpSent] = React.useState(false);
   const [otpInput, setOtpInput] = React.useState("");
 
   const [emailName, setEmailName] = React.useState("");
@@ -96,37 +96,41 @@ export function AccountModal() {
     }
   }
 
-  function handlePhoneSubmit(e: React.FormEvent) {
+  async function handlePhoneSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setBusy(true);
     setError(null);
-    if (!otpSent) {
-      if (phoneName.trim().length < 2) {
-        setError("Please enter your name.");
-        return;
+    try {
+      if (!otpSent) {
+        const res = await fetch("/api/auth/phone/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: phoneName, phone }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data.error || "Could not send verification code.");
+          return;
+        }
+        setOtpSent(true);
+      } else {
+        const res = await fetch("/api/auth/phone/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: phoneName, phone, otp: otpInput }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data.error || "Verification failed.");
+          return;
+        }
+        setAccount(data.account);
       }
-      const cleanedPhone = phone.replace(/[\s\-()]/g, "");
-      if (!/^(?:\+880|880|0)1[3-9]\d{8}$/.test(cleanedPhone)) {
-        setError(
-          "Please enter a valid Bangladeshi phone number (e.g. +880 1712-345678 or 01712345678)."
-        );
-        return;
-      }
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      setOtpSent(code);
-      setOtpInput(code);
-      return;
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setBusy(false);
     }
-
-    if (otpInput.trim() !== otpSent) {
-      setError("Verification code does not match.");
-      return;
-    }
-
-    submitAccount({
-      provider: "phone",
-      name: phoneName,
-      phone,
-    });
   }
 
   return (
@@ -227,7 +231,7 @@ export function AccountModal() {
               <div className="flex-grow border-t border-[rgba(255,255,255,0.09)]" />
             </div>
 
-            {/* Phone vs Direct Email */}
+            {/* Phone vs Email */}
             <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#0A0A0B] p-1 border border-[rgba(255,255,255,0.08)]">
               <button
                 type="button"
@@ -242,7 +246,7 @@ export function AccountModal() {
                 }`}
               >
                 <Phone className="h-3.5 w-3.5" />
-                <span>Phone Number</span>
+                <span>Phone (OTP)</span>
               </button>
               <button
                 type="button"
@@ -257,7 +261,7 @@ export function AccountModal() {
                 }`}
               >
                 <Mail className="h-3.5 w-3.5" />
-                <span>Direct Email</span>
+                <span>Email</span>
               </button>
             </div>
 
@@ -265,10 +269,11 @@ export function AccountModal() {
               <form onSubmit={handlePhoneSubmit} className="space-y-3">
                 <Input
                   required
+                  minLength={2}
                   placeholder="Full name"
                   value={phoneName}
                   onChange={(e) => setPhoneName(e.target.value)}
-                  disabled={Boolean(otpSent)}
+                  disabled={otpSent}
                 />
                 <Input
                   type="tel"
@@ -276,16 +281,27 @@ export function AccountModal() {
                   placeholder="+880 1712-345678"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  disabled={Boolean(otpSent)}
+                  disabled={otpSent}
                 />
                 {otpSent && (
                   <div className="space-y-2 rounded-xl border border-[#26E0C7]/30 bg-[#26E0C7]/5 p-3">
-                    <p className="text-xs text-[#26E0C7]">
-                      Verification code (preview): <strong>{otpSent}</strong>
-                    </p>
+                    <div className="flex items-center justify-between text-xs text-[#26E0C7]">
+                      <span>Enter the 6-digit SMS code sent to your phone</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOtpSent(false);
+                          setOtpInput("");
+                        }}
+                        className="underline cursor-pointer"
+                      >
+                        Change
+                      </button>
+                    </div>
                     <Input
                       required
-                      placeholder="Enter 6-digit code"
+                      maxLength={6}
+                      placeholder="6-digit OTP"
                       value={otpInput}
                       onChange={(e) => setOtpInput(e.target.value)}
                     />
@@ -295,93 +311,77 @@ export function AccountModal() {
                   {busy ? (
                     <NewtonsCradleLoader size={18} color="currentColor" label="Verifying" />
                   ) : otpSent ? (
-                    "Verify & Create Account"
+                    "Verify OTP & Sign In"
                   ) : (
-                    "Continue with Phone Number"
+                    "Send OTP to Phone"
                   )}
                 </Button>
               </form>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  submitAccount({
-                    provider: "email",
-                    mode: emailMode,
-                    name: emailMode === "signup" ? emailName : undefined,
-                    email,
-                    password,
-                  });
-                }}
-                className="space-y-3"
-              >
-                <div className="flex justify-between text-xs">
-                  <span className="text-[#8B8B92]">
-                    {emailMode === "signup" ? "Create account" : "Sign in"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmailMode((m) => (m === "signup" ? "signin" : "signup"));
-                      setError(null);
-                    }}
-                    className="text-[#FF5B2E] hover:underline cursor-pointer"
-                  >
-                    {emailMode === "signup"
-                      ? "Have an account? Sign in"
-                      : "New here? Create account"}
-                  </button>
-                </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitAccount({
+                  provider: "email",
+                  mode: emailMode,
+                  name: emailMode === "signup" ? emailName : undefined,
+                  email,
+                  password,
+                });
+              }}
+              className="space-y-3"
+            >
+              <div className="flex justify-between text-xs">
+                <span className="text-[#8B8B92]">
+                  {emailMode === "signup" ? "Create account" : "Sign in"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmailMode((m) => (m === "signup" ? "signin" : "signup"));
+                    setError(null);
+                  }}
+                  className="text-[#FF5B2E] hover:underline cursor-pointer"
+                >
+                  {emailMode === "signup"
+                    ? "Have an account? Sign in"
+                    : "New here? Create account"}
+                </button>
+              </div>
 
-                {emailMode === "signup" && (
-                  <Input
-                    required
-                    placeholder="Full name"
-                    value={emailName}
-                    onChange={(e) => setEmailName(e.target.value)}
-                  />
-                )}
+              {emailMode === "signup" && (
                 <Input
-                  type="email"
                   required
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Full name"
+                  value={emailName}
+                  onChange={(e) => setEmailName(e.target.value)}
                 />
-                <Input
-                  type="password"
-                  required
-                  minLength={4}
-                  placeholder="Password (min 4 characters)"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                {emailMode === "signin" && (
-                  <div className="flex items-center justify-between text-[11px] text-[#8B8B92]">
-                    <span>Demo: demo@gmail.com / demo</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEmail("demo@gmail.com");
-                        setPassword("demo");
-                        setError(null);
-                      }}
-                      className="text-[#26E0C7] hover:underline cursor-pointer"
-                    >
-                      Use demo
-                    </button>
-                  </div>
+              )}
+              <Input
+                type="email"
+                required
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <Input
+                type="password"
+                required
+                minLength={8}
+                placeholder="Password (min 8 characters)"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <Button type="submit" disabled={busy} className="w-full">
+                {busy ? (
+                  <NewtonsCradleLoader size={18} color="currentColor" label="Signing in" />
+                ) : emailMode === "signup" ? (
+                  "Create Email Account"
+                ) : (
+                  "Sign in with Email"
                 )}
-                <Button type="submit" disabled={busy} className="w-full">
-                  {busy ? (
-                    <NewtonsCradleLoader size={18} color="currentColor" label="Signing in" />
-                  ) : emailMode === "signup" ? (
-                    "Create Email Account"
-                  ) : (
-                    "Sign in with Email"
-                  )}
-                </Button>
-              </form>
+              </Button>
+            </form>
             )}
 
             {error && (

@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { formatUsd, OROX_PRODUCT } from "@/config/orox-product";
 import { getCartTotals, useCartStore } from "@/store/cartStore";
-import { Robot } from "@/components/robot/Robot";
+import { Robot3D } from "@/components/robot/Robot3DClient";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { chirp } from "@/lib/sound";
 
@@ -108,11 +108,10 @@ export function CartDrawer({ onToast, onBeginCheckout }: CartDrawerProps) {
         <div className="flex-1 overflow-auto py-[20px] px-[26px] grid content-start gap-[14px]">
           {items.length === 0 ? (
             <div className="text-center text-[#8B8B92] py-[60px] grid gap-[18px] justify-items-center">
-              <Robot
+              <Robot3D
                 mood="sleepy"
-                showBody={false}
-                size="sm"
-                className="!w-[120px]"
+                interactive={false}
+                className="w-[130px]"
               />
               <p>Your cart is empty.</p>
               <button
@@ -179,7 +178,7 @@ export function CartDrawer({ onToast, onBeginCheckout }: CartDrawerProps) {
                   </div>
 
                   <div className="text-right grid gap-[10px] justify-items-end">
-                    <b>{formatUsd(OROX_PRODUCT.priceUsd * it.qty)}</b>
+                    <b>{formatUsd(color.priceUsd * it.qty)}</b>
                     <button
                       type="button"
                       onClick={() => {

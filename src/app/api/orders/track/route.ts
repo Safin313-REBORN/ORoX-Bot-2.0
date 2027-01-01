@@ -1,13 +1,13 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getDataDir } from "@/lib/data-dir";
 
-const ORDERS_FILE = path.join(process.cwd(), ".data", "orders.json");
+const ORDERS_FILE = path.join(getDataDir(), "orders.json");
 
 export async function GET(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(req);
   const rate = checkRateLimit(`track:${ip}`, 20, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(

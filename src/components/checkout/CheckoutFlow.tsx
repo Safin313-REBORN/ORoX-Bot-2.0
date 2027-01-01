@@ -2,13 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Check, Lock, Mail, Phone, ShieldCheck } from "lucide-react";
+import { Check, Copy, CreditCard, Lock, ShieldCheck, X, ZoomIn } from "lucide-react";
 import { formatUsd, OROX_PRODUCT } from "@/config/orox-product";
 import { getCartTotals, useCartStore } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
-import { createCheckoutSession } from "@/app/shop/orox/actions";
 import { COMPANY_EMAIL, COMPANY_MAILTO } from "@/config/site";
 import { Input } from "@/components/ui/input";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { Button } from "@/components/ui/button";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { TruckDeliveryLoader } from "@/components/ui/TruckDeliveryLoader";
@@ -17,6 +17,39 @@ import { ThankYouEnvelope } from "@/components/ui/ThankYouEnvelope";
 import type { PublicAccount } from "@/lib/accounts";
 
 const ACCOUNT_STORAGE_KEY = "orox-account";
+
+type MobileProvider = "bkash" | "nagad" | "rocket" | "upay" | "cellfin";
+
+const MOBILE_PROVIDERS: ReadonlyArray<{
+  key: MobileProvider;
+  label: string;
+  accent: string;
+}> = [
+    { key: "bkash", label: "bKash", accent: "#E2136E" },
+    { key: "nagad", label: "Nagad", accent: "#F26522" },
+    { key: "rocket", label: "Rocket / QR", accent: "#8C3494" },
+    { key: "upay", label: "Upay", accent: "#F5C400" },
+    { key: "cellfin", label: "CellFin", accent: "#008B45" },
+  ];
+
+const PAYMENT_LOGO_SRC: Record<MobileProvider, string> = {
+  bkash: "/images/payments/bkash.png",
+  nagad: "/images/payments/nagad.png",
+  rocket: "/images/payments/rocket.png",
+  upay: "/images/payments/upay.svg",
+  cellfin: "/images/payments/cellfin.png",
+};
+
+function PaymentLogo({ provider }: { provider: MobileProvider }) {
+  return (
+    <img
+      src={PAYMENT_LOGO_SRC[provider]}
+      alt=""
+      aria-hidden="true"
+      className="h-5 w-5 shrink-0 rounded-md bg-white object-contain p-[1px]"
+    />
+  );
+}
 
 function GoogleIcon() {
   return (
@@ -49,14 +82,7 @@ export function CheckoutFlow() {
     setAccount,
     signOut,
   } = useAuthStore();
-  const [authTab, setAuthTab] = React.useState<"phone" | "email">("phone");
   const [emailMode, setEmailMode] = React.useState<"signin" | "signup">("signin");
-
-  // Phone form
-  const [phoneName, setPhoneName] = React.useState("");
-  const [phone, setPhone] = React.useState("");
-  const [otpSent, setOtpSent] = React.useState<string | null>(null);
-  const [otpInput, setOtpInput] = React.useState("");
 
   // Email form
   const [emailName, setEmailName] = React.useState("");
@@ -68,10 +94,17 @@ export function CheckoutFlow() {
 
   // Shipping form
   const [shipName, setShipName] = React.useState("");
+  const [shipPhone, setShipPhone] = React.useState("");
+  const [shipWhatsapp, setShipWhatsapp] = React.useState("");
   const [address, setAddress] = React.useState("");
   const [city, setCity] = React.useState("");
   const [postalCode, setPostalCode] = React.useState("");
-  const [country, setCountry] = React.useState("");
+  const [country, setCountry] = React.useState("Bangladesh");
+  const [paymentMethod, setPaymentMethod] = React.useState<"cod" | "mobile_payment" | "card">("cod");
+  const [mobileProvider, setMobileProvider] = React.useState<MobileProvider>("bkash");
+  const [copiedBkash, setCopiedBkash] = React.useState(false);
+  const [qrZoomOpen, setQrZoomOpen] = React.useState(false);
+  const [paymentTrxId, setPaymentTrxId] = React.useState("");
   const [placingOrder, setPlacingOrder] = React.useState(false);
   const [orderDone, setOrderDone] = React.useState<{
     orderId: string;
@@ -83,18 +116,53 @@ export function CheckoutFlow() {
   } | null>(null);
   const [orderError, setOrderError] = React.useState<string | null>(null);
 
+  const { totalQty, subtotal } = getCartTotals(items);
+
   React.useEffect(() => {
     hydrate();
     hydrateAuth();
   }, [hydrate, hydrateAuth]);
 
   React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const paymentStatus = params.get("payment");
+    const returnedOrderId = params.get("orderId") || "";
+    if (!paymentStatus) return;
+
+    if (paymentStatus === "success") {
+      clearCart();
+      setOrderDone({
+        orderId: returnedOrderId || "ORX-PAID",
+        itemsSummary: "ORoX Hardware Order",
+        shippingAddress: "Confirmed via SSLCommerz",
+        subtotalUsd: subtotal,
+        message: "Card payment confirmed! Your ORoX is on the way.",
+      });
+    } else if (paymentStatus === "cancelled") {
+      setOrderError("Card payment was cancelled. You can try again or choose another method.");
+    } else if (paymentStatus === "failed") {
+      setOrderError("Card payment could not be verified. Please try again.");
+    }
+
+    params.delete("payment");
+    params.delete("orderId");
+    const clean = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${clean ? `?${clean}` : ""}`
+    );
+  }, [clearCart, subtotal]);
+
+  React.useEffect(() => {
     if (account?.name && !shipName) {
       setShipName(account.name);
     }
-  }, [account, shipName]);
-
-  const { totalQty, subtotal } = getCartTotals(items);
+    if (account?.phone && !shipPhone) {
+      setShipPhone(account.phone);
+    }
+  }, [account, shipName, shipPhone]);
 
   function saveSignedInAccount(acc: PublicAccount) {
     setAccount(acc);
@@ -104,8 +172,6 @@ export function CheckoutFlow() {
 
   function handleSignOut() {
     signOut();
-    setOtpSent(null);
-    setOtpInput("");
   }
 
   async function submitAccount(payload: Record<string, unknown>) {
@@ -130,39 +196,6 @@ export function CheckoutFlow() {
     }
   }
 
-  function handlePhoneStep(e: React.FormEvent) {
-    e.preventDefault();
-    setAuthError(null);
-    if (!otpSent) {
-      if (phoneName.trim().length < 2) {
-        setAuthError("Please enter your name.");
-        return;
-      }
-      const cleanedPhone = phone.replace(/[\s\-()]/g, "");
-      if (!/^(?:\+880|880|0)1[3-9]\d{8}$/.test(cleanedPhone)) {
-        setAuthError(
-          "Please enter a valid Bangladeshi phone number (e.g. +880 1712-345678 or 01712345678)."
-        );
-        return;
-      }
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      setOtpSent(code);
-      setOtpInput(code);
-      return;
-    }
-
-    if (otpInput.trim() !== otpSent) {
-      setAuthError("Verification code does not match. Please try again.");
-      return;
-    }
-
-    submitAccount({
-      provider: "phone",
-      name: phoneName,
-      phone,
-    });
-  }
-
   function handleEmailSubmit(e: React.FormEvent) {
     e.preventDefault();
     submitAccount({
@@ -181,6 +214,35 @@ export function CheckoutFlow() {
     setOrderError(null);
 
     try {
+      if (paymentMethod === "card") {
+        const initRes = await fetch("/api/payment/sslcommerz/init", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            shipping: {
+              name: shipName,
+              address,
+              city,
+              postalCode,
+              country,
+            },
+            items,
+          }),
+        });
+        const initData = (await initRes.json()) as {
+          gatewayUrl?: string;
+          error?: string;
+        };
+        if (!initRes.ok || !initData.gatewayUrl) {
+          setOrderError(
+            initData.error || "Could not start SSLCommerz card checkout."
+          );
+          return;
+        }
+        window.location.href = initData.gatewayUrl;
+        return;
+      }
+
       const orderRes = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -188,10 +250,21 @@ export function CheckoutFlow() {
           account,
           shipping: {
             name: shipName,
+            phone: shipPhone,
+            whatsapp: shipWhatsapp,
             address,
             city,
             postalCode,
             country,
+          },
+          payment: {
+            method: paymentMethod,
+            provider:
+              paymentMethod === "mobile_payment" ? mobileProvider : "cod",
+            transactionId:
+              paymentMethod === "mobile_payment"
+                ? paymentTrxId.trim()
+                : undefined,
           },
           items,
         }),
@@ -202,23 +275,15 @@ export function CheckoutFlow() {
         return;
       }
 
-      const stripeRes = await createCheckoutSession({ items });
-      if (stripeRes.ok && stripeRes.url) {
-        window.location.href = stripeRes.url;
-        return;
-      }
-
       const mailtoHref = orderData.emailSent
         ? undefined
         : `${COMPANY_MAILTO}?subject=${encodeURIComponent(
-            `[ORoX Order] ${orderData.orderId} - $${orderData.subtotalUsd}`
-          )}&body=${encodeURIComponent(
-            `Order ID: ${orderData.orderId}\nCustomer: ${account.name} (${
-              account.email || account.phone || ""
-            })\nItems: ${orderData.itemsSummary}\nSubtotal: $${
-              orderData.subtotalUsd
-            } USD\nShipping: ${orderData.shippingAddress}`
-          )}`;
+          `[ORoX Order] ${orderData.orderId} - $${orderData.subtotalUsd}`
+        )}&body=${encodeURIComponent(
+          `Order ID: ${orderData.orderId}\nCustomer: ${account.name} (${account.email || account.phone || ""
+          })\nItems: ${orderData.itemsSummary}\nSubtotal: $${orderData.subtotalUsd
+          } USD\nShipping: ${orderData.shippingAddress}`
+        )}`;
 
       clearCart();
       setOrderDone({
@@ -339,42 +404,28 @@ export function CheckoutFlow() {
               <div className="flex-grow border-t border-[rgba(255,255,255,0.09)]" />
             </div>
 
-            {/* Switcher: Phone Number vs Direct Email Sign In */}
-            <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#0A0A0B] p-1 border border-[rgba(255,255,255,0.08)]">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthTab("phone");
-                  setAuthError(null);
-                }}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                  authTab === "phone"
-                    ? "bg-[#1c1c20] text-[#F3F3F0]"
-                    : "text-[#8B8B92] hover:text-[#F3F3F0]"
-                }`}
-              >
-                <Phone className="h-3.5 w-3.5" />
-                <span>Phone Number</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthTab("email");
-                  setAuthError(null);
-                }}
-                className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                  authTab === "email"
-                    ? "bg-[#1c1c20] text-[#F3F3F0]"
-                    : "text-[#8B8B92] hover:text-[#F3F3F0]"
-                }`}
-              >
-                <Mail className="h-3.5 w-3.5" />
-                <span>Direct Email Sign In</span>
-              </button>
-            </div>
+            <form onSubmit={handleEmailSubmit} className="space-y-4">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#8B8B92]">
+                  {emailMode === "signin"
+                    ? "Sign in with your email & password"
+                    : "Create a new account with email"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmailMode((m) => (m === "signin" ? "signup" : "signin"));
+                    setAuthError(null);
+                  }}
+                  className="text-[#FF5B2E] hover:underline cursor-pointer"
+                >
+                  {emailMode === "signin"
+                    ? "Need an account? Sign up"
+                    : "Already have an account? Sign in"}
+                </button>
+              </div>
 
-            {authTab === "phone" ? (
-              <form onSubmit={handlePhoneStep} className="space-y-4">
+              {emailMode === "signup" && (
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
                     Full Name
@@ -382,139 +433,49 @@ export function CheckoutFlow() {
                   <Input
                     required
                     placeholder="Your full name"
-                    value={phoneName}
-                    onChange={(e) => setPhoneName(e.target.value)}
-                    disabled={Boolean(otpSent)}
+                    value={emailName}
+                    onChange={(e) => setEmailName(e.target.value)}
                   />
                 </div>
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
-                    Phone Number
-                  </label>
-                  <Input
-                    type="tel"
-                    required
-                    placeholder="+880 1712-345678"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    disabled={Boolean(otpSent)}
-                  />
-                </div>
+              )}
 
-                {otpSent && (
-                  <div className="space-y-2 rounded-xl border border-[#26E0C7]/30 bg-[#26E0C7]/5 p-3.5">
-                    <p className="text-xs text-[#26E0C7]">
-                      Verification code (preview): <strong>{otpSent}</strong>
-                    </p>
-                    <Input
-                      required
-                      placeholder="Enter 6-digit code"
-                      value={otpInput}
-                      onChange={(e) => setOtpInput(e.target.value)}
-                    />
-                  </div>
+              <div>
+                <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
+                  Email Address
+                </label>
+                <Input
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
+                  Password
+                </label>
+                <Input
+                  type="password"
+                  required
+                  minLength={8}
+                  placeholder="Password (min 8 characters)"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
+              <Button type="submit" size="lg" disabled={authBusy} className="w-full">
+                {authBusy ? (
+                  <NewtonsCradleLoader size={20} color="currentColor" label="Signing in" />
+                ) : emailMode === "signin" ? (
+                  "Sign in with Email"
+                ) : (
+                  "Create Email Account"
                 )}
-
-                <Button type="submit" size="lg" disabled={authBusy} className="w-full">
-                  {authBusy ? (
-                    <NewtonsCradleLoader size={20} color="currentColor" label="Verifying" />
-                  ) : otpSent ? (
-                    "Verify & Create Account"
-                  ) : (
-                    "Continue with Phone Number"
-                  )}
-                </Button>
-              </form>
-            ) : (
-              <form onSubmit={handleEmailSubmit} className="space-y-4">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-[#8B8B92]">
-                    {emailMode === "signin"
-                      ? "Sign in with your email & password"
-                      : "Create a new account with email"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmailMode((m) => (m === "signin" ? "signup" : "signin"));
-                      setAuthError(null);
-                    }}
-                    className="text-[#FF5B2E] hover:underline cursor-pointer"
-                  >
-                    {emailMode === "signin"
-                      ? "Need an account? Sign up"
-                      : "Already have an account? Sign in"}
-                  </button>
-                </div>
-
-                {emailMode === "signup" && (
-                  <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
-                      Full Name
-                    </label>
-                    <Input
-                      required
-                      placeholder="Your full name"
-                      value={emailName}
-                      onChange={(e) => setEmailName(e.target.value)}
-                    />
-                  </div>
-                )}
-
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
-                    Email Address
-                  </label>
-                  <Input
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
-                    Password
-                  </label>
-                  <Input
-                    type="password"
-                    required
-                    minLength={4}
-                    placeholder="Password (min 4 characters)"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                  {emailMode === "signin" && (
-                    <div className="flex items-center justify-between text-[11px] text-[#8B8B92] pt-1">
-                      <span>Demo: demo@gmail.com / demo</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEmail("demo@gmail.com");
-                          setPassword("demo");
-                          setAuthError(null);
-                        }}
-                        className="text-[#26E0C7] hover:underline cursor-pointer"
-                      >
-                        Use demo
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                <Button type="submit" size="lg" disabled={authBusy} className="w-full">
-                  {authBusy ? (
-                    <NewtonsCradleLoader size={20} color="currentColor" label="Signing in" />
-                  ) : emailMode === "signin" ? (
-                    "Sign in with Email"
-                  ) : (
-                    "Create Email Account"
-                  )}
-                </Button>
-              </form>
-            )}
+              </Button>
+            </form>
 
             {authError && (
               <div
@@ -569,6 +530,32 @@ export function CheckoutFlow() {
                 />
               </div>
 
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
+                    Phone Number
+                  </label>
+                  <Input
+                    type="tel"
+                    required
+                    value={shipPhone}
+                    onChange={(e) => setShipPhone(e.target.value)}
+                    placeholder="+880 1712-345678"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
+                    WhatsApp Number
+                  </label>
+                  <Input
+                    type="tel"
+                    value={shipWhatsapp}
+                    onChange={(e) => setShipWhatsapp(e.target.value)}
+                    placeholder="Same as phone if blank"
+                  />
+                </div>
+              </div>
+
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
                   Street Address
@@ -595,10 +582,9 @@ export function CheckoutFlow() {
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
-                    Postal Code
+                    Postal Code (Optional)
                   </label>
                   <Input
-                    required
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder="1205"
@@ -608,13 +594,231 @@ export function CheckoutFlow() {
                   <label className="mb-1.5 block text-xs font-medium text-[#8B8B92]">
                     Country
                   </label>
-                  <Input
-                    required
+                  <CustomSelect
                     value={country}
-                    onChange={(e) => setCountry(e.target.value)}
-                    placeholder="Bangladesh"
+                    onChange={setCountry}
+                    options={[
+                      { value: "Bangladesh", label: "Bangladesh" },
+                      { value: "United States", label: "United States" },
+                      { value: "United Kingdom", label: "United Kingdom" },
+                      { value: "Canada", label: "Canada" },
+                      { value: "Australia", label: "Australia" },
+                      { value: "United Arab Emirates", label: "United Arab Emirates" },
+                      { value: "Saudi Arabia", label: "Saudi Arabia" },
+                      { value: "Singapore", label: "Singapore" },
+                      { value: "Malaysia", label: "Malaysia" },
+                      { value: "India", label: "India" },
+                      { value: "Germany", label: "Germany" },
+                      { value: "Other", label: "Other" },
+                    ]}
                   />
                 </div>
+              </div>
+
+              {/* Payment Method */}
+              <div className="space-y-3 rounded-2xl border border-[rgba(255,255,255,0.09)] bg-[#141418] p-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#26E0C7]">
+                  Payment Method
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod("cod")}
+                    className={`rounded-xl border px-3.5 py-3 text-left text-xs font-semibold transition cursor-pointer ${paymentMethod === "cod"
+                      ? "border-[#26E0C7] bg-[#26E0C7]/15 text-[#F3F3F0]"
+                      : "border-[rgba(255,255,255,0.1)] bg-[#101014] text-[#8B8B92] hover:border-white/25"
+                      }`}
+                  >
+                    Cash on Delivery
+                    <span className="mt-0.5 block text-[10px] font-normal text-[#8B8B92]">
+                      Pay when ORoX arrives
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod("mobile_payment")}
+                    className={`rounded-xl border px-3.5 py-3 text-left text-xs font-semibold transition cursor-pointer ${paymentMethod === "mobile_payment"
+                      ? "border-[#FF5B2E] bg-[#FF5B2E]/15 text-[#F3F3F0]"
+                      : "border-[rgba(255,255,255,0.1)] bg-[#101014] text-[#8B8B92] hover:border-white/25"
+                      }`}
+                  >
+                    Mobile Payment
+                    <span className="mt-0.5 block text-[10px] font-normal text-[#8B8B92]">
+                      bKash / Nagad / Rocket / Upay / CellFin
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className="rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#101014]/60 px-3.5 py-3 text-left text-xs font-semibold text-[#8B8B92] opacity-70 cursor-not-allowed"
+                  >
+                    <span className="flex items-center justify-between gap-1.5">
+                      <span className="inline-flex items-center gap-1.5">
+                        <CreditCard className="h-3.5 w-3.5 text-[#60A5FA]/70" />
+                        <span>Card</span>
+                      </span>
+                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-medium text-amber-300">
+                        Coming soon
+                      </span>
+                    </span>
+                    <span className="mt-0.5 block text-[10px] font-normal text-[#8B8B92]">
+                      Will be coming soon
+                    </span>
+                  </button>
+                </div>
+
+                {paymentMethod === "card" && (
+                  <div className="space-y-2.5 pt-2 border-t border-[rgba(255,255,255,0.08)]">
+                    <div className="flex items-center justify-between gap-3 rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/10 px-3.5 py-3">
+                      <div className="flex items-center gap-2.5">
+                        <CreditCard className="h-5 w-5 text-[#60A5FA] shrink-0" />
+                        <div>
+                          <p className="text-xs font-semibold text-[#F3F3F0]">
+                            Debit / Credit Card ({formatUsd(subtotal)})
+                          </p>
+                          <p className="text-[11px] text-[#8B8B92]">
+                            Secure card checkout via Visa, Mastercard, or American Express
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px] font-semibold">
+                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[#F3F3F0]">VISA</span>
+                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[#F3F3F0]">MC</span>
+                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[#F3F3F0]">AMEX</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {paymentMethod === "mobile_payment" && (
+                  <div className="space-y-3 pt-2 border-t border-[rgba(255,255,255,0.08)]">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {MOBILE_PROVIDERS.map(({ key, label }) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setMobileProvider(key)}
+                          className={`flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${mobileProvider === key
+                            ? "border-[#FF5B2E] bg-[#FF5B2E]/20 text-white"
+                            : "border-[rgba(255,255,255,0.1)] bg-[#101014] text-[#8B8B92] hover:text-white"
+                            }`}
+                        >
+                          <PaymentLogo provider={key} />
+                          <span>{label}</span>
+                        </button>
+                      ))}
+                    </div>
+
+                    {mobileProvider !== "rocket" && (
+                      <div className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5">
+                        <div className="flex items-center gap-2.5">
+                          <PaymentLogo provider={mobileProvider} />
+                          <div>
+                            <p className="text-[11px] font-medium text-[#F3F3F0]">
+                              Send {formatUsd(subtotal)} to{" "}
+                              {MOBILE_PROVIDERS.find((p) => p.key === mobileProvider)?.label} (Personal)
+                            </p>
+                            <p className="font-mono text-sm font-semibold text-[#26E0C7]">
+                              +880 1763-609992
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText("+8801763609992");
+                            setCopiedBkash(true);
+                            setTimeout(() => setCopiedBkash(false), 1800);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/30 px-2.5 py-1.5 text-[11px] font-medium text-[#F3F3F0] hover:bg-black/50 cursor-pointer shrink-0"
+                        >
+                          {copiedBkash ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-[#26E0C7]" />
+                              <span>Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
+
+                    {mobileProvider === "rocket" && (
+                      <div className="space-y-3 rounded-xl border border-[#8C3494]/40 bg-[#8C3494]/10 p-3.5">
+                        <div className="flex items-center justify-between gap-3">
+                          <div>
+                            <p className="text-[11px] font-medium text-[#F3F3F0]">
+                              Send {formatUsd(subtotal)} via Rocket / BanglaQR / NexusPay
+                            </p>
+                            <p className="text-[11px] text-[#8B8B92]">
+                              SAHARIA HASSAN SAFIN ·{" "}
+                              <span className="font-mono font-semibold text-[#F3F3F0]">
+                                017636099923
+                              </span>
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard?.writeText("017636099923");
+                              setCopiedBkash(true);
+                              setTimeout(() => setCopiedBkash(false), 1800);
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/30 px-2.5 py-1.5 text-[11px] font-medium text-[#F3F3F0] hover:bg-black/50 cursor-pointer shrink-0"
+                          >
+                            {copiedBkash ? (
+                              <>
+                                <Check className="h-3.5 w-3.5 text-[#26E0C7]" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3.5 w-3.5" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setQrZoomOpen(true)}
+                          aria-label="Enlarge payment QR code"
+                          className="group relative mx-auto block w-full max-w-[230px] overflow-hidden rounded-xl bg-white p-1.5 shadow-lg transition-transform hover:scale-[1.02] cursor-zoom-in"
+                        >
+                          <img
+                            src="/images/payment-qr.jpg"
+                            alt="Beneficiary QR - SAHARIA HASSAN SAFIN (017636099923) - Rocket, NexusPay, BanglaQR"
+                            className="w-full h-auto rounded-lg object-contain"
+                          />
+                          <span className="mt-1 flex items-center justify-center gap-1 pb-0.5 text-[11px] font-medium text-neutral-600 group-hover:text-neutral-900">
+                            <ZoomIn className="h-3 w-3" />
+                            <span>Tap to enlarge QR</span>
+                          </span>
+                        </button>
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="mb-1 block text-[11px] text-[#8B8B92]">
+                        {mobileProvider.toUpperCase()} Sender Number / Transaction ID (Optional)
+                      </label>
+                      <Input
+                        value={paymentTrxId}
+                        onChange={(e) => setPaymentTrxId(e.target.value)}
+                        placeholder={`Enter ${mobileProvider.toUpperCase()} number or TrxID`}
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               {orderError && (
@@ -627,7 +831,11 @@ export function CheckoutFlow() {
                 label={
                   placingOrder
                     ? "Processing order..."
-                    : `Pay Now · ${formatUsd(subtotal)}`
+                    : paymentMethod === "cod"
+                      ? `Place Order (COD) · ${formatUsd(subtotal)}`
+                      : paymentMethod === "card"
+                        ? `Pay by Card · ${formatUsd(subtotal)}`
+                        : `Confirm ${mobileProvider.toUpperCase()} Payment · ${formatUsd(subtotal)}`
                 }
               />
             </form>
@@ -668,7 +876,7 @@ export function CheckoutFlow() {
                   </div>
                 </div>
                 <span className="font-medium text-[#F3F3F0]">
-                  {formatUsd(OROX_PRODUCT.priceUsd * it.qty)}
+                  {formatUsd(color.priceUsd * it.qty)}
                 </span>
               </div>
             );
@@ -678,7 +886,7 @@ export function CheckoutFlow() {
         <div className="border-t border-[rgba(255,255,255,0.09)] pt-4 space-y-2 text-sm">
           <div className="flex justify-between text-[#8B8B92]">
             <span>Shipping</span>
-            <span>Calculated next</span>
+            <span>Outside Dhaka: 7 days · Intl: Working</span>
           </div>
           <div className="flex justify-between text-base font-semibold text-[#F3F3F0]">
             <span>Subtotal</span>
@@ -691,6 +899,38 @@ export function CheckoutFlow() {
           <span>Encrypted session · Offline-first ORoX hardware pre-order</span>
         </p>
       </aside>
+
+      {qrZoomOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Payment QR Code"
+          onClick={() => setQrZoomOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setQrZoomOpen(false);
+          }}
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-[420px] rounded-2xl bg-white p-2.5 shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setQrZoomOpen(false)}
+              aria-label="Close QR preview"
+              className="absolute -top-3 -right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#141418] text-white shadow-lg hover:bg-black cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <img
+              src="/images/payment-qr.jpg"
+              alt="Beneficiary QR - SAHARIA HASSAN SAFIN (017636099923) - Rocket, NexusPay, BanglaQR"
+              className="w-full h-auto rounded-xl object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

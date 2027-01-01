@@ -41,7 +41,7 @@ export default function ContactPage() {
             </div>
             <div className="flex items-center gap-3">
               <MessageCircle className="h-5 w-5 text-[#6C7BFF]" />
-              <span>@oroxrobot (X / Instagram / GitHub)</span>
+              <span>@orox.bot (Instagram) · @oroxrobot (X / GitHub)</span>
             </div>
             <div className="pt-2 space-y-4">
               <SocialButtons />

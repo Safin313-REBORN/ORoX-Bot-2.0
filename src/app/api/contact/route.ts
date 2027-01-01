@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { saveContactMessage } from "@/lib/storage";
 import { sendContactNotification } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(req);
   const rate = checkRateLimit(`contact:${ip}`, 5, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(

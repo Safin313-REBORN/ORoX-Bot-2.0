@@ -9,66 +9,7 @@ import {
   ShopAccordion,
   type ShopAccordionItem,
 } from "@/components/shop/ShopAccordion";
-
-const ACCORDION_ITEMS: ShopAccordionItem[] = [
-  {
-    id: "what-it-does",
-    title: "What it does",
-    defaultOpen: true,
-    content: (
-      <ul className="list-none grid gap-[8px]">
-        <li>Living emotions via touch, shake and movement</li>
-        <li>1.3″ RGB display</li>
-        <li>Sound and vibration</li>
-        <li>Speaks your words from the phone (voice input comes later)</li>
-        <li>Time and weather</li>
-        <li>Phone app</li>
-        <li>Online and offline modes</li>
-        <li>Desk buddy and daily assistant</li>
-      </ul>
-    ),
-  },
-  {
-    id: "specs",
-    title: "Specifications",
-    content: (
-      <div>
-        {[
-          ["Display", "1.3″ RGB"],
-          ["Interaction", "Touch, shake, motion"],
-          ["Feedback", "Speaker, haptic vibration"],
-          ["Connectivity", "IoT, phone app, online and offline"],
-          ["Battery · size", "To be announced"],
-        ].map(([k, v]) => (
-          <div
-            key={k}
-            className="grid grid-cols-[130px_1fr] gap-[12px] py-[10px] border-b border-[rgba(255,255,255,0.09)]"
-          >
-            <span className="mono">{k}</span>
-            <span className={v === "To be announced" ? "text-[#8B8B92]" : "text-[#F3F3F0]"}>
-              {v}
-            </span>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "box",
-    title: "In the box",
-    content: <p>Contents to be announced.</p>,
-  },
-  {
-    id: "shipping",
-    title: "Shipping and returns",
-    content: (
-      <p>
-        Shipping regions, delivery times and return policy will be announced
-        before launch.
-      </p>
-    ),
-  },
-];
+import { useT } from "@/lib/i18n";
 
 export interface BuyBoxProps {
   colorIndex: number;
@@ -89,33 +30,88 @@ export function BuyBox({
   onBuyNow,
   addBtnRef,
 }: BuyBoxProps) {
+  const { t } = useT();
   const activeColor = OROX_PRODUCT.colors[colorIndex] ?? OROX_PRODUCT.colors[0];
+
+  const accordionItems: ShopAccordionItem[] = React.useMemo(
+    () => [
+      {
+        id: "what-it-does",
+        title: t.shop.accordions.whatItDoes,
+        defaultOpen: true,
+        content: (
+          <ul className="list-none grid gap-[8px]">
+            {t.shop.accordions.whatItDoesItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ),
+      },
+      {
+        id: "specs",
+        title: t.shop.accordions.specs,
+        content: (
+          <div>
+            {t.shop.accordions.specsRows.map(([k, v]) => (
+              <div
+                key={k}
+                className="grid grid-cols-[130px_1fr] gap-[12px] py-[10px] border-b border-[rgba(255,255,255,0.09)]"
+              >
+                <span className="mono">{k}</span>
+                <span className="text-[#F3F3F0]">{v}</span>
+              </div>
+            ))}
+          </div>
+        ),
+      },
+      {
+        id: "box",
+        title: t.shop.accordions.inTheBox,
+        content: (
+          <ul className="list-none grid gap-[8px]">
+            {t.shop.accordions.inTheBoxItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ),
+      },
+      {
+        id: "shipping",
+        title: t.shop.accordions.shipping,
+        content: (
+          <ul className="list-none grid gap-[6px]">
+            {t.shop.accordions.shippingItems.map((item) => (
+              <li key={item.label}>
+                <strong className="text-[#F3F3F0]">{item.label}</strong>{" "}
+                {item.value}
+              </li>
+            ))}
+          </ul>
+        ),
+      },
+    ],
+    [t]
+  );
 
   return (
     <div className="rv">
-      <span className="mono">{OROX_PRODUCT.eyebrow}</span>
+      <span className="mono">{t.shop.eyebrow}</span>
       <h1 className="text-[clamp(46px,6vw,76px)] font-medium tracking-[-0.055em] leading-[0.95] mt-[12px] mb-[14px]">
         {OROX_PRODUCT.name}
       </h1>
       <p className="text-[#8B8B92] text-[18px] font-light max-w-[420px]">
-        {OROX_PRODUCT.tagline}
+        {t.shop.tagline}
       </p>
 
       <div className="flex items-baseline gap-[12px] mt-[26px] mb-[4px]">
         <b className="text-[40px] font-medium tracking-[-0.04em]">
-          {formatUsd(OROX_PRODUCT.priceUsd)}
+          {formatUsd(activeColor.priceUsd)}
         </b>
-        <span className="mono">{OROX_PRODUCT.priceLabel}</span>
+        <span className="mono">{t.shop.priceLabel}</span>
       </div>
-      <p className="mono">Taxes and shipping calculated at checkout</p>
 
       <ul className="list-none grid gap-[10px] my-[24px] py-[22px] border-y border-[rgba(255,255,255,0.09)]">
-        {[
-          "Many emotion faces that react to touch, shaking and movement",
-          "1.3″ RGB display with sound and haptic vibration",
-          "Shows time and weather, speaks your words from the phone app",
-          "Works online and offline as your desk buddy",
-        ].map((pt) => (
+        {t.shop.highlights.map((pt) => (
           <li key={pt} className="flex gap-[12px] text-[15px] text-[#cfcfd4]">
             <span
               aria-hidden="true"
@@ -126,19 +122,38 @@ export function BuyBox({
         ))}
       </ul>
 
-      {/* Colour */}
-      <div className="my-[22px]">
-        <span className="mono flex justify-between mb-[12px]">
-          <span>
-            Colour <b className="text-[#F3F3F0] font-medium">{activeColor.name}</b>
+      {/* Single Colour + Edition (Combo / Head / Body) */}
+      <div className="my-[22px] space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="mono">
+            {t.shop.colour}{" "}
+            <b className="text-[#F3F3F0] font-medium">
+              {OROX_PRODUCT.signatureColor.name}
+            </b>
           </span>
-        </span>
-        <ColorSwatches colorIndex={colorIndex} onSelect={onSelectColor} />
+          <span
+            aria-label={OROX_PRODUCT.signatureColor.name}
+            className="inline-block w-[22px] h-[22px] rounded-full border border-[rgba(255,255,255,0.25)]"
+            style={{
+              background: `radial-gradient(circle at 30% 25%, ${OROX_PRODUCT.signatureColor.palette[0]}, ${OROX_PRODUCT.signatureColor.palette[2]})`,
+            }}
+          />
+        </div>
+
+        <div>
+          <span className="mono flex justify-between mb-[12px]">
+            <span>
+              {t.shop.edition}{" "}
+              <b className="text-[#F3F3F0] font-medium">{activeColor.name}</b>
+            </span>
+          </span>
+          <ColorSwatches colorIndex={colorIndex} onSelect={onSelectColor} />
+        </div>
       </div>
 
       {/* Quantity + Add to cart */}
       <div className="my-[22px]">
-        <span className="mono block mb-[12px]">Quantity</span>
+        <span className="mono block mb-[12px]">{t.shop.quantity}</span>
         <div className="flex gap-[12px] items-stretch">
           <QuantityStepper value={qty} onChange={onChangeQty} />
           <AddToCartButton
@@ -155,16 +170,12 @@ export function BuyBox({
         onClick={onBuyNow}
         className="v4-btn w-full py-[16px] px-[24px] rounded-full bg-[#FF5B2E] text-white font-medium text-[15px] hover:bg-[#ff7448] transition-colors cursor-pointer"
       >
-        Buy now
+        {t.shop.buyNow}
       </button>
 
       {/* Trust row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-[10px] mt-[22px]">
-        {[
-          ["Secure checkout", "Payment options to be confirmed"],
-          ["Warranty", "Details to be announced"],
-          ["Returns", "Policy to be announced"],
-        ].map(([title, sub]) => (
+        {t.shop.trust.map(([title, sub]) => (
           <div
             key={title}
             className="border border-[rgba(255,255,255,0.09)] rounded-[16px] p-[14px] text-[13px] text-[#8B8B92] transition-colors hover:border-[rgba(255,255,255,0.2)]"
@@ -177,7 +188,7 @@ export function BuyBox({
         ))}
       </div>
 
-      <ShopAccordion items={ACCORDION_ITEMS} />
+      <ShopAccordion items={accordionItems} />
     </div>
   );
 }

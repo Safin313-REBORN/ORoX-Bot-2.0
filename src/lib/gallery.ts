@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { getDataDir } from "@/lib/data-dir";
 
 export interface GalleryReview {
   id: string;
@@ -12,38 +13,15 @@ export interface GalleryReview {
   createdAt: string;
 }
 
-const GALLERY_FILE = path.join(process.cwd(), ".data", "customer-gallery.json");
-
-const SEED_REVIEWS: GalleryReview[] = [
-  {
-    id: "seed-1",
-    name: "Amina R.",
-    rating: 5,
-    colorway: "Ember",
-    review:
-      "Kept ORoX next to my monitor during a 3-hour focus sprint. The gentle haptic purr when you tap its head makes a real difference.",
-    imageUrl: "/images/orox-logo-stacked.svg",
-    createdAt: "2026-11-28T10:15:00.000Z",
-  },
-  {
-    id: "seed-2",
-    name: "Tariq M.",
-    rating: 5,
-    colorway: "Cloud",
-    review:
-      "Offline mode is my favorite part—even without Wi-Fi it still shows emotions, clock, and focus timers right on the desk.",
-    imageUrl: "/images/orox-logo-horizontal.svg",
-    createdAt: "2026-12-01T14:30:00.000Z",
-  },
-];
+const GALLERY_FILE = path.join(getDataDir(), "customer-gallery.json");
 
 export async function getGalleryReviews(): Promise<GalleryReview[]> {
   try {
     const raw = await fs.readFile(GALLERY_FILE, "utf8");
     const parsed = JSON.parse(raw) as GalleryReview[];
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : SEED_REVIEWS;
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return SEED_REVIEWS;
+    return [];
   }
 }
 

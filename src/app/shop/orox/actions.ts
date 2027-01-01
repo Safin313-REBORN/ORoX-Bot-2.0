@@ -61,7 +61,7 @@ class StripeCheckoutProvider implements CheckoutProvider {
       );
       params.append(
         `line_items[${index}][price_data][unit_amount]`,
-        String(OROX_PRODUCT.priceUsd * 100)
+        String((color?.priceUsd ?? OROX_PRODUCT.priceUsd) * 100)
       );
       params.append(`line_items[${index}][quantity]`, String(item.qty));
     });

@@ -5,6 +5,7 @@ import { Camera, Plus, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { StarRating } from "@/components/ui/StarRating";
 import { useAuthStore } from "@/store/authStore";
@@ -20,7 +21,7 @@ export function CustomerGallery({ initialReviews }: CustomerGalleryProps) {
   const [showForm, setShowForm] = React.useState(false);
 
   const [name, setName] = React.useState("");
-  const [colorway, setColorway] = React.useState("Cloud");
+  const [colorway, setColorway] = React.useState("Combo");
   const [rating, setRating] = React.useState(5);
   const [review, setReview] = React.useState("");
   const [imageUrl, setImageUrl] = React.useState<string | null>(null);
@@ -198,18 +199,18 @@ export function CustomerGallery({ initialReviews }: CustomerGalleryProps) {
                 htmlFor="gallery-colorway"
                 className="mb-1.5 block text-xs font-medium text-orox-muted"
               >
-                ORoX Colorway
+                ORoX Edition
               </label>
-              <select
+              <CustomSelect
                 id="gallery-colorway"
                 value={colorway}
-                onChange={(e) => setColorway(e.target.value)}
-                className="flex h-11 w-full rounded-[10px] border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] px-3 text-sm text-[#F3F3F0] outline-none focus:border-[#26E0C7]"
-              >
-                <option value="Cloud">Cloud</option>
-                <option value="Graphite">Graphite</option>
-                <option value="Ember">Ember</option>
-              </select>
+                onChange={setColorway}
+                options={[
+                  { value: "Combo", label: "Combo (Head + Body)" },
+                  { value: "Head", label: "Head Only" },
+                  { value: "Body", label: "Body Only" },
+                ]}
+              />
             </div>
           </div>
 
@@ -288,7 +289,14 @@ export function CustomerGallery({ initialReviews }: CustomerGalleryProps) {
         </form>
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      {reviews.length === 0 ? (
+        <div className="rounded-[22px] border border-[rgba(255,255,255,0.09)] bg-[#121214] p-8 text-center">
+          <p className="text-sm text-orox-muted">
+            No customer photos yet. Be the first to share your ORoX setup!
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2">
         {reviews.map((item) => (
           <article
             key={item.id}
@@ -337,7 +345,8 @@ export function CustomerGallery({ initialReviews }: CustomerGalleryProps) {
             </div>
           </article>
         ))}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

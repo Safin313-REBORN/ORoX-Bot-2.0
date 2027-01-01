@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { getDataDir } from "@/lib/data-dir";
 import type { ContactInput, WaitlistInput } from "@/lib/validation";
 
 export interface WaitlistRecord extends WaitlistInput {
@@ -12,7 +13,7 @@ export interface ContactRecord extends ContactInput {
   createdAt: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR = getDataDir();
 
 async function readJsonFile<T>(filename: string): Promise<T[]> {
   try {

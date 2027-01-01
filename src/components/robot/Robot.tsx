@@ -12,6 +12,7 @@ export interface RobotProps {
   view?: RobotView;
   size?: "sm" | "md" | "lg";
   interactive?: boolean;
+  showHead?: boolean;
   showBody?: boolean;
   showTorso?: boolean;
   soundEnabled?: boolean;
@@ -34,6 +35,7 @@ export function Robot({
   view = "face",
   size = "lg",
   interactive = false,
+  showHead = true,
   showBody = true,
   showTorso = false,
   soundEnabled = true,
@@ -314,15 +316,34 @@ export function Robot({
               : undefined
           }
         >
-          <div className="orox-body">
-            {screenNode}
-          </div>
+          {showHead && (
+            <div className="orox-body">
+              {screenNode}
+            </div>
+          )}
           {showTorso && (
-            <div className="orox-torso" aria-hidden="true">
+            <div
+              className={cn("orox-torso", !showHead && "!w-[58%] !mt-0")}
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 140 112"
+                className="block w-full h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)]"
+              >
+                <defs>
+                  <radialGradient id="oroxTorsoGrad" cx="38%" cy="22%" r="78%">
+                    <stop offset="0%" stopColor="var(--c1, #3f4043)" />
+                    <stop offset="52%" stopColor="var(--c2, #2b2c2e)" />
+                    <stop offset="100%" stopColor="var(--c3, #1b1c1e)" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M20,4 C20,0 120,0 120,4 L124,62 C125,94 114,108 94,108 C82,108 77,95 70,95 C63,95 58,108 46,108 C26,108 15,94 16,62 Z"
+                  fill="url(#oroxTorsoGrad)"
+                />
+              </svg>
               <span className="orox-arm orox-arm-l" />
               <span className="orox-arm orox-arm-r" />
-              <span className="orox-leg orox-leg-l" />
-              <span className="orox-leg orox-leg-r" />
             </div>
           )}
         </div>

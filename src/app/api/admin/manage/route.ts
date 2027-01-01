@@ -2,8 +2,20 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { getDataDir } from "@/lib/data-dir";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const siteConfigUpdateSchema = z
+  .object({
+    preorderOpen: z.boolean().optional(),
+    maintenanceMode: z.boolean().optional(),
+    announcement: z.string().trim().max(200).optional(),
+    priceUsd: z.number().finite().positive().max(100_000).optional(),
+    priceBdt: z.number().finite().positive().max(10_000_000).optional(),
+  })
+  .strict();
+
+const DATA_DIR = getDataDir();
 
 function checkAdminAuth(req: NextRequest): "ok" | "unconfigured" | "unauthorized" {
   const expected = process.env.OROX_ADMIN_API_KEY;
@@ -52,6 +64,8 @@ export async function POST(req: NextRequest) {
     id?: string;
     status?: string;
     config?: Record<string, unknown>;
+    products?: Array<Record<string, unknown>>;
+    promos?: Array<Record<string, unknown>>;
   };
   try {
     body = await req.json();
@@ -139,6 +153,13 @@ export async function POST(req: NextRequest) {
     }
 
     case "update_site_config": {
+      const parsedConfig = siteConfigUpdateSchema.safeParse(body.config || {});
+      if (!parsedConfig.success) {
+        return NextResponse.json(
+          { error: parsedConfig.error.issues[0]?.message || "Invalid config" },
+          { status: 400 }
+        );
+      }
       const current = await readJson<Record<string, unknown>>(
         "site-config.json",
         {
@@ -149,9 +170,25 @@ export async function POST(req: NextRequest) {
           priceBdt: 11900,
         }
       );
-      const next = { ...current, ...(body.config || {}) };
+      const next = { ...current, ...parsedConfig.data };
       await writeJson("site-config.json", next);
       return NextResponse.json({ ok: true, siteConfig: next });
+    }
+
+    case "sync_products": {
+      if (!Array.isArray(body.products)) {
+        return NextResponse.json({ error: "Missing products array" }, { status: 400 });
+      }
+      await writeJson("products.json", body.products);
+      return NextResponse.json({ ok: true, count: body.products.length });
+    }
+
+    case "sync_promos": {
+      if (!Array.isArray(body.promos)) {
+        return NextResponse.json({ error: "Missing promos array" }, { status: 400 });
+      }
+      await writeJson("promos.json", body.promos);
+      return NextResponse.json({ ok: true, count: body.promos.length });
     }
 
     default:

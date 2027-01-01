@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { OROX_PRODUCT } from "@/config/orox-product";
+import { formatUsd, OROX_PRODUCT } from "@/config/orox-product";
 
 export function ColorSwatches({
   colorIndex,
@@ -11,7 +11,7 @@ export function ColorSwatches({
   onSelect: (index: number) => void;
 }) {
   return (
-    <div className="flex gap-[12px]">
+    <div className="grid grid-cols-3 gap-2.5">
       {OROX_PRODUCT.colors.map((c, i) => {
         const active = colorIndex === i;
         return (
@@ -21,17 +21,21 @@ export function ColorSwatches({
             aria-label={c.name}
             aria-pressed={active}
             onClick={() => onSelect(i)}
-            className="relative w-[44px] h-[44px] rounded-full border border-[rgba(255,255,255,0.09)] transition-transform duration-200 hover:scale-110 cursor-pointer"
-            style={{
-              background: `radial-gradient(circle at 30% 25%, ${c.palette[0]}, ${c.palette[2]})`,
-            }}
+            className={`rounded-2xl border px-3 py-3 text-left transition-all duration-200 cursor-pointer ${
+              active
+                ? "border-[#FF5B2E] bg-[#FF5B2E]/12 text-[#F3F3F0] shadow-[0_0_16px_rgba(255,91,46,0.18)]"
+                : "border-[rgba(255,255,255,0.1)] bg-[#121214] text-[#8B8B92] hover:border-white/25 hover:text-[#F3F3F0]"
+            }`}
           >
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute -inset-[6px] rounded-full border-[1.5px] border-[#F3F3F0] transition-all duration-300 ${
-                active ? "opacity-100 scale-100" : "opacity-0 scale-[0.85]"
-              }`}
-            />
+            <div className="text-[13px] font-semibold text-[#F3F3F0]">
+              {c.shortLabel}
+            </div>
+            <div className="mt-0.5 text-[11px] text-[#8B8B92] leading-tight">
+              {c.description}
+            </div>
+            <div className="mt-1.5 font-mono text-[12px] font-medium text-[#26E0C7]">
+              {formatUsd(c.priceUsd)}
+            </div>
           </button>
         );
       })}

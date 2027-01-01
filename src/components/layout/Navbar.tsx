@@ -9,23 +9,33 @@ import { useAuthStore } from "@/store/authStore";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 import { OroxLogo } from "@/components/ui/OroxLogo";
-
-const LINKS = [
-  { href: "/#story", label: "Experience" },
-  { href: "/#features", label: "Features" },
-  { href: "/shop/orox", label: "Shop" },
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Updates" },
-];
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { useT } from "@/lib/i18n";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { t } = useT();
   const [open, setOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState<string>("");
   const { items, hydrate, openCart, popCount } = useCartStore();
-  const { account, guestMode, hydrate: hydrateAuth, openAuthModal } =
-    useAuthStore();
+  const {
+    account,
+    guestMode,
+    hydrate: hydrateAuth,
+    openAuthModal,
+  } = useAuthStore();
   const [popping, setPopping] = React.useState(false);
+
+  const links = React.useMemo(
+    () => [
+      { href: "/#story", label: t.nav.experience },
+      { href: "/#features", label: t.nav.features },
+      { href: "/shop/orox", label: t.nav.shop },
+      { href: "/about", label: t.nav.about },
+      { href: "/blog", label: t.nav.updates },
+    ],
+    [t]
+  );
 
   React.useEffect(() => {
     hydrate();
@@ -62,8 +72,9 @@ export function Navbar() {
   function isLinkActive(href: string): boolean {
     if (href.startsWith("/#")) {
       return (
-        pathname === "/" && activeSection === href
-      ) || (href === "/#features" && pathname === "/features");
+        (pathname === "/" && activeSection === href) ||
+        (href === "/#features" && pathname === "/features")
+      );
     }
     if (href === "/blog") return pathname.startsWith("/blog");
     if (href === "/shop/orox") return pathname.startsWith("/shop");
@@ -73,8 +84,8 @@ export function Navbar() {
   React.useEffect(() => {
     if (popCount === 0) return;
     setPopping(true);
-    const t = setTimeout(() => setPopping(false), 500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setPopping(false), 500);
+    return () => clearTimeout(timer);
   }, [popCount]);
 
   const { totalQty } = getCartTotals(items);
@@ -84,18 +95,18 @@ export function Navbar() {
     <>
       <nav
         aria-label="Primary navigation"
-        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-3 md:gap-5 px-3 py-2 rounded-full bg-[#17171acc] backdrop-blur-[18px] border border-[rgba(255,255,255,0.09)] w-max max-w-[calc(100vw-20px)]"
+        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-1.5 md:gap-2.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] w-max max-w-[calc(100vw-20px)]"
       >
         <Link
           href="/"
           aria-label="ORoX Home"
-          className="inline-flex items-center rounded-full px-2.5 py-1 shrink-0 transition-transform hover:scale-[1.04]"
+          className="inline-flex items-center rounded-full px-1.5 py-0 shrink-0 transition-transform hover:scale-[1.04]"
         >
-          <OroxLogo variant="horizontal" height={38} />
+          <OroxLogo variant="horizontal" height={42} />
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-1.5 list-none text-[13px] text-[#8B8B92] whitespace-nowrap">
-          {LINKS.map((l) => {
+        <ul className="hidden lg:flex items-center gap-0.5 list-none text-[13px] text-[#8B8B92] whitespace-nowrap">
+          {links.map((l) => {
             const active = isLinkActive(l.href);
             return (
               <li key={l.href}>
@@ -105,7 +116,7 @@ export function Navbar() {
                     if (l.href.startsWith("/#")) setActiveSection(l.href);
                   }}
                   aria-current={active ? "page" : undefined}
-                  className={`nav-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:text-[#F3F3F0] ${
+                  className={`nav-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:text-[#F3F3F0] ${
                     active
                       ? "nav-pill-active bg-[#FF5B2E]/15 text-[#FF5B2E] border border-[#FF5B2E]/35 shadow-[0_0_12px_rgba(255,91,46,0.18)]"
                       : "border border-transparent"
@@ -121,24 +132,24 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => openAuthModal()}
-            aria-label="Account"
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#26E0C7]/45 cursor-pointer whitespace-nowrap ${
+            aria-label={t.nav.account}
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#F9840A]/50 cursor-pointer whitespace-nowrap ${
               account
-                ? "border-[#26E0C7]/45 bg-[#26E0C7]/10 text-[#F3F3F0]"
+                ? "border-[#F9840A]/50 bg-[#F9840A]/10 text-[#F3F3F0]"
                 : "border-[rgba(255,255,255,0.12)] text-[#F3F3F0]"
             }`}
           >
-            <User className="h-3.5 w-3.5 text-[#26E0C7]" />
+            <User className="h-3.5 w-3.5 text-[#F9840A]" />
             <span>
               {account
                 ? account.name.split(" ")[0]
                 : guestMode
-                  ? "View only"
-                  : "Account"}
+                  ? t.nav.viewOnly
+                  : t.nav.account}
             </span>
           </button>
 
@@ -147,12 +158,12 @@ export function Navbar() {
               type="button"
               id="cartb"
               onClick={openCart}
-              aria-label="Open cart"
-              className={`relative flex items-center gap-2 px-3.5 py-2 rounded-full border border-[rgba(255,255,255,0.12)] text-[13px] text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
+              aria-label={t.nav.openCart}
+              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.12)] text-[13px] text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 popping ? "cart-pop" : ""
               }`}
             >
-              <span>Cart</span>
+              <span>{t.nav.cart}</span>
               <b className="min-w-[20px] h-[20px] rounded-full bg-[#FF5B2E] text-white text-[12px] grid place-items-center px-[5px] font-medium">
                 {totalQty}
               </b>
@@ -161,20 +172,24 @@ export function Navbar() {
             <Link
               href="/waitlist"
               aria-current={pathname === "/waitlist" ? "page" : undefined}
-              className={`v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full font-medium text-[14px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
+              className={`v4-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
                 pathname === "/waitlist"
                   ? "bg-[#FF5B2E] text-white shadow-[0_6px_18px_rgba(255,91,46,0.35)]"
                   : "bg-[#F3F3F0] text-[#0A0A0B]"
               }`}
             >
-              Join waitlist
+              {t.nav.joinWaitlist}
             </Link>
           )}
+
+          <div className="hidden sm:flex items-center pl-0.5 pt-1">
+            <ThemeSwitch />
+          </div>
 
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(255,255,255,0.09)] text-[#F3F3F0]"
           >
@@ -183,14 +198,14 @@ export function Navbar() {
         </div>
       </nav>
 
-      <div className="fixed top-[22px] right-[20px] z-50 hidden sm:block">
-        <ThemeSwitch />
+      <div className="fixed top-[22px] right-4 lg:right-6 z-50 hidden sm:flex items-center">
+        <LanguageSwitcher floating />
       </div>
 
       {open && (
-        <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-[rgba(255,255,255,0.09)] bg-[#121214] p-5 lg:hidden">
+        <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-white/15 bg-[#121216]/90 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.55)] p-5 lg:hidden">
           <ul className="flex flex-col gap-3 text-sm text-[#8B8B92]">
-            {LINKS.map((l) => {
+            {links.map((l) => {
               const active = isLinkActive(l.href);
               return (
                 <li key={l.href}>
@@ -217,7 +232,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block py-1.5"
               >
-                Join waitlist
+                {t.nav.joinWaitlist}
               </Link>
             </li>
             <li>
@@ -226,7 +241,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block py-1.5"
               >
-                Feature Demos
+                {t.nav.featureDemos}
               </Link>
             </li>
             <li>
@@ -235,7 +250,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block py-1.5"
               >
-                How it works
+                {t.nav.howItWorks}
               </Link>
             </li>
             <li>
@@ -244,7 +259,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block py-1.5"
               >
-                FAQ
+                {t.nav.faq}
               </Link>
             </li>
             <li>
@@ -257,13 +272,17 @@ export function Navbar() {
                 className="block py-1.5 text-left text-[#26E0C7]"
               >
                 {account
-                  ? `Account (${account.name})`
+                  ? `${t.nav.account} (${account.name})`
                   : guestMode
-                    ? "Account (View-only mode)"
-                    : "Account / Sign in"}
+                    ? t.nav.accountViewOnly
+                    : t.nav.accountSignIn}
               </button>
             </li>
           </ul>
+          <LanguageSwitcher
+            inlineMobile
+            onSelectComplete={() => setOpen(false)}
+          />
         </div>
       )}
       {!pathname.startsWith("/shop") && <CartDrawer />}

@@ -9,7 +9,7 @@ export function SocialButtons() {
   return (
     <div className={styles.socialGroup}>
       <a
-        href="https://instagram.com/oroxrobot"
+        href="https://www.instagram.com/orox.bot/"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="ORoX on Instagram"
@@ -82,7 +82,7 @@ export function SocialButtons() {
       </a>
 
       <a
-        href="https://youtube.com/@oroxrobot"
+        href="https://www.youtube.com/channel/UC9mXl_tu2LmdslluYdimn8Q"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="ORoX on YouTube"
@@ -105,7 +105,7 @@ export function SocialButtons() {
       </a>
 
       <a
-        href="https://github.com/oroxrobot"
+        href="https://github.com/Safin313-REBORN"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="ORoX on GitHub"
@@ -128,31 +128,7 @@ export function SocialButtons() {
       </a>
 
       <a
-        href="https://linkedin.com/company/oroxrobot"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="ORoX on LinkedIn"
-        className={`${styles.socialBtn} ${styles.socialBtnLinkedin}`}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          height="24"
-          width="24"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path
-            clipRule="evenodd"
-            d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-.988 1.483 1.595 1.595 0 0 1-1.743-.348A1.607 1.607 0 0 1 5.6 4.5a1.601 1.601 0 0 1 1.6 1.606Z"
-            fillRule="evenodd"
-          />
-          <path d="M7.2 8.809H4V19.5h3.2V8.809Z" />
-        </svg>
-      </a>
-
-      <a
-        href="https://facebook.com/oroxrobot"
+        href="https://www.facebook.com/profile.php?id=61596333779067"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="ORoX on Facebook"

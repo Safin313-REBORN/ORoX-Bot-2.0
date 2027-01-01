@@ -4,8 +4,10 @@ import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { getGalleryReviews } from "@/lib/gallery";
 import { OROX_PRODUCT } from "@/config/orox-product";
+import { getDataDir } from "@/lib/data-dir";
+import { readVisitorSessions, summarizeAnalytics } from "@/lib/analytics-store";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR = getDataDir();
 
 function checkAdminAuth(req: NextRequest): "ok" | "unconfigured" | "unauthorized" {
   const expected = process.env.OROX_ADMIN_API_KEY;
@@ -40,7 +42,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [orders, waitlist, contacts, accountsRaw, gallery, siteConfig] =
+  const [orders, waitlist, contacts, accountsRaw, gallery, siteConfig, products, promos, visitorSessions] =
     await Promise.all([
       readJson<Array<Record<string, unknown>>>("orders.json", []),
       readJson<Array<Record<string, unknown>>>("waitlist.json", []),
@@ -54,16 +56,42 @@ export async function GET(req: NextRequest) {
         priceUsd: OROX_PRODUCT.priceUsd,
         priceBdt: 11900,
       }),
+      readJson<Array<Record<string, unknown>>>("products.json", []),
+      readJson<Array<Record<string, unknown>>>("promos.json", []),
+      readVisitorSessions(),
     ]);
 
-  const accounts = accountsRaw.map((acc) => ({
-    id: acc.id,
-    provider: acc.provider,
-    name: acc.name,
-    email: acc.email,
-    phone: acc.phone,
-    createdAt: acc.createdAt,
-  }));
+  const analytics = summarizeAnalytics(visitorSessions);
+
+  const accountMap = new Map<string, Record<string, unknown>>();
+  for (const acc of accountsRaw) {
+    const key = String(acc.email || acc.phone || acc.id || "");
+    if (key) {
+      accountMap.set(key.toLowerCase(), {
+        id: acc.id,
+        provider: acc.provider,
+        name: acc.name,
+        email: acc.email,
+        phone: acc.phone,
+        createdAt: acc.createdAt,
+      });
+    }
+  }
+  for (const s of visitorSessions) {
+    if (s.isAccountUser && s.account) {
+      const key = String(s.account.email || s.account.id || s.account.name || "");
+      if (key && !accountMap.has(key.toLowerCase())) {
+        accountMap.set(key.toLowerCase(), {
+          id: s.account.id || s.sessionId,
+          provider: s.account.provider || "session",
+          name: s.account.name || s.account.email || "ORoX User",
+          email: s.account.email,
+          createdAt: s.startedAt,
+        });
+      }
+    }
+  }
+  const accounts = Array.from(accountMap.values());
 
   return NextResponse.json({
     ok: true,
@@ -75,6 +103,8 @@ export async function GET(req: NextRequest) {
       contacts: contacts.length,
       accounts: accounts.length,
       gallery: gallery.length,
+      products: products.length,
+      visitors: analytics.totalVisitors,
     },
     orders,
     waitlist,
@@ -82,5 +112,8 @@ export async function GET(req: NextRequest) {
     accounts,
     gallery,
     siteConfig,
+    products,
+    promos,
+    analytics,
   });
 }

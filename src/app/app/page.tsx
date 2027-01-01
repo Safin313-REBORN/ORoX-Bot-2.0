@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
@@ -43,8 +44,16 @@ export default function AppPage() {
         independently on your phone.
       </p>
 
-      {/* Store Badges */}
-      <div className="mt-7 flex flex-wrap gap-3">
+      {/* Direct Download & Store Badges */}
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href="/downloads/ORoX.apk"
+          download="ORoX.apk"
+          className="inline-flex items-center gap-2.5 rounded-lg bg-[#FF5B2E] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(255,91,46,0.3)] transition-all hover:bg-[#ff7448] hover:-translate-y-[1px]"
+        >
+          <Download className="h-4 w-4" />
+          <span>Download Android App (APK · 1 MB)</span>
+        </a>
         <div className="inline-flex items-center gap-2 rounded-lg border border-orox-border bg-orox-card px-4 py-2.5 text-sm text-orox-muted">
           <span>iOS App Store</span>
           <Badge variant="placeholder">Coming soon</Badge>
@@ -102,9 +111,17 @@ export default function AppPage() {
         ))}
       </div>
 
-      <div className="mt-12">
-        <Link href="/waitlist">
-          <Button size="lg">Get notified when the app launches</Button>
+      <div className="mt-12 flex flex-wrap gap-3">
+        <a href="/downloads/ORoX.apk" download="ORoX.apk">
+          <Button size="lg">
+            <Download className="h-4 w-4" />
+            <span>Download ORoX App (APK)</span>
+          </Button>
+        </a>
+        <Link href="/shop/orox">
+          <Button variant="outline" size="lg">
+            Shop ORoX Hardware
+          </Button>
         </Link>
       </div>
     </div>

@@ -28,7 +28,7 @@ const FAQ_ITEMS: AccordionItemData[] = [
     id: "battery",
     question: "What is the battery life and size?",
     answer:
-      "[Placeholder] Final battery capacity, runtime, and exact physical dimensions are being finalized during hardware validation and will be published before pre-orders open.",
+      "ORoX v1 features a 600mAh rechargeable battery delivering 2+ hours of untethered backup, and can run continuously while plugged in on your desk.",
   },
   {
     id: "platforms",
@@ -46,7 +46,7 @@ const FAQ_ITEMS: AccordionItemData[] = [
     id: "warranty",
     question: "What warranty and pricing will ORoX have?",
     answer:
-      "[Placeholder] Launch pricing, batch ship dates, and regional warranty terms will be announced to waitlist members first.",
+      "ORoX v1 includes a 90-day warranty covering manufacturing defects from the date of delivery. All sales are final with no returns once dispatched.",
   },
 ];
 

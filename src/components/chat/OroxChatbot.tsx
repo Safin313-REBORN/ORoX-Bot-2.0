@@ -1,11 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, RotateCcw, Send, X } from "lucide-react";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import type { AssistantMood, ChatActionLink } from "@/lib/chatbot-kb";
+import { useT } from "@/lib/i18n";
 
 interface ChatMessage {
   id: string;
@@ -13,20 +15,6 @@ interface ChatMessage {
   content: string;
   links?: ChatActionLink[];
 }
-
-const INITIAL_SUGGESTIONS = [
-  "What is ORoX?",
-  "Does it work offline?",
-  "Price & colors?",
-  "How can I contact you?",
-];
-
-const WELCOME_MESSAGE: ChatMessage = {
-  id: "welcome",
-  role: "assistant",
-  content:
-    "Beep-boop! I'm ORoX Assistant. Ask me anything short & sweet about ORoX v1, pricing, offline mode, or even a joke!",
-};
 
 function MiniRobotBadge({
   thinking = false,
@@ -143,18 +131,37 @@ function MiniRobotBadge({
 }
 
 export function OroxChatbot() {
+  const pathname = usePathname();
+  const { t } = useT();
+  const isShopPage = pathname?.startsWith("/shop");
   const [open, setOpen] = React.useState(false);
+  const welcomeMessage = React.useMemo<ChatMessage>(
+    () => ({
+      id: "welcome",
+      role: "assistant",
+      content: t.chatbot.welcome,
+    }),
+    [t.chatbot.welcome]
+  );
   const [messages, setMessages] = React.useState<ChatMessage[]>([
-    WELCOME_MESSAGE,
+    welcomeMessage,
   ]);
   const [suggestions, setSuggestions] = React.useState<string[]>(
-    INITIAL_SUGGESTIONS
+    t.chatbot.suggestions
   );
+  const [hasChatted, setHasChatted] = React.useState(false);
   const [input, setInput] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [botMood, setBotMood] = React.useState<AssistantMood>("idle");
   const [resetSpin, setResetSpin] = React.useState(0);
   const listRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (!hasChatted) {
+      setMessages([welcomeMessage]);
+      setSuggestions(t.chatbot.suggestions);
+    }
+  }, [hasChatted, welcomeMessage, t.chatbot.suggestions]);
 
   React.useEffect(() => {
     if (!open || !listRef.current) return;
@@ -175,6 +182,7 @@ export function OroxChatbot() {
     };
 
     const nextMessages = [...messages, userMsg];
+    setHasChatted(true);
     setMessages(nextMessages);
     setInput("");
     setBusy(true);
@@ -229,12 +237,17 @@ export function OroxChatbot() {
   function handleReset() {
     setResetSpin((s) => s - 360);
     setBotMood("idle");
-    setMessages([WELCOME_MESSAGE]);
-    setSuggestions(INITIAL_SUGGESTIONS);
+    setHasChatted(false);
+    setMessages([welcomeMessage]);
+    setSuggestions(t.chatbot.suggestions);
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[80] flex flex-col items-end gap-3">
+    <div
+      className={`fixed right-4 sm:right-5 z-[80] flex flex-col items-end gap-3 ${
+        isShopPage ? "bottom-[88px] lg:bottom-5" : "bottom-4 sm:bottom-5"
+      }`}
+    >
       <AnimatePresence>
         {open && (
           <motion.section
@@ -245,9 +258,9 @@ export function OroxChatbot() {
             exit={{ opacity: 0, y: 14, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
             style={{ transformOrigin: "bottom right" }}
-            className="flex h-[min(530px,calc(100vh-110px))] w-[min(390px,calc(100vw-28px))] flex-col overflow-hidden rounded-[24px] border border-[rgba(255,255,255,0.14)] bg-[#121214]/95 shadow-[0_24px_64px_rgba(0,0,0,0.55),0_0_0_1px_rgba(38,224,199,0.08)] backdrop-blur-xl"
+            className="mb-1 flex h-[min(510px,calc(100vh-128px))] w-[min(390px,calc(100vw-28px))] flex-col overflow-hidden rounded-[24px] border border-white/15 bg-[#121216]/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_24px_64px_rgba(0,0,0,0.55)] backdrop-blur-2xl backdrop-saturate-150"
           >
-            <header className="relative flex items-center justify-between border-b border-[rgba(255,255,255,0.09)] bg-gradient-to-r from-[#26E0C7]/[0.08] via-transparent to-[#FF5B2E]/[0.06] px-4 py-3.5">
+            <header className="relative flex items-center justify-between border-b border-[rgba(255,255,255,0.09)] bg-[#141417]/90 px-4 py-3.5">
               <div className="flex items-center gap-3">
                 <MiniRobotBadge thinking={busy} mood={botMood} />
                 <div>
@@ -255,14 +268,10 @@ export function OroxChatbot() {
                     <h2 className="text-sm font-semibold text-[#F3F3F0] leading-tight tracking-tight">
                       ORoX Assistant
                     </h2>
-                    <Sparkles className="h-3 w-3 text-[#26E0C7]/80" />
                   </div>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#26E0C7]">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#26E0C7] opacity-75" />
-                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#26E0C7]" />
-                    </span>
-                    <span>Online · Company &amp; Product Q&amp;A</span>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#8B8B92]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F9840A]" />
+                    <span>Online · Product &amp; Order Q&amp;A</span>
                   </p>
                 </div>
               </div>
@@ -370,7 +379,7 @@ export function OroxChatbot() {
             </div>
 
             {suggestions.length > 0 && (
-              <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-[rgba(255,255,255,0.07)] px-3 py-2.5">
+              <div className="flex flex-wrap gap-1.5 border-t border-[rgba(255,255,255,0.07)] px-3 py-2.5">
                 {suggestions.map((s) => (
                   <motion.button
                     key={s}
@@ -379,7 +388,7 @@ export function OroxChatbot() {
                     whileTap={{ scale: 0.95 }}
                     onClick={() => sendMessage(s)}
                     disabled={busy}
-                    className="shrink-0 rounded-full border border-[rgba(255,255,255,0.12)] bg-[#0A0A0B] px-3 py-1 text-[11px] font-medium text-[#8B8B92] hover:border-[#26E0C7]/50 hover:bg-[#26E0C7]/10 hover:text-[#26E0C7] transition-colors cursor-pointer disabled:opacity-50"
+                    className="shrink-0 rounded-full border border-[rgba(255,255,255,0.12)] bg-[#0A0A0B] px-3 py-1 text-[11px] font-medium text-[#8B8B92] hover:border-[#F9840A]/50 hover:bg-[#F9840A]/10 hover:text-[#F9840A] transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {s}
                   </motion.button>
@@ -394,13 +403,13 @@ export function OroxChatbot() {
               }}
               className="border-t border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] p-2.5"
             >
-              <div className="flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[#121214] pl-3.5 pr-1.5 py-1.5 transition-all focus-within:border-[#26E0C7]/50 focus-within:ring-2 focus-within:ring-[#26E0C7]/15">
+              <div className="flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[#121214] pl-3.5 pr-1.5 py-1.5 transition-all focus-within:border-[#F9840A]/50 focus-within:ring-2 focus-within:ring-[#F9840A]/15">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about ORoX..."
-                  aria-label="Ask ORoX Assistant"
+                  placeholder={t.chatbot.placeholder}
+                  aria-label={t.chatbot.askLabel}
                   className="flex-1 bg-transparent text-xs text-[#F3F3F0] placeholder:text-[#6E6E76] outline-none"
                 />
                 <motion.button
@@ -425,11 +434,13 @@ export function OroxChatbot() {
         whileHover={{ y: -2, scale: 1.03 }}
         whileTap={{ scale: 0.95 }}
         aria-label={open ? "Close ORoX Assistant" : "Open ORoX Assistant"}
-        className="group relative inline-flex items-center gap-2.5 rounded-full border border-[rgba(255,255,255,0.16)] bg-[#17171a]/95 px-4 py-2.5 text-xs font-medium text-[#F3F3F0] shadow-[0_12px_32px_rgba(0,0,0,0.42),0_0_0_1px_rgba(38,224,199,0.12)] backdrop-blur-xl hover:border-[#26E0C7]/55 transition-colors cursor-pointer"
+        className="group relative inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#121214]/85 px-4 py-2.5 text-xs font-medium text-[#F3F3F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl hover:border-[#F9840A]/55 transition-colors cursor-pointer"
       >
-        <MiniRobotBadge thinking={open && busy} mood={botMood} />
-        <span className="hidden sm:inline tracking-tight">
-          {open ? "Close chat" : "Ask ORoX"}
+        <span className="shrink-0">
+          <MiniRobotBadge thinking={open && busy} mood={botMood} />
+        </span>
+        <span className="hidden sm:inline tracking-tight whitespace-nowrap">
+          {open ? t.chatbot.closeChat : t.chatbot.askLabel}
         </span>
       </motion.button>
     </div>

@@ -1,31 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import {
-  signInWithEmail,
-  signInWithGoogle,
-  signInWithPhone,
-  signUpWithEmail,
-} from "@/lib/accounts";
-import { checkRateLimit } from "@/lib/rate-limit";
-
-const googleSchema = z.object({
-  provider: z.literal("google"),
-  email: z.string().trim().email("Please enter a valid Google email"),
-  name: z.string().trim().min(2, "Please enter your name").max(80),
-});
-
-const phoneSchema = z.object({
-  provider: z.literal("phone"),
-  phone: z
-    .string()
-    .trim()
-    .transform((v) => v.replace(/[\s\-()]/g, ""))
-    .refine(
-      (v) => /^(?:\+880|880|0)1[3-9]\d{8}$/.test(v),
-      "Please enter a valid Bangladeshi phone number (e.g. +880 1712-345678 or 01712345678)"
-    ),
-  name: z.string().trim().min(2, "Please enter your name").max(80),
-});
+import { signInWithEmail, signUpWithEmail } from "@/lib/accounts";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { setSessionCookie } from "@/lib/session";
 
 const emailSchema = z.object({
   provider: z.literal("email"),
@@ -33,20 +10,13 @@ const emailSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address"),
   password: z
     .string()
-    .min(4, "Password must be at least 4 characters")
+    .min(8, "Password must be at least 8 characters")
     .max(128),
   name: z.string().trim().max(80).optional(),
 });
 
-const accountRequestSchema = z.discriminatedUnion("provider", [
-  googleSchema,
-  phoneSchema,
-  emailSchema,
-]);
-
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(req);
   const rate = checkRateLimit(`auth:${ip}`, 15, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(
@@ -62,7 +32,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const parsed = accountRequestSchema.safeParse(body);
+  const parsed = emailSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || "Invalid account details." },
@@ -71,22 +41,6 @@ export async function POST(req: NextRequest) {
   }
 
   const data = parsed.data;
-
-  if (data.provider === "google") {
-    const account = await signInWithGoogle({
-      email: data.email,
-      name: data.name,
-    });
-    return NextResponse.json({ account }, { status: 200 });
-  }
-
-  if (data.provider === "phone") {
-    const account = await signInWithPhone({
-      phone: data.phone,
-      name: data.name,
-    });
-    return NextResponse.json({ account }, { status: 200 });
-  }
 
   if (data.mode === "signup") {
     if (!data.name || data.name.trim().length < 2) {
@@ -103,7 +57,9 @@ export async function POST(req: NextRequest) {
     if (!result.ok) {
       return NextResponse.json({ error: result.error }, { status: 409 });
     }
-    return NextResponse.json({ account: result.account }, { status: 201 });
+    const res = NextResponse.json({ account: result.account }, { status: 201 });
+    setSessionCookie(res, result.account);
+    return res;
   }
 
   const result = await signInWithEmail({
@@ -113,5 +69,7 @@ export async function POST(req: NextRequest) {
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 401 });
   }
-  return NextResponse.json({ account: result.account }, { status: 200 });
+  const res = NextResponse.json({ account: result.account }, { status: 200 });
+  setSessionCookie(res, result.account);
+  return res;
 }

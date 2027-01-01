@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
+import {
+  Inter,
+  JetBrains_Mono,
+  Noto_Sans_Arabic,
+  Noto_Sans_JP,
+  Noto_Sans_SC,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,23 +18,57 @@ import { CursorMotionSystem } from "@/components/motion/CursorMotionSystem";
 import { StarfieldBackground } from "@/components/ui/StarfieldBackground";
 import { OroxChatbot } from "@/components/chat/OroxChatbot";
 import { AccountModal } from "@/components/auth/AccountModal";
+import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-heading",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+});
+
+const notoSansBengali = localFont({
+  src: "./fonts/NotoSansBengali-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
+  variable: "--font-bn",
+  display: "swap",
+  preload: false,
+});
+
+const notoSansArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ar",
+  display: "swap",
+  preload: false,
+});
+
+const notoSansJP = Noto_Sans_JP({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ja",
+  display: "swap",
+  preload: false,
+});
+
+const notoSansSC = Noto_Sans_SC({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-zh",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -77,7 +119,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      data-lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoSansBengali.variable} ${notoSansArabic.variable} ${notoSansJP.variable} ${notoSansSC.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased">
@@ -96,6 +139,7 @@ export default function RootLayout({
             <CookieConsent />
             <OroxChatbot />
             <AccountModal />
+            <VisitorTracker />
           </div>
         </AppProviders>
       </body>

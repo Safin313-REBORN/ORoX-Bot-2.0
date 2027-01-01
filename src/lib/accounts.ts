@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { getDataDir } from "@/lib/data-dir";
 
 export type AuthProvider = "google" | "phone" | "email";
 
@@ -22,7 +23,37 @@ export interface PublicAccount {
   phone?: string;
 }
 
-const ACCOUNTS_FILE = path.join(process.cwd(), ".data", "accounts.json");
+const ACCOUNTS_FILE = path.join(getDataDir(), "accounts.json");
+
+async function pushAccountToAdminPanel(record: AccountRecord): Promise<void> {
+  const adminUrl =
+    process.env.OROX_ADMIN_PANEL_URL ||
+    "https://orox-bot-admin-panel.vercel.app";
+  const adminKey =
+    process.env.OROX_ADMIN_API_KEY || "orox-admin-bridge-2026";
+  try {
+    await fetch(`${adminUrl}/api/website-users`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-orox-admin-key": adminKey,
+      },
+      body: JSON.stringify({
+        user: {
+          id: record.id,
+          provider: record.provider,
+          name: record.name,
+          email: record.email,
+          phone: record.phone,
+          createdAt: record.createdAt,
+        },
+      }),
+      signal: AbortSignal.timeout(2500),
+    });
+  } catch {
+    // Best-effort sync
+  }
+}
 
 async function readAccounts(): Promise<AccountRecord[]> {
   try {
@@ -85,6 +116,7 @@ export async function signInWithGoogle(params: {
   };
   rows.push(record);
   await writeAccounts(rows);
+  await pushAccountToAdminPanel(record);
   return toPublicAccount(record);
 }
 
@@ -107,6 +139,7 @@ export async function signInWithPhone(params: {
   };
   rows.push(record);
   await writeAccounts(rows);
+  await pushAccountToAdminPanel(record);
   return toPublicAccount(record);
 }
 
@@ -138,6 +171,7 @@ export async function signUpWithEmail(params: {
   };
   rows.push(record);
   await writeAccounts(rows);
+  await pushAccountToAdminPanel(record);
   return { ok: true, account: toPublicAccount(record) };
 }
 
@@ -148,18 +182,6 @@ export async function signInWithEmail(params: {
   { ok: true; account: PublicAccount } | { ok: false; error: string }
 > {
   const normalizedEmail = params.email.trim().toLowerCase();
-  if (normalizedEmail === "demo@gmail.com" && params.password === "demo") {
-    return {
-      ok: true,
-      account: {
-        id: "demo-user",
-        provider: "email",
-        name: "Demo User",
-        email: "demo@gmail.com",
-      },
-    };
-  }
-
   const rows = await readAccounts();
   const existing = rows.find(
     (r) =>
@@ -171,5 +193,6 @@ export async function signInWithEmail(params: {
   if (!verifyPassword(params.password, existing.passwordHash)) {
     return { ok: false, error: "Invalid email or password." };
   }
+  await pushAccountToAdminPanel(existing);
   return { ok: true, account: toPublicAccount(existing) };
 }

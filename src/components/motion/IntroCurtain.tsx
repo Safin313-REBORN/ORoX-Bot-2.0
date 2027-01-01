@@ -4,7 +4,7 @@ import * as React from "react";
 
 export function IntroCurtain() {
   const [removed, setRemoved] = React.useState(false);
-  const [out, setOut] = React.useState(false);
+  const [phase, setPhase] = React.useState<"eyes" | "logo" | "out">("eyes");
 
   React.useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -14,27 +14,43 @@ export function IntroCurtain() {
       return;
     }
 
-    const t1 = setTimeout(() => {
-      setOut(true);
+    const tLogo = setTimeout(() => {
+      setPhase("logo");
+    }, 850);
+
+    const tOut = setTimeout(() => {
+      setPhase("out");
       document.body.classList.add("go");
-    }, 1500);
-    const t2 = setTimeout(() => {
+    }, 2150);
+
+    const tRemove = setTimeout(() => {
       setRemoved(true);
-    }, 2500);
+    }, 2950);
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      clearTimeout(tLogo);
+      clearTimeout(tOut);
+      clearTimeout(tRemove);
     };
   }, []);
 
   if (removed) return null;
 
   return (
-    <div id="intro" className={out ? "out" : ""} aria-hidden="true">
-      <div className="ie">
+    <div id="intro" className={phase === "out" ? "out" : ""} aria-hidden="true">
+      <div className={`ie ${phase !== "eyes" ? "ie-hide" : ""}`}>
         <i />
         <i />
+      </div>
+
+      <div className={`intro-logo ${phase === "logo" || phase === "out" ? "intro-logo-in" : ""}`}>
+        <div className="intro-logo-glow" />
+        <img
+          src="/images/orox-logo-mark-dark.png"
+          alt=""
+          className="intro-logo-img"
+        />
+        <div className="intro-logo-shadow" />
       </div>
     </div>
   );

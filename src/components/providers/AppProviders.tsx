@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLanguageStore } from "@/store/languageStore";
 
 interface AppContextValue {
   theme: "dark" | "light";
@@ -29,6 +30,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     } else {
       document.documentElement.classList.add("dark");
     }
+    useLanguageStore.getState().hydrate();
   }, []);
 
   const toggleTheme = React.useCallback(() => {

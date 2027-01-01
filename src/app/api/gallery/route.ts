@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { addGalleryReview, getGalleryReviews } from "@/lib/gallery";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getSessionAccount } from "@/lib/session";
+
+const RASTER_DATA_URL_RE =
+  /^data:image\/(?:png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/;
 
 const galleryPostSchema = z.object({
   name: z
@@ -18,9 +22,7 @@ const galleryPostSchema = z.object({
   imageUrl: z
     .string()
     .refine(
-      (val) =>
-        val.startsWith("data:image/") &&
-        val.length <= 3_500_000,
+      (val) => RASTER_DATA_URL_RE.test(val) && val.length <= 3_500_000,
       "Please upload a valid image (PNG, JPG, or WEBP under 2.5 MB)"
     ),
   colorway: z.string().trim().max(24).optional(),
@@ -32,8 +34,15 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const sessionAccount = getSessionAccount(req);
+  if (!sessionAccount) {
+    return NextResponse.json(
+      { error: "Please sign in to post a review." },
+      { status: 401 }
+    );
+  }
+
+  const ip = getClientIp(req);
   const rate = checkRateLimit(`gallery:${ip}`, 10, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(

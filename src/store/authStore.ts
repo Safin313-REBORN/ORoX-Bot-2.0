@@ -33,29 +33,10 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     let authPromptReason: string | null = null;
 
     try {
-      const oauthMatch = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("orox_oauth_user="));
-      if (oauthMatch) {
-        const rawCookie = decodeURIComponent(oauthMatch.split("=")[1] || "");
-        const parsedOAuth = JSON.parse(rawCookie) as PublicAccount;
-        if (parsedOAuth?.id) {
-          account = parsedOAuth;
-          window.localStorage.setItem(
-            ACCOUNT_STORAGE_KEY,
-            JSON.stringify(parsedOAuth)
-          );
-          window.localStorage.removeItem(GUEST_STORAGE_KEY);
-          document.cookie = "orox_oauth_user=; path=/; max-age=0";
-        }
-      }
-
-      if (!account) {
-        const rawAcc = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
-        if (rawAcc) {
-          const parsed = JSON.parse(rawAcc) as PublicAccount;
-          if (parsed?.id) account = parsed;
-        }
+      const rawAcc = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
+      if (rawAcc) {
+        const parsed = JSON.parse(rawAcc) as PublicAccount;
+        if (parsed?.id) account = parsed;
       }
       if (!account) {
         guestMode = window.localStorage.getItem(GUEST_STORAGE_KEY) === "1";
@@ -80,12 +61,42 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     } catch {
       // ignore storage errors
     }
+
     set({
       account,
       guestMode,
       hydrated: true,
       ...(authModalOpen ? { authModalOpen, authPromptReason } : {}),
     });
+
+    // Reconcile client state with authoritative httpOnly session cookie
+    fetch("/api/auth/session")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { account?: PublicAccount | null } | null) => {
+        if (!data) return;
+        if (data.account?.id) {
+          try {
+            window.localStorage.setItem(
+              ACCOUNT_STORAGE_KEY,
+              JSON.stringify(data.account)
+            );
+            window.localStorage.removeItem(GUEST_STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          set({ account: data.account, guestMode: false });
+        } else if (get().account) {
+          try {
+            window.localStorage.removeItem(ACCOUNT_STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          set({ account: null });
+        }
+      })
+      .catch(() => {
+        // ignore network errors during background hydration
+      });
   },
 
   setAccount: (account) => {
@@ -114,6 +125,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         // ignore
       }
     }
+    fetch("/api/auth/session", { method: "DELETE" }).catch(() => {});
     set({
       account: null,
       guestMode: true,
@@ -131,6 +143,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         // ignore
       }
     }
+    fetch("/api/auth/session", { method: "DELETE" }).catch(() => {});
     set({ account: null, guestMode: false });
   },
 

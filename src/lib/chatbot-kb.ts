@@ -27,15 +27,15 @@ const BDT_PRICE = `৳${OROX_PRODUCT.priceUsd.toLocaleString("en-BD")} BDT`;
 export const OROX_SYSTEM_PROMPT = `You are the official ORoX Assistant for ORoX Robotics.
 Style rule: Keep EVERY answer super short, sharp, and helpful (1–2 crisp sentences max!). Occasionally add a tiny witty desk-robot joke when it fits, without losing accuracy.
 Facts from our website:
-- Company & email: ORoX Robotics (${COMPANY_EMAIL}). Socials: @oroxrobot (Instagram, X, YouTube, GitHub, LinkedIn, Facebook) on /contact.
+- Company & email: ORoX Robotics (${COMPANY_EMAIL}). Socials: Instagram @orox.bot (https://www.instagram.com/orox.bot/), X (@oroxrobot), YouTube, GitHub (Safin313-REBORN), Facebook on /contact.
 - Product: ORoX v1 is a tiny IoT desk companion with a 1.3" RGB display, speaker, and haptic vibration.
-- Specs: 1.3" RGB display; touch/shake/motion sensors; speaker & haptics; IoT phone app (online & offline); speaks phone-typed text (voice upgrade later); battery/dimensions TBA.
+- Specs: 1.3" RGB display; touch/shake/motion sensors; speaker & haptics; IoT phone app (online & offline); speaks phone-typed text (voice upgrade later); 600mAh battery with 2+ hours backup.
 - 9 Features (/features): Living emotion faces, touch/shake/movement reactions, sound & haptics, time & weather, phone-typed speech, offline autonomy, 25:00 focus timers, desk nudges.
 - Offline Mode: Emotions, touch, haptics, clock, and timers all work 100% offline. Online adds live weather, phone speech, and updates.
 - Privacy: Only speaks text you type; never listens or records room audio. Never sells data.
 - App (/app): iOS & Android companion app marked Coming soon.
 - Shop (/shop/orox): ${BDT_PRICE} placeholder pre-order price in Cloud, Graphite, and Ember.
-- Account: Browse in View-only mode, or sign in via Google, Bangladeshi Phone (+880 1XXX-XXXXXX / 01XXXXXXXXX), or Email (demo@gmail.com / demo for testing).
+- Account: Browse in View-only mode, or sign in via Google or Email & Password.
 - Checkout (/checkout): Cart -> Continue shipping -> Sign in -> Address -> Pay Now (shows Thank You letter & emails ${COMPANY_EMAIL}).
 - Blog & Gallery (/blog): Engineering posts + Customer Gallery (upload photo & 1-5 star review).
 - Theme: BB-8 toggle switches Dark & Light mode.
@@ -94,7 +94,7 @@ const INTENT_RULES: IntentRule[] = [
       "follow",
     ],
     replies: [
-      "Follow @oroxrobot on Instagram, X, YouTube, GitHub, LinkedIn, and Facebook—no spam, just cute robot updates!",
+      "Follow us on Instagram (@orox.bot — https://www.instagram.com/orox.bot/), X (@oroxrobot), YouTube, GitHub, and Facebook!",
     ],
     links: [{ label: "Contact & Socials", href: "/contact" }],
     suggestions: ["How can I contact you?", "Customer Gallery?"],
@@ -142,7 +142,7 @@ const INTENT_RULES: IntentRule[] = [
     ],
     phrases: ["sign in", "sign up", "create account", "view only", "demo account"],
     replies: [
-      "Browse free in View-only mode, or sign in via Google, Bangladeshi phone (+880 / 01XXXXXXXXX), or demo@gmail.com / demo for instant testing.",
+      "Browse free in View-only mode, or sign in with Google or Email & Password.",
     ],
     links: [
       { label: "Go to Shop", href: "/shop/orox" },
@@ -283,7 +283,7 @@ const INTENT_RULES: IntentRule[] = [
       "weight",
     ],
     replies: [
-      'Specs: 1.3" RGB display, touch/shake/motion sensors, speaker, and haptic vibration. Battery & final dimensions are TBA—we\'re making sure it stays pocket-friendly!',
+      'Specs: 1.3" RGB display, touch/shake/motion sensors, speaker, haptic vibration, and a 600mAh battery delivering 2+ hours of backup.',
     ],
     links: [
       { label: "View Shop & Specs", href: "/shop/orox" },

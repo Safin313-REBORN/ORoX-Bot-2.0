@@ -18,18 +18,16 @@ export default function ShippingPolicyPage() {
       </p>
       <ul className="list-disc pl-5 space-y-2">
         <li>
-          <strong className="text-orox-text">Inside Dhaka:</strong> [TODO: add
-          estimated delivery days, e.g. 2–3 business days, and delivery fee in
-          BDT]
+          <strong className="text-orox-text">Inside Dhaka:</strong> 2–3
+          business days
         </li>
         <li>
           <strong className="text-orox-text">Outside Dhaka (Bangladesh):</strong>{" "}
-          [TODO: add estimated delivery days, e.g. 3–5 business days, and
-          courier fee in BDT]
+          7 days
         </li>
         <li>
-          <strong className="text-orox-text">International:</strong> [TODO: add
-          carrier and estimated transit time]
+          <strong className="text-orox-text">International:</strong> Working
+          (coming soon)
         </li>
       </ul>
       <p>

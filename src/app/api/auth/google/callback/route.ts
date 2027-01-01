@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { signInWithGoogle } from "@/lib/accounts";
+import { setSessionCookie } from "@/lib/session";
 
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
@@ -77,13 +78,7 @@ export async function GET(req: NextRequest) {
     const res = NextResponse.redirect(successUrl);
     res.cookies.delete("orox_oauth_state");
     res.cookies.delete("orox_oauth_next");
-    res.cookies.set("orox_oauth_user", JSON.stringify(account), {
-      httpOnly: false,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 120,
-    });
+    setSessionCookie(res, account);
     return res;
   } catch {
     return redirectWithError("oauth_failed");

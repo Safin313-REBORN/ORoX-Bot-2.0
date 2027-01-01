@@ -13,15 +13,14 @@ export default function RefundPolicyPage() {
         Refund &amp; Return Policy
       </h1>
       <p>
-        We want you to love your ORoX desk companion. Pre-order cancellations
-        requested before dispatch are eligible for a full refund.
+        <strong className="text-orox-text">No Returns:</strong> All sales are
+        final once dispatched. We do not accept returns or exchanges after
+        delivery.
       </p>
       <p>
-        <strong className="text-orox-text">Returns &amp; Replacements:</strong>{" "}
-        [TODO: Confirm exact return window, e.g., 7 or 14 days from delivery]
-        If your ORoX unit arrives damaged or defective, contact us within [TODO:
-        48 hours / 7 days] with your Order ID and photos for a replacement or
-        refund.
+        <strong className="text-orox-text">90-Day Warranty:</strong> Every ORoX
+        v1 unit includes a 90-day warranty covering manufacturing defects from
+        the date of delivery.
       </p>
       <p>
         To request a cancellation, return, or refund, email{" "}

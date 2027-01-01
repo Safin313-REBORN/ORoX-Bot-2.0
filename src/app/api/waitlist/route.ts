@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { waitlistSchema } from "@/lib/validation";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { saveWaitlistEntry } from "@/lib/storage";
 import { sendWaitlistConfirmation } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(req);
   const rate = checkRateLimit(`waitlist:${ip}`, 8, 60_000);
   if (!rate.allowed) {
     return NextResponse.json(

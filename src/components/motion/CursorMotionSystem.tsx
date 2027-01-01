@@ -187,7 +187,7 @@ export function CursorMotionSystem() {
     const g = cv.getContext("2d");
     if (!g) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const resize = () => {
       cv.width = window.innerWidth * dpr;
       cv.height = window.innerHeight * dpr;
@@ -204,13 +204,27 @@ export function CursorMotionSystem() {
     let lx = mx;
     let ly = my;
     let particles: Particle[] = [];
-    let shockwaves: Shockwave[] = [];
     let burstTimer = 0;
+    let pointerDirty = false;
+    let canvasHadParticles = false;
+    let rafId = 0;
+    let running = false;
+    let hidden = document.hidden;
+    let lastTime = performance.now();
     const tiltState = new Map<Element, { x: number; y: number }>();
+
+    const startLoop = () => {
+      if (!running && !hidden && fine) {
+        running = true;
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(frame);
+      }
+    };
 
     const onPointerMove = (e: PointerEvent) => {
       mx = e.clientX;
       my = e.clientY;
+      pointerDirty = true;
 
       if (!hasMoved && fine) {
         hasMoved = true;
@@ -222,36 +236,27 @@ export function CursorMotionSystem() {
         ring.style.opacity = "1";
       }
 
-      // Eyes follow cursor across all visible .orox-screen instances
-      document.querySelectorAll<HTMLElement>(".orox-screen").forEach((screen) => {
-        const r = screen.getBoundingClientRect();
-        const dx = mx - r.left - r.width / 2;
-        const dy = my - r.top - r.height / 2;
-        const d = Math.hypot(dx, dy) || 1;
-        const k = Math.min(1, d / 320);
-        screen.style.setProperty("--lx", `${(dx / d) * k * 6}cqw`);
-        screen.style.setProperty("--ly", `${(dy / d) * k * 5}cqw`);
-      });
-
       const dist = Math.hypot(mx - lx, my - ly);
-      if (fine && dist > 4) {
-        const steps = Math.min(4, Math.floor(dist / 6));
+      if (fine && dist > 8) {
+        const steps = Math.min(2, Math.floor(dist / 10));
         for (let i = 0; i < Math.max(1, steps); i++) {
           const t = (i + 1) / Math.max(1, steps);
           particles.push({
             x: lx + (mx - lx) * t,
             y: ly + (my - ly) * t,
-            vx: (Math.random() - 0.5) * 0.7,
-            vy: (Math.random() - 0.5) * 0.7 - 0.25,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: (Math.random() - 0.5) * 0.6 - 0.2,
             l: 1,
-            r: 2.2 + Math.random() * 3.2,
+            r: 2 + Math.random() * 2.5,
             color: Math.random() > 0.72 ? "255,91,46" : "246,239,217",
           });
         }
         lx = mx;
         ly = my;
-        if (particles.length > 110) particles = particles.slice(-110);
+        if (particles.length > 60) particles = particles.slice(-60);
       }
+
+      startLoop();
     };
 
     const onPointerLeave = () => {
@@ -314,7 +319,8 @@ export function CursorMotionSystem() {
           color: i % 3 === 0 ? style.secondaryRgb : style.primaryRgb,
         });
       }
-      if (particles.length > 140) particles = particles.slice(-140);
+      if (particles.length > 80) particles = particles.slice(-80);
+      startLoop();
 
       // Trigger robot cursor topic reaction (without expanding circle ring)
       window.clearTimeout(burstTimer);
@@ -344,28 +350,35 @@ export function CursorMotionSystem() {
     }
     window.addEventListener("pointermove", onPointerMove);
 
-    let rafId = 0;
-    let hidden = document.hidden;
-    let lastTime = performance.now();
-
     const onVisibility = () => {
       hidden = document.hidden;
-      lastTime = performance.now();
+      if (hidden) {
+        running = false;
+        cancelAnimationFrame(rafId);
+      } else if (particles.length > 0 || pointerDirty) {
+        startLoop();
+      }
     };
     document.addEventListener("visibilitychange", onVisibility);
 
     const frame = (now: number) => {
+      if (hidden || !fine || !cur || !ring || !g) {
+        running = false;
+        return;
+      }
+
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      if (!hidden && fine) {
-        const ringAlpha = 1 - Math.exp(-16 * dt);
-        rx += (mx - rx) * ringAlpha;
-        ry += (my - ry) * ringAlpha;
+      const ringAlpha = 1 - Math.exp(-16 * dt);
+      rx += (mx - rx) * ringAlpha;
+      ry += (my - ry) * ringAlpha;
 
-        cur.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      cur.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
 
+      if (particles.length > 0) {
+        canvasHadParticles = true;
         g.clearRect(0, 0, window.innerWidth, window.innerHeight);
         g.globalCompositeOperation = "lighter";
         for (const p of particles) {
@@ -373,7 +386,7 @@ export function CursorMotionSystem() {
           p.y += p.vy * (dt * 60);
           p.vx *= 0.98;
           p.vy *= 0.98;
-          p.l -= 0.028 * (dt * 60);
+          p.l -= 0.032 * (dt * 60);
           if (p.l > 0) {
             g.beginPath();
             g.fillStyle = `rgba(${p.color},${Math.min(0.85, p.l * 0.52)})`;
@@ -382,33 +395,58 @@ export function CursorMotionSystem() {
           }
         }
         particles = particles.filter((p) => p.l > 0);
-        shockwaves = [];
-
-        const nx = mx / window.innerWidth - 0.5;
-        const ny = my / window.innerHeight - 0.5;
-        const tiltAlpha = 1 - Math.exp(-8 * dt);
-
-        document.querySelectorAll<HTMLElement>(".tilt").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > window.innerHeight) return;
-          const s = tiltState.get(el) || { x: 0, y: 0 };
-          s.x += (nx * 24 - s.x) * tiltAlpha;
-          s.y += (ny * -20 - s.y) * tiltAlpha;
-          tiltState.set(el, s);
-          el.style.transform = `perspective(1000px) rotateX(${s.y}deg) rotateY(${s.x}deg)`;
-          el.style.setProperty("--gx", `${28 + nx * 40}%`);
-          el.style.setProperty("--gy", `${12 + ny * 30}%`);
-        });
-
-        const hl = document.getElementById("hl");
-        if (hl && window.scrollY < window.innerHeight) {
-          hl.style.translate = `${-nx * 22}px ${-ny * 12}px`;
-        }
+      } else if (canvasHadParticles) {
+        g.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        canvasHadParticles = false;
       }
-      rafId = requestAnimationFrame(frame);
-    };
 
-    rafId = requestAnimationFrame(frame);
+      if (pointerDirty) {
+        pointerDirty = false;
+        document.querySelectorAll<HTMLElement>(".orox-screen").forEach((screen) => {
+          const r = screen.getBoundingClientRect();
+          const dx = mx - r.left - r.width / 2;
+          const dy = my - r.top - r.height / 2;
+          const d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / 320);
+          screen.style.setProperty("--lx", `${(dx / d) * k * 6}cqw`);
+          screen.style.setProperty("--ly", `${(dy / d) * k * 5}cqw`);
+        });
+      }
+
+      const nx = mx / window.innerWidth - 0.5;
+      const ny = my / window.innerHeight - 0.5;
+      const tiltAlpha = 1 - Math.exp(-8 * dt);
+      let tiltSettling = false;
+
+      document.querySelectorAll<HTMLElement>(".tilt").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const s = tiltState.get(el) || { x: 0, y: 0 };
+        const tx = nx * 24;
+        const ty = ny * -20;
+        if (Math.abs(tx - s.x) > 0.05 || Math.abs(ty - s.y) > 0.05) {
+          tiltSettling = true;
+        }
+        s.x += (tx - s.x) * tiltAlpha;
+        s.y += (ty - s.y) * tiltAlpha;
+        tiltState.set(el, s);
+        el.style.transform = `perspective(1000px) rotateX(${s.y}deg) rotateY(${s.x}deg)`;
+        el.style.setProperty("--gx", `${28 + nx * 40}%`);
+        el.style.setProperty("--gy", `${12 + ny * 30}%`);
+      });
+
+      const hl = document.getElementById("hl");
+      if (hl && window.scrollY < window.innerHeight) {
+        hl.style.translate = `${-nx * 22}px ${-ny * 12}px`;
+      }
+
+      const ringSettled = Math.abs(mx - rx) < 0.25 && Math.abs(my - ry) < 0.25;
+      if (particles.length > 0 || !ringSettled || tiltSettling) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        running = false;
+      }
+    }
 
     return () => {
       cancelAnimationFrame(rafId);

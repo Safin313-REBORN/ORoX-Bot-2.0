@@ -3,8 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n";
 
 export function CookieConsent() {
+  const { t } = useT();
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
@@ -28,10 +30,9 @@ export function CookieConsent() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-orox-muted">
-          We use essential storage for theme preferences and optional analytics
-          if you allow them.{" "}
+          {t.cookie.text}{" "}
           <Link href="/cookies" className="text-orox-accent underline">
-            Cookie notice
+            {t.cookie.noticeLink}
           </Link>
         </p>
         <div className="flex shrink-0 gap-2">
@@ -40,10 +41,10 @@ export function CookieConsent() {
             variant="ghost"
             onClick={() => handleChoice("essential")}
           >
-            Essential only
+            {t.cookie.essentialOnly}
           </Button>
           <Button size="sm" onClick={() => handleChoice("accepted")}>
-            Accept
+            {t.cookie.accept}
           </Button>
         </div>
       </div>
