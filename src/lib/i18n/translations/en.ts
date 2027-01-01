@@ -34,6 +34,42 @@ export const en: TranslationDictionary = {
     row1: ["Touch", "Shake", "Speak", "Buzz", "Glow"],
     row2: ["Play", "Remind", "Online", "Offline"],
   },
+  showcase: {
+    intro:
+      "ORoX is a new kind of desk companion built with living expressions and tactile personality. It reacts to your touch, swaps outfits with a snap, pairs in seconds, and keeps your workspace warm and alive.",
+    items: [
+      {
+        tag: "01 · Expressive Faces",
+        title: "Abundant Inner World",
+        desc: "ORoX’s vivid 1.3″ RGB display opens a window into its inner world—from calm blinks and happy smiles to starry-eyed excitement throughout the day.",
+        alt: "Lineup of seven ORoX desk robots showing glowing orange facial expressions",
+      },
+      {
+        tag: "02 · Capacitive Touch",
+        title: "Respond to Touch",
+        desc: "A gentle pat on its head wakes a warm reaction. Every tap and hold sparks natural emotions, subtle haptic purrs, and playful chirps right on your desk.",
+        alt: "Hand gently patting ORoX robot on top of its head with a happy smiling face",
+      },
+      {
+        tag: "03 · Modular Design",
+        title: "Snap & Swap Bodies",
+        desc: "Twist off the base and click on a fresh look—from classic charcoal to themed collectible shells—and match its vibe right from the ORoX App.",
+        alt: "Hands attaching ORoX head onto a changeable body alongside Hawaii, Cowboy, and Dracula shells and the ORoX App",
+      },
+      {
+        tag: "04 · Instant Setup",
+        title: "Scan & Pair in Seconds",
+        desc: "Just point your phone at the glowing QR code on ORoX’s display to connect over Wi-Fi and Bluetooth 5 (BLE)—effortless setup for one buddy or a pair.",
+        alt: "Smartphone scanning QR code displayed on ORoX screen next to a second ORoX companion",
+      },
+      {
+        tag: "05 · Power & USB-C",
+        title: "60-Min Fast Charge & Control",
+        desc: "Plug into the rear USB-C port for 60-minute fast charging, monitor live battery status in the ORoX App, or flick the physical ON/OFF switch whenever you step away.",
+        alt: "Back view of ORoX charging via USB-C with physical ON/OFF switch and 98% 60-Min Fast Charge app overlay",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "A day on your desk",
     chapters: [

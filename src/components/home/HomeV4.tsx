@@ -7,6 +7,7 @@ import { Robot, type RobotMood, type RobotView } from "@/components/robot/Robot"
 import { Robot3D, type Mood } from "@/components/robot/Robot3DClient";
 import { HeroRobotStage } from "@/components/home/HeroRobotStageClient";
 import { DayStorySection } from "@/components/home/DayStorySection";
+import { ShowcaseSection } from "@/components/home/ShowcaseSection";
 import { AnatomySection } from "@/components/home/AnatomySection";
 import { NewtonsCradleLoader } from "@/components/ui/NewtonsCradleLoader";
 import { StrokeCheckbox } from "@/components/ui/StrokeCheckbox";
@@ -407,6 +408,9 @@ export function HomeV4() {
           )}
         </div>
       </div>
+
+      {/* TOPIC-BASED PRODUCT SHOWCASE */}
+      <ShowcaseSection />
 
       {/* 6-CHAPTER DAY STORY */}
       <DayStorySection />

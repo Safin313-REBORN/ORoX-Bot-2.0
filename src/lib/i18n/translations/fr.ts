@@ -34,6 +34,42 @@ export const fr: TranslationDictionary = {
     row1: ["Toucher", "Secouer", "Parler", "Vibrer", "Briller"],
     row2: ["Jouer", "Rappeler", "En ligne", "Hors ligne"],
   },
+  showcase: {
+    intro:
+      "ORoX est un nouveau compagnon de bureau doté d’expressions vivantes et d’une personnalité tactile. Il réagit à votre toucher, change de corps en un clic, se connecte en quelques secondes et rend votre bureau chaleureux et vivant.",
+    items: [
+      {
+        tag: "01 · Expressions vivantes",
+        title: "Un monde intérieur riche",
+        desc: "Son écran RGB 1,3″ éclatant reflète son humeur : clignements apaisants, sourires radieux et regards étincelants tout au long de la journée.",
+        alt: "Alignement de sept robots ORoX affichant des expressions orange lumineuses",
+      },
+      {
+        tag: "02 · Toucher capacitif",
+        title: "Réagit au toucher",
+        desc: "Une douce caresse sur sa tête éveille une réaction chaleureuse. Chaque pression déclenche des émotions naturelles, un ronronnement haptique et de joyeux gazouillis.",
+        alt: "Main caressant doucement la tête d’ORoX avec un visage souriant",
+      },
+      {
+        tag: "03 · Design modulaire",
+        title: "Corps interchangeables",
+        desc: "Tournez la base et clipsez un nouveau style — du gris anthracite aux coques à thème — directement accordé depuis l’application ORoX.",
+        alt: "Mains fixant la tête d’ORoX sur un corps interchangeable avec les tenues Hawaï, Cowboy, Dracula et l’app ORoX",
+      },
+      {
+        tag: "04 · Configuration instantanée",
+        title: "Scannez et associez en un instant",
+        desc: "Pointez votre téléphone vers le QR code affiché sur ORoX pour le connecter en Wi-Fi et Bluetooth 5 (BLE), seul ou en duo.",
+        alt: "Smartphone scannant le QR code sur l’écran d’ORoX à côté d’un second robot",
+      },
+      {
+        tag: "05 · Énergie et USB-C",
+        title: "Charge rapide 60 min et contrôle",
+        desc: "Branchez le port USB-C arrière pour une charge rapide en 60 minutes, suivez la batterie dans l’app ou actionnez l’interrupteur ON/OFF à tout moment.",
+        alt: "Vue arrière d’ORoX en charge USB-C avec interrupteur ON/OFF et carte 98% charge rapide 60 min",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "Une journée sur votre bureau",
     chapters: [

@@ -34,6 +34,42 @@ export const de: TranslationDictionary = {
     row1: ["Berühren", "Schütteln", "Sprechen", "Vibrieren", "Leuchten"],
     row2: ["Spielen", "Erinnern", "Online", "Offline"],
   },
+  showcase: {
+    intro:
+      "ORoX ist ein neuer Schreibtisch-Gefährte mit lebendiger Mimik und spürbarer Persönlichkeit. Er reagiert auf Berührung, wechselt Körper per Klick, verbindet sich in Sekunden und hält deinen Arbeitsplatz warm und lebendig.",
+    items: [
+      {
+        tag: "01 · Ausdrucksstarke Gesichter",
+        title: "Reiche Innenwelt",
+        desc: "Das brillante 1,3″ RGB-Display öffnet ein Fenster in seine Welt – von ruhigem Blinzeln und fröhlichem Lächeln bis zu funkelnden Sternenaugen.",
+        alt: "Sieben ORoX-Roboter in einer Reihe mit leuchtend orangenen Gesichtsausdrücken",
+      },
+      {
+        tag: "02 · Kapazitiver Touch",
+        title: "Reagiert auf Berührung",
+        desc: "Ein sanftes Streicheln über den Kopf weckt eine herzliche Reaktion. Jedes Tippen und Halten löst natürliche Emotionen, sanftes Schnurren und verspielte Töne aus.",
+        alt: "Hand streichelt sanft den Kopf des lächelnden ORoX-Roboters",
+      },
+      {
+        tag: "03 · Modulares Design",
+        title: "Körper einfach wechseln",
+        desc: "Drehe die Basis ab und klicke einen neuen Look auf – vom klassischen Anthrazit bis zu thematischen Sammler-Bodies – passend zur ORoX-App.",
+        alt: "Hände setzen den ORoX-Kopf auf einen Wechselkörper neben Hawaii-, Cowboy- und Dracula-Outfits und der ORoX-App",
+      },
+      {
+        tag: "04 · Sofort einsatzbereit",
+        title: "Scannen & in Sekunden koppeln",
+        desc: "Halte dein Smartphone auf den QR-Code im Display von ORoX, um ihn mühelos per Wi-Fi und Bluetooth 5 (BLE) zu verbinden – einzeln oder im Duo.",
+        alt: "Smartphone scannt den QR-Code auf dem ORoX-Display neben einem zweiten ORoX",
+      },
+      {
+        tag: "05 · Energie & USB-C",
+        title: "60-Min-Schnellladen & Kontrolle",
+        desc: "Lade ORoX über den rückseitigen USB-C-Port in 60 Minuten auf, prüfe den Akkustand live in der App oder schalte ihn per Schiebeschalter sofort aus.",
+        alt: "Rückansicht von ORoX beim Laden über USB-C mit ON/OFF-Schalter und 98%-App-Anzeige",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "Ein Tag auf deinem Schreibtisch",
     chapters: [

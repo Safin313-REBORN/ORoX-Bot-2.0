@@ -23,6 +23,13 @@ export interface AnatomyPartTranslation {
   desc: string;
 }
 
+export interface ShowcaseItemTranslation {
+  tag: string;
+  title: string;
+  desc: string;
+  alt: string;
+}
+
 export interface TranslationDictionary {
   nav: {
     experience: string;
@@ -55,6 +62,16 @@ export interface TranslationDictionary {
   marquee: {
     row1: [string, string, string, string, string];
     row2: [string, string, string, string];
+  };
+  showcase: {
+    intro: string;
+    items: [
+      ShowcaseItemTranslation,
+      ShowcaseItemTranslation,
+      ShowcaseItemTranslation,
+      ShowcaseItemTranslation,
+      ShowcaseItemTranslation,
+    ];
   };
   dayStory: {
     eyebrow: string;
