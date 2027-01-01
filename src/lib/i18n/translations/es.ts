@@ -70,6 +70,68 @@ export const es: TranslationDictionary = {
       },
     ],
   },
+  manual: {
+    badge: "Manual de usuario · V1.0",
+    heading: "Manual de ORoX Bot",
+    subtitle:
+      "Explora las 10 páginas ilustradas aquí mismo o descarga la guía completa en PDF para consultarla sin conexión.",
+    downloadPdf: "Descargar manual (PDF)",
+    openPdf: "Abrir PDF",
+    metaInfo: "PDF · 10 páginas · V1.0",
+    prev: "Anterior",
+    next: "Siguiente",
+    pageLabel: "Página",
+    chapters: [
+      {
+        title: "Portada · V1.0",
+        summary: "Guía oficial rápida y manual completo de ORoX Bot V1.0.",
+      },
+      {
+        title: "En la caja",
+        summary: "Incluye 1× ORoX Bot, 1× manual impreso y 1× cable USB-C.",
+      },
+      {
+        title: "1.2 Cuerpo y botones",
+        summary:
+          "Mapa frontal y trasero: sensor táctil, altavoces duales, pantalla RGB, Wi-Fi/BLE 5, cuerpo intercambiable, sensor de movimiento, micrófono, USB-C, batería, motor háptico e interruptor ON/OFF.",
+      },
+      {
+        title: "Cuerpos y temas",
+        summary:
+          "Cambia entre el cuerpo clásico y estilos temáticos: Cowboy, Drácula, Baby y Hawái.",
+      },
+      {
+        title: "Modos",
+        summary:
+          "Reconoce el estado regular, modo chat online y emparejamiento QR Couple ID.",
+      },
+      {
+        title: "2.1 Tipos de interacción",
+        summary:
+          "Interactúa con toques, pulsaciones, sacudidas y caricias repetidas.",
+      },
+      {
+        title: "2.2 Cambio de emoción",
+        summary:
+          "Cambia de ánimo con pulsación corta (1×), toque (2×) y caricias; se duerme solo al estar inactivo.",
+      },
+      {
+        title: "3.1 Voz sin conexión",
+        summary:
+          "Di “Hi ORoX” encendido para activarlo y usar comandos offline durante 10 segundos.",
+      },
+      {
+        title: "Biblioteca de comandos",
+        summary:
+          "16 comandos de voz offline para dormir, volumen, sonido, reacciones y red.",
+      },
+      {
+        title: "4. Seguridad y carga",
+        summary:
+          "Carga rápida USB-C de 60 min (5V 600mA), avisos de batería (<20%, <10%) y actualizaciones online/USB.",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "Un día en tu escritorio",
     chapters: [

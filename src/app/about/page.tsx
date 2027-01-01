@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { OroxLogo } from "@/components/ui/OroxLogo";
+import { AboutManualSection } from "@/components/about/AboutManualSection";
 
 export const metadata: Metadata = {
   title: "About & Story",
@@ -45,6 +47,22 @@ export default function AboutPage() {
             to a gentle tap, purrs with haptics, and keeps working even when Wi-Fi
             goes away.
           </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="#manual"
+              className="inline-flex h-[40px] items-center rounded-full border border-orox-border bg-orox-card px-5 text-sm font-medium text-orox-text transition-colors hover:border-[#F9840A]/50 hover:text-[#F9840A]"
+            >
+              Read User Manual
+            </a>
+            <a
+              href="/downloads/ORoX-Bot-User-Manual-V1.0.pdf"
+              download="ORoX-Bot-User-Manual-V1.0.pdf"
+              className="inline-flex h-[40px] items-center gap-2 rounded-full bg-[#FF5B2E] px-5 text-sm font-medium text-white transition-colors hover:bg-[#ff7448]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
         <div className="shrink-0 self-start rounded-[20px] border border-orox-border bg-orox-card p-6 shadow-sm">
           <OroxLogo variant="stacked" height={150} alt="ORoX Bot Brand Mark" />
@@ -77,6 +95,8 @@ export default function AboutPage() {
           </Card>
         ))}
       </div>
+
+      <AboutManualSection />
     </div>
   );
 }

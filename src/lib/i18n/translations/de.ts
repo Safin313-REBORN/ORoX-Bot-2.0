@@ -70,6 +70,68 @@ export const de: TranslationDictionary = {
       },
     ],
   },
+  manual: {
+    badge: "Benutzerhandbuch · V1.0",
+    heading: "ORoX Bot Handbuch",
+    subtitle:
+      "Blättere hier durch alle 10 illustrierten Seiten oder lade das vollständige PDF zum Offline-Lesen herunter.",
+    downloadPdf: "Handbuch laden (PDF)",
+    openPdf: "PDF öffnen",
+    metaInfo: "PDF · 10 Seiten · V1.0",
+    prev: "Zurück",
+    next: "Weiter",
+    pageLabel: "Seite",
+    chapters: [
+      {
+        title: "Titelbild · V1.0",
+        summary:
+          "Offizielle ORoX Bot V1.0 Schnellstart- und Bedienungsanleitung.",
+      },
+      {
+        title: "Lieferumfang",
+        summary: "Enthält 1× ORoX Bot, 1× gedrucktes Handbuch und 1× USB-C-Kabel.",
+      },
+      {
+        title: "1.2 Gehäuse & Tasten",
+        summary:
+          "Vorder- & Rückseite: Touchsensor, Dual-Lautsprecher, RGB-Display, Wi-Fi/BLE 5, Wechselkörper, Bewegungssensor, Mikrofon, USB-C, Akku, Vibrationsmotor und ON/OFF-Schalter.",
+      },
+      {
+        title: "Standard- & Themenkörper",
+        summary:
+          "Wechsle zwischen klassischem Körper und den Themen Cowboy, Dracula, Baby und Hawaii.",
+      },
+      {
+        title: "Modi",
+        summary:
+          "Erkenne Normalmodus, Online-Chat-Modus und Couple-ID-QR-Kopplung direkt auf dem Display.",
+      },
+      {
+        title: "2.1 Interaktionsarten",
+        summary: "Reagiert auf Tippen, Drücken, Schütteln und mehrfaches Streicheln.",
+      },
+      {
+        title: "2.2 Emotionswechsel",
+        summary:
+          "Stimmung wechseln per Kurzpress (1×), Doppeltippen (2×) und Streicheln; schläft im Leerlauf ein.",
+      },
+      {
+        title: "3.1 Offline-Sprache",
+        summary:
+          "Sag im eingeschalteten Zustand „Hi ORoX“ für Offline-Sprachbefehle innerhalb von 10 Sekunden.",
+      },
+      {
+        title: "Sprachbefehl-Bibliothek",
+        summary:
+          "16 integrierte Offline-Befehle für Schlaf, Lautstärke, Ton, Reaktionen und Netzwerkeinrichtung.",
+      },
+      {
+        title: "4. Sicherheit & Laden",
+        summary:
+          "60-Min-USB-C-Schnellladung (5V 600mA), Akkuwarnungen (<20 %, <10 %) sowie Online-/USB-Updates.",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "Ein Tag auf deinem Schreibtisch",
     chapters: [

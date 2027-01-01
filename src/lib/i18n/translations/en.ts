@@ -70,6 +70,69 @@ export const en: TranslationDictionary = {
       },
     ],
   },
+  manual: {
+    badge: "User Manual · V1.0",
+    heading: "ORoX Bot User Manual",
+    subtitle:
+      "Browse all 10 illustrated pages right here or download the complete printable PDF guide for offline reference.",
+    downloadPdf: "Download Manual (PDF)",
+    openPdf: "Open PDF",
+    metaInfo: "PDF · 10 Pages · V1.0",
+    prev: "Previous",
+    next: "Next",
+    pageLabel: "Page",
+    chapters: [
+      {
+        title: "Cover · V1.0",
+        summary: "Official ORoX Bot V1.0 quick-start and complete user manual.",
+      },
+      {
+        title: "In the Box",
+        summary:
+          "Includes 1× ORoX Bot, 1× printed User Manual, and 1× USB-C charging cable.",
+      },
+      {
+        title: "1.2 Body & Buttons",
+        summary:
+          "Front & back hardware map: touch sensor, dual speakers, RGB display, Wi-Fi/BLE 5, changeable body, motion sensor, mic, USB-C, battery, haptic motor, and ON/OFF switch.",
+      },
+      {
+        title: "General & Theme Bodies",
+        summary:
+          "Swap between the classic General Body and themed shells including Cowboy, Dracula, Baby, and Hawaii.",
+      },
+      {
+        title: "Modes",
+        summary:
+          "Identify Regular state, Online chat mode, and Couple ID QR pairing state right on the display.",
+      },
+      {
+        title: "2.1 Interaction Types",
+        summary:
+          "Interact naturally with Tap, Press, Shake, and Repeated Pet gestures.",
+      },
+      {
+        title: "2.2 Emotion Switch",
+        summary:
+          "Cycle moods with short press (1×), tap (2×), and repeated pets; ORoX automatically sleeps when idle.",
+      },
+      {
+        title: "3.1 Offline Voice",
+        summary:
+          "Say “Hi ORoX” while powered on to wake it for multi-turn offline commands within 10 seconds.",
+      },
+      {
+        title: "Voice Command Library",
+        summary:
+          "16 built-in offline voice commands for sleep, volume, sound toggle, fun reactions, and network setup.",
+      },
+      {
+        title: "4. Safety & Charging",
+        summary:
+          "60-minute USB-C fast charging (5V 600mA), low-battery indicators (<20%, <10%), and Online/USB firmware updates.",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "A day on your desk",
     chapters: [

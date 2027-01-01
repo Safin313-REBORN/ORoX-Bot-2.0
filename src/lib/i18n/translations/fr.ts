@@ -70,6 +70,68 @@ export const fr: TranslationDictionary = {
       },
     ],
   },
+  manual: {
+    badge: "Manuel d’utilisation · V1.0",
+    heading: "Manuel ORoX Bot",
+    subtitle:
+      "Parcourez les 10 pages illustrées ici ou téléchargez le guide PDF complet pour le consulter hors ligne.",
+    downloadPdf: "Télécharger le manuel (PDF)",
+    openPdf: "Ouvrir le PDF",
+    metaInfo: "PDF · 10 pages · V1.0",
+    prev: "Précédent",
+    next: "Suivant",
+    pageLabel: "Page",
+    chapters: [
+      {
+        title: "Couverture · V1.0",
+        summary: "Guide de démarrage rapide et manuel officiel ORoX Bot V1.0.",
+      },
+      {
+        title: "Dans la boîte",
+        summary: "Inclut 1× ORoX Bot, 1× manuel imprimé et 1× câble USB-C.",
+      },
+      {
+        title: "1.2 Corps et boutons",
+        summary:
+          "Schéma avant/arrière : tactile, doubles haut-parleurs, écran RGB, Wi-Fi/BLE 5, corps interchangeable, capteur de mouvement, micro, USB-C, batterie, moteur vibrant et bouton ON/OFF.",
+      },
+      {
+        title: "Corps et thèmes",
+        summary:
+          "Passez du corps classique aux coques Cowboy, Dracula, Baby et Hawaï.",
+      },
+      {
+        title: "Modes",
+        summary:
+          "Identifiez l’état normal, le chat en ligne et l’appairage QR Couple ID.",
+      },
+      {
+        title: "2.1 Types d’interaction",
+        summary:
+          "Interagissez par tapotement, pression, secousse et caresses répétées.",
+      },
+      {
+        title: "2.2 Changement d’émotion",
+        summary:
+          "Alternez les humeurs avec pression courte (1×), double tap (2×) et caresses ; veille automatique.",
+      },
+      {
+        title: "3.1 Voix hors ligne",
+        summary:
+          "Dites « Hi ORoX » pour le réveiller et lancer des commandes hors ligne pendant 10 secondes.",
+      },
+      {
+        title: "Commandes vocales",
+        summary:
+          "16 commandes hors ligne intégrées : sommeil, volume, son, réactions et réseau.",
+      },
+      {
+        title: "4. Sécurité et charge",
+        summary:
+          "Charge rapide USB-C en 60 min (5V 600mA), alertes batterie (<20 %, <10 %) et mises à jour online/USB.",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "Une journée sur votre bureau",
     chapters: [

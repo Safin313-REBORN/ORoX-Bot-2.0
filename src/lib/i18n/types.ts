@@ -30,6 +30,11 @@ export interface ShowcaseItemTranslation {
   alt: string;
 }
 
+export interface ManualChapterTranslation {
+  title: string;
+  summary: string;
+}
+
 export interface TranslationDictionary {
   nav: {
     experience: string;
@@ -71,6 +76,29 @@ export interface TranslationDictionary {
       ShowcaseItemTranslation,
       ShowcaseItemTranslation,
       ShowcaseItemTranslation,
+    ];
+  };
+  manual: {
+    badge: string;
+    heading: string;
+    subtitle: string;
+    downloadPdf: string;
+    openPdf: string;
+    metaInfo: string;
+    prev: string;
+    next: string;
+    pageLabel: string;
+    chapters: [
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
+      ManualChapterTranslation,
     ];
   };
   dayStory: {

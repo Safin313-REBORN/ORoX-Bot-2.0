@@ -37,9 +37,8 @@ export function ShowcaseSection() {
               >
                 <div
                   data-showcase-media={index}
-                  className={`group relative aspect-[16/9] overflow-hidden rounded-[24px] border border-white/10 bg-[#121214] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
-                    reverseOnDesktop ? "md:order-2" : "md:order-1"
-                  }`}
+                  className={`group relative aspect-[16/9] overflow-hidden rounded-[24px] border border-white/10 bg-[#121214] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${reverseOnDesktop ? "md:order-2" : "md:order-1"
+                    }`}
                 >
                   <Image
                     src={imgSrc}

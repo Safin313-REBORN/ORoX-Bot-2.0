@@ -70,6 +70,61 @@ export const zh: TranslationDictionary = {
       },
     ],
   },
+  manual: {
+    badge: "用户手册 · V1.0",
+    heading: "ORoX Bot 用户手册",
+    subtitle: "在此直接浏览全部 10 页图文指南，或下载完整 PDF 方便离线查阅。",
+    downloadPdf: "下载手册 (PDF)",
+    openPdf: "打开 PDF",
+    metaInfo: "PDF · 10 页 · V1.0",
+    prev: "上一页",
+    next: "下一页",
+    pageLabel: "页码",
+    chapters: [
+      {
+        title: "封面 · V1.0",
+        summary: "官方 ORoX Bot V1.0 快速入门与完整用户手册。",
+      },
+      {
+        title: "包装清单",
+        summary: "包含 ORoX Bot 主机×1、纸质用户手册×1、USB-C 充电线×1。",
+      },
+      {
+        title: "1.2 机身与按键",
+        summary:
+          "正背面图示：触摸传感器、双扬声器、RGB 屏幕、Wi-Fi/BLE 5、可更换机身、运动传感器、麦克风、USB-C、电池、震动马达与 ON/OFF 开关。",
+      },
+      {
+        title: "通用与主题机身",
+        summary: "可在经典机身与牛仔、德古拉、宝宝、夏威夷等主题外壳间轻松切换。",
+      },
+      {
+        title: "工作模式",
+        summary: "通过屏幕识别常规状态、在线聊天模式与情侣 ID 二维码配对状态。",
+      },
+      {
+        title: "2.1 互动方式",
+        summary: "支持轻拍、按压、摇晃和连续抚摸四种自然互动手势。",
+      },
+      {
+        title: "2.2 情绪切换",
+        summary: "短按(1×)、双击(2×)与连续抚摸可切换情绪；闲置时自动进入休眠。",
+      },
+      {
+        title: "3.1 离线语音",
+        summary: "开机后说出“Hi ORoX”即可唤醒，10 秒内支持连续离线语音指令。",
+      },
+      {
+        title: "离线语音指令库",
+        summary: "内置 16 条离线指令，涵盖休眠、音量、静音、互动表情与配网。",
+      },
+      {
+        title: "4. 安全与充电",
+        summary:
+          "60 分钟 USB-C 快充(5V 600mA)、低电提示(<20%、<10%)以及在线/USB 固件升级。",
+      },
+    ],
+  },
   dayStory: {
     eyebrow: "桌面上的日常",
     chapters: [
