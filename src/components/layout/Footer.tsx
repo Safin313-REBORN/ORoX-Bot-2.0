@@ -11,7 +11,7 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-[rgba(255,255,255,0.09)] bg-[#0A0A0B]/55 backdrop-blur-md pt-8 overflow-hidden">
-      <div className="mx-auto max-w-[1200px] px-[28px]">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
         <div className="grid gap-6 pb-7 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="space-y-4">
             <Link

@@ -17,10 +17,10 @@ export function ShowcaseSection() {
   const { t } = useT();
 
   return (
-    <section id="showcase" className="py-[72px] sm:py-[96px]">
-      <div className="mx-auto max-w-[1080px] px-[24px]">
+    <section id="showcase" className="py-[56px] sm:py-[96px]">
+      <div className="mx-auto max-w-[1080px] px-4 sm:px-[24px]">
         {/* 5 alternating zig-zag topic rows */}
-        <div className="space-y-16 sm:space-y-24">
+        <div className="space-y-12 sm:space-y-24">
           {SHOWCASE_IMAGES.map((imgSrc, index) => {
             const item = t.showcase.items[index];
             const reverseOnDesktop = index % 2 === 1;
@@ -33,11 +33,11 @@ export function ShowcaseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
-                className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16"
+                className="grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-12 lg:gap-16"
               >
                 <div
                   data-showcase-media={index}
-                  className={`group relative aspect-[16/9] overflow-hidden rounded-[24px] border border-white/10 bg-[#121214] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${reverseOnDesktop ? "md:order-2" : "md:order-1"
+                  className={`group relative aspect-[16/9] overflow-hidden rounded-[20px] sm:rounded-[24px] border border-white/10 bg-[#121214] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${reverseOnDesktop ? "md:order-2" : "md:order-1"
                     }`}
                 >
                   <Image

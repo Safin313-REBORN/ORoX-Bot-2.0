@@ -343,9 +343,19 @@ function DiagramCard({
   partLabels,
 }: DiagramCardProps) {
   const prefix = `orox-anat-${view}`;
+  const uniquePartIds = React.useMemo(() => {
+    const seen = new Set<AnchorName>();
+    return callouts
+      .map((c) => c.id)
+      .filter((id) => {
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      });
+  }, [callouts]);
 
   return (
-    <div className="anatomy-card relative rounded-[28px] border border-[rgba(255,255,255,0.09)] bg-[#121214]/90 p-4 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_20px_50px_rgba(0,0,0,0.35)]">
+    <div className="anatomy-card relative rounded-[22px] sm:rounded-[28px] border border-[rgba(255,255,255,0.09)] bg-[#121214]/90 p-3 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_20px_50px_rgba(0,0,0,0.35)]">
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 rounded-full border border-[#F9840A]/30 bg-[#F9840A]/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#F9840A]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B1A]" />
@@ -561,7 +571,7 @@ function DiagramCard({
                     ? "translate(-100%, -50%)"
                     : "translate(0%, -50%)",
               }}
-              className={`anatomy-label absolute px-1.5 py-0.5 text-[10px] sm:text-[12px] md:text-[13px] font-medium leading-[1.2] transition-colors cursor-pointer ${
+              className={`anatomy-label absolute px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[12px] md:text-[13px] font-medium leading-[1.15] transition-colors cursor-pointer ${
                 c.align === "right" ? "text-right" : "text-left"
               } ${
                 active
@@ -570,6 +580,28 @@ function DiagramCard({
               }`}
             >
               {label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Mobile-friendly interactive part chips */}
+      <div className="mt-3 flex flex-wrap gap-1.5 sm:hidden">
+        {uniquePartIds.map((partId) => {
+          const active = selected === partId;
+          return (
+            <button
+              key={partId}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onSelect(partId, view)}
+              className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                active
+                  ? "bg-[#FF6B1A] text-white"
+                  : "border border-[rgba(255,255,255,0.12)] bg-white/[0.03] text-[#C8C8CE] hover:border-[#FF6B1A]/50"
+              }`}
+            >
+              {partLabels[partId]}
             </button>
           );
         })}
@@ -602,12 +634,12 @@ export function AnatomySection() {
   const activePart = t.anatomy.parts[selected];
 
   return (
-    <section id="anatomy" className="py-[100px]">
-      <div className="mx-auto max-w-[1360px] px-[20px] sm:px-[28px]">
+    <section id="anatomy" className="py-[64px] sm:py-[100px]">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-[28px]">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mono text-[#F9840A]">{t.anatomy.eyebrow}</p>
-            <h2 className="text-[clamp(36px,5.2vw,68px)] font-medium tracking-[-0.05em] leading-[0.98] mt-3">
+            <h2 className="text-[clamp(28px,7.5vw,68px)] font-medium tracking-[-0.05em] leading-[0.98] mt-3">
               {t.anatomy.heading}
             </h2>
           </div>

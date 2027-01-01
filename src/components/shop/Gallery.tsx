@@ -89,14 +89,14 @@ export function Gallery({
         data-cur={activeSlide === 0 ? "Poke" : "Next"}
         onPointerDown={handleStagePointerDown}
         onPointerUp={handleStagePointerUp}
-        className="relative min-h-[430px] sm:min-h-0 sm:aspect-[1/0.92] rounded-[36px] border border-[rgba(255,255,255,0.09)] overflow-hidden grid place-items-center select-none touch-pan-y"
+        className="relative min-h-[380px] sm:min-h-0 sm:aspect-[1/0.92] rounded-[24px] sm:rounded-[36px] border border-[rgba(255,255,255,0.09)] overflow-hidden grid place-items-center select-none touch-pan-y"
         style={{
           background:
             "radial-gradient(70% 60% at 50% 38%, rgba(255,255,255,0.07), transparent 70%), #121214",
         }}
       >
         {/* Pre-order badge */}
-        <span className="mono absolute left-[22px] top-[20px] z-[4] px-[12px] py-[6px] rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0a0a0b99] backdrop-blur-[8px] flex items-center">
+        <span className="mono absolute left-3.5 top-3.5 sm:left-[22px] sm:top-[20px] z-[4] px-2.5 sm:px-[12px] py-[5px] sm:py-[6px] text-[10px] sm:text-[12px] rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0a0a0b99] backdrop-blur-[8px] flex items-center">
           <i
             aria-hidden="true"
             className="inline-block w-[7px] h-[7px] rounded-full bg-[#FF5B2E] mr-[8px]"
@@ -129,7 +129,7 @@ export function Gallery({
             onPointerDown={(e) => e.stopPropagation()}
             className="shop-moods mt-2 sm:mt-0 sm:absolute sm:bottom-[44px] sm:left-1/2 sm:-translate-x-1/2 z-[4] flex flex-wrap items-center justify-center gap-2 max-w-[94%]"
           >
-            <div className="flex gap-[4px] p-[5px] rounded-[16px] border border-[rgba(255,255,255,0.09)] bg-[#0a0a0bb3] backdrop-blur-[10px]">
+            <div className="flex flex-wrap justify-center gap-[4px] p-[5px] rounded-[16px] border border-[rgba(255,255,255,0.09)] bg-[#0a0a0bb3] backdrop-blur-[10px]">
               {MOOD_CONTROLS.map((m) => (
                 <button
                   key={m.id}
@@ -201,7 +201,7 @@ export function Gallery({
 
         {/* Slide 04: App mockup + Product */}
         <div
-          className={`absolute inset-0 flex items-center justify-center gap-4 sm:gap-6 px-5 transition-all duration-500 ${
+          className={`absolute inset-0 flex items-center justify-center gap-2.5 sm:gap-6 px-3 sm:px-5 transition-all duration-500 ${
             activeSlide === 3
               ? "opacity-100 pointer-events-auto scale-100"
               : "opacity-0 pointer-events-none scale-[0.96]"
@@ -212,9 +212,9 @@ export function Gallery({
             showHead={activeColor.showHead}
             showTorso={activeColor.showBody}
             interactive={false}
-            className="w-full max-w-[210px] shrink-0"
+            className="w-full max-w-[130px] sm:max-w-[210px] shrink-0"
           />
-          <div className="w-[175px] sm:w-[190px] shrink-0 border-[5px] border-[#2a2a2e] rounded-[28px] py-[16px] px-[12px] bg-[#0c0c0e] grid gap-[8px] text-[12px]">
+          <div className="w-[155px] sm:w-[190px] shrink-0 border-[5px] border-[#2a2a2e] rounded-[28px] py-3 px-2.5 sm:py-[16px] sm:px-[12px] bg-[#0c0c0e] grid gap-[6px] sm:gap-[8px] text-[11px] sm:text-[12px]">
             <div className="bg-[#1b1b1e] rounded-[10px] py-[9px] px-[11px] flex justify-between items-center">
               <span>Mood</span>
               <b>Happy</b>
@@ -240,7 +240,7 @@ export function Gallery({
       </div>
 
       {/* Thumbnails */}
-      <div className="grid grid-cols-4 gap-[10px] mt-[12px]">
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-[10px] mt-[10px] sm:mt-[12px]">
         {SLIDE_THUMBS.map((t, i) => (
           <button
             key={t.num}
@@ -249,14 +249,14 @@ export function Gallery({
               onSlideChange(i);
               chirp(500 + i * 90, 0.12, "sine", soundEnabled);
             }}
-            className={`aspect-[1.25] rounded-[18px] border bg-[#121214] grid place-items-center text-[13px] text-center p-[6px] transition-all hover:-translate-y-[3px] hover:bg-[#18181b] cursor-pointer ${
+            className={`aspect-auto py-2.5 px-1 sm:aspect-[1.25] sm:p-[6px] rounded-[14px] sm:rounded-[18px] border bg-[#121214] grid place-items-center text-[11px] sm:text-[13px] text-center transition-all hover:-translate-y-[3px] hover:bg-[#18181b] cursor-pointer ${
               activeSlide === i
                 ? "border-[#F3F3F0] text-[#F3F3F0]"
                 : "border-[rgba(255,255,255,0.09)] text-[#8B8B92]"
             }`}
           >
             <div>
-              <span className="block text-[20px] font-medium tracking-[-0.03em] text-[#F3F3F0]">
+              <span className="block text-[16px] sm:text-[20px] font-medium tracking-[-0.03em] text-[#F3F3F0]">
                 {t.num}
               </span>
               {t.label}

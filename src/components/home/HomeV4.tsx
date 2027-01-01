@@ -299,13 +299,13 @@ export function HomeV4() {
         ref={heroRef}
         id="hero"
         onPointerMove={handleHeroPointerMove}
-        className="relative min-h-screen flex items-center justify-center pt-[84px] pb-[92px] sm:pb-[64px] lg:pb-[28px] overflow-hidden"
+        className="relative min-h-[100svh] flex items-center justify-center pt-[78px] sm:pt-[84px] pb-[44px] sm:pb-[64px] lg:pb-[28px] overflow-hidden"
       >
-        <div className="mx-auto w-full px-[12px] sm:px-[24px] flex flex-col items-center text-center relative">
+        <div className="mx-auto w-full px-5 sm:px-[24px] flex flex-col items-center text-center relative">
           {/* Centered Auto-Moving Robot Squad */}
           <div className="relative flex w-full min-w-0 flex-col items-center select-none">
             <div className="relative flex w-full min-w-0 items-center justify-center py-1">
-              <div id="hero-robot-drop" className="relative w-full min-w-0 overflow-hidden h-[240px] sm:h-[340px] lg:h-[510px]">
+              <div id="hero-robot-drop" className="relative w-full min-w-0 overflow-hidden h-[210px] sm:h-[340px] lg:h-[510px]">
                 <HeroRobotStage
                   mood={mood as Mood}
                   onMood={(m) => setMood(m as RobotMood)}
@@ -316,14 +316,14 @@ export function HomeV4() {
           </div>
 
           {/* Centered Typography Below Robot */}
-          <div id="hl" className="mt-[20px] flex flex-col items-center">
+          <div id="hl" className="w-full max-w-[680px] mt-[16px] sm:mt-[20px] flex flex-col items-center">
             <p
               className="mono fi mb-[12px] inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.1)] bg-[rgba(255,255,255,0.03)] px-3.5 py-1 text-[11px]"
               style={{ "--d": "0.5s" } as React.CSSProperties}
             >
               {t.hero.badge}
             </p>
-            <h1 className="text-[clamp(46px,6.2vw,84px)] font-semibold tracking-[-0.045em] leading-[0.98]">
+            <h1 className="text-[clamp(34px,9.2vw,84px)] font-semibold tracking-[-0.045em] leading-[0.98]">
               {titlePrefixWords.map((word, idx) => (
                 <React.Fragment key={idx}>
                   <span className="wd">
@@ -341,25 +341,25 @@ export function HomeV4() {
             </h1>
 
             <p
-              className="fi my-[12px] mb-[18px] max-w-[540px] text-[#8B8B92] text-[15px] leading-relaxed font-normal"
+              className="fi my-[12px] mb-[18px] max-w-[330px] sm:max-w-[540px] text-[#8B8B92] text-[14px] sm:text-[15px] leading-relaxed font-normal"
               style={{ "--d": "1.1s" } as React.CSSProperties}
             >
               {t.hero.subtitle}
             </p>
 
             <div
-              className="fi flex justify-center gap-[12px] flex-wrap"
+              className="fi flex justify-center gap-[10px] sm:gap-[12px] flex-wrap"
               style={{ "--d": "1.25s" } as React.CSSProperties}
             >
               <a
                 href="#join"
-                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
+                className="v4-btn inline-flex items-center gap-2 px-[18px] sm:px-[22px] py-[10px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[13.5px] sm:text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
               >
                 {t.hero.ctaPrimary}
               </a>
               <a
                 href="#story"
-                className="v4-btn inline-flex items-center gap-2 px-[22px] py-[10px] rounded-full border border-[rgba(255,255,255,0.12)] text-[#F3F3F0] font-medium text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
+                className="v4-btn inline-flex items-center gap-2 px-[18px] sm:px-[22px] py-[10px] rounded-full border border-[rgba(255,255,255,0.12)] text-[#F3F3F0] font-medium text-[13.5px] sm:text-[14px] transition-colors hover:bg-[rgba(255,255,255,0.07)]"
               >
                 {t.hero.ctaSecondary}
               </a>
@@ -370,13 +370,13 @@ export function HomeV4() {
 
       {/* MARQUEE */}
       <div
-        className="overflow-hidden py-[30px] grid gap-[6px]"
+        className="overflow-hidden py-[18px] sm:py-[30px] grid gap-[4px] sm:gap-[6px]"
         aria-hidden="true"
         dir="ltr"
       >
         <div
           ref={mq1Ref}
-          className="mq-outline whitespace-nowrap text-[clamp(60px,9vw,130px)] font-semibold tracking-[-0.05em] leading-none will-change-transform"
+          className="mq-outline whitespace-nowrap text-[clamp(36px,9.5vw,130px)] font-semibold tracking-[-0.05em] leading-none will-change-transform"
         >
           {[...t.marquee.row1, ...t.marquee.row1].map((word, idx, arr) => (
             <React.Fragment key={`m1-${idx}`}>
@@ -394,7 +394,7 @@ export function HomeV4() {
         </div>
         <div
           ref={mq2Ref}
-          className="whitespace-nowrap text-[clamp(60px,9vw,130px)] font-semibold tracking-[-0.05em] leading-none text-[#F3F3F0] will-change-transform"
+          className="whitespace-nowrap text-[clamp(36px,9.5vw,130px)] font-semibold tracking-[-0.05em] leading-none text-[#F3F3F0] will-change-transform"
         >
           {[...t.marquee.row2, ...t.marquee.row2, t.marquee.row2[0], t.marquee.row2[1]].map(
             (word, idx, arr) => (
@@ -416,24 +416,24 @@ export function HomeV4() {
       <DayStorySection />
 
       {/* 9-TILE BENTO GRID */}
-      <section id="features" className="py-[90px]">
-        <div className="mx-auto max-w-[1200px] px-[28px]">
+      <section id="features" className="py-[64px] sm:py-[90px]">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
           <p className="mono rv">{t.bento.eyebrow}</p>
-          <h2 className="rv text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+          <h2 className="rv text-[clamp(30px,8vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
             {t.bento.headingLine1}
             <br />
             {t.bento.headingLine2}
           </h2>
-          <p className="rv text-[#8B8B92] max-w-[460px] font-light text-[18px]">
+          <p className="rv text-[#8B8B92] max-w-[460px] font-light text-[15px] sm:text-[18px]">
             {t.bento.subtitle}
           </p>
 
-          <div className="mt-[56px] grid grid-cols-2 lg:grid-cols-4 auto-rows-[240px] gap-[14px]">
+          <div className="mt-[36px] sm:mt-[56px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-auto sm:auto-rows-[240px] gap-[14px]">
             {/* 01 Living emotions */}
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv col-span-2 row-span-2 relative overflow-hidden flex flex-col justify-between"
+              className="bento-tile rv sm:col-span-2 sm:row-span-2 min-h-[380px] sm:min-h-0 relative overflow-hidden flex flex-col justify-between"
               style={{ "--d": "0s" } as React.CSSProperties}
             >
               <div className="flex items-center justify-between gap-2 shrink-0">
@@ -493,7 +493,7 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv flex flex-col justify-between"
+              className="bento-tile rv min-h-[210px] sm:min-h-0 flex flex-col justify-between"
               style={{ "--d": "0.07s" } as React.CSSProperties}
             >
               <div className="flex items-center justify-between">
@@ -555,16 +555,16 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv"
+              className="bento-tile rv min-h-[210px] sm:min-h-0"
               style={{ "--d": "0.14s" } as React.CSSProperties}
             >
               <span className="mono">03</span>
               <div className="flex-1 grid place-items-center min-h-0 my-2">
-                <div className="flex items-center gap-[4px] h-[70px]">
+                <div className="flex items-center gap-[3px] sm:gap-[4px] h-[70px]">
                   {Array.from({ length: 18 }, (_, i) => (
                     <i
                       key={i}
-                      className="w-[5px] h-[8px] bg-[#F3F3F0] rounded-[9px]"
+                      className="w-[4px] sm:w-[5px] h-[8px] bg-[#F3F3F0] rounded-[9px]"
                       style={{
                         animation: `waveBar ${0.6 + (i % 5) * 0.12}s ease-in-out ${i * 0.07
                           }s infinite alternate`,
@@ -587,12 +587,12 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv col-span-2 lg:col-span-2"
+              className="bento-tile rv sm:col-span-2 min-h-[190px] sm:min-h-0"
               style={{ "--d": "0.21s" } as React.CSSProperties}
             >
               <span className="mono">04</span>
               <div className="flex-1 grid place-items-center min-h-0 my-2">
-                <div className="text-[22px] sm:text-[24px] font-medium tracking-[-0.03em] leading-[1.15]">
+                <div className="text-[20px] sm:text-[24px] font-medium tracking-[-0.03em] leading-[1.15]">
                   {typedQuote}
                   <span className="text-[#FF5B2E] animate-pulse">|</span>
                 </div>
@@ -611,7 +611,7 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv"
+              className="bento-tile rv min-h-[210px] sm:min-h-0"
               style={{ "--d": "0.28s" } as React.CSSProperties}
             >
               <span className="mono">05</span>
@@ -641,7 +641,7 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv"
+              className="bento-tile rv min-h-[210px] sm:min-h-0"
               style={{ "--d": "0.35s" } as React.CSSProperties}
             >
               <span className="mono">06</span>
@@ -667,7 +667,7 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv lg:row-span-2"
+              className="bento-tile rv sm:row-span-2 lg:row-span-2 min-h-[310px] sm:min-h-0"
               style={{ "--d": "0.42s" } as React.CSSProperties}
             >
               <span className="mono">07</span>
@@ -705,7 +705,7 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv lg:row-span-2"
+              className="bento-tile rv sm:row-span-2 lg:row-span-2 min-h-[270px] sm:min-h-0"
               style={{ "--d": "0.49s" } as React.CSSProperties}
             >
               <span className="mono">08</span>
@@ -768,7 +768,7 @@ export function HomeV4() {
             <div
               onPointerMove={handleTilePointerMove}
               onPointerLeave={handleTilePointerLeave}
-              className="bento-tile rv col-span-2 lg:col-span-2 h-full !py-[18px]"
+              className="bento-tile rv sm:col-span-2 min-h-[220px] sm:min-h-0 h-full !py-[18px]"
               style={{ "--d": "0.56s" } as React.CSSProperties}
             >
               <span className="mono">09</span>
@@ -816,22 +816,22 @@ export function HomeV4() {
       </section>
 
       {/* SPEAK DEMO */}
-      <section id="speak" className="pt-[20px] pb-[130px]">
-        <div className="mx-auto max-w-[1200px] px-[28px]">
-          <div className="rv grid grid-cols-1 lg:grid-cols-2 gap-[40px] lg:gap-[60px] items-center bg-[#121214] border border-[rgba(255,255,255,0.09)] rounded-[36px] p-[28px] lg:p-[64px]">
+      <section id="speak" className="pt-[16px] pb-[72px] sm:pb-[130px]">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
+          <div className="rv grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-[60px] items-center bg-[#121214] border border-[rgba(255,255,255,0.09)] rounded-[24px] sm:rounded-[36px] p-5 sm:p-[28px] lg:p-[64px]">
             <div>
               <p className="mono">{t.speak.eyebrow}</p>
-              <h2 className="text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+              <h2 className="text-[clamp(28px,7.5vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
                 {t.speak.headingLine1}
                 <br />
                 {t.speak.headingLine2}
               </h2>
-              <p className="text-[#8B8B92] max-w-[460px] font-light text-[18px]">
+              <p className="text-[#8B8B92] max-w-[460px] font-light text-[15px] sm:text-[18px]">
                 {t.speak.desc}
               </p>
               <form
                 onSubmit={handleSpeakSubmit}
-                className="flex gap-[10px] mt-[30px] flex-wrap"
+                className="flex flex-col sm:flex-row gap-[10px] mt-[24px] sm:mt-[30px]"
               >
                 <input
                   value={speakInput}
@@ -840,11 +840,11 @@ export function HomeV4() {
                     setSpeakInput(e.target.value);
                   }}
                   aria-label={t.speak.ariaLabel}
-                  className="flex-1 min-w-[210px] py-[14px] px-[22px] rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-[#F3F3F0] outline-none focus:border-[rgba(255,255,255,0.3)]"
+                  className="w-full sm:flex-1 min-w-0 py-[12px] sm:py-[14px] px-[18px] sm:px-[22px] text-[14px] sm:text-base rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-[#F3F3F0] outline-none focus:border-[rgba(255,255,255,0.3)]"
                 />
                 <button
                   type="submit"
-                  className="v4-btn inline-flex items-center gap-2 px-[22px] py-[11px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
+                  className="v4-btn w-full sm:w-auto justify-center inline-flex items-center gap-2 px-[22px] py-[12px] rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[14px] transition-colors hover:bg-[#FF5B2E] hover:text-white"
                 >
                   {t.speak.button}
                 </button>
@@ -861,7 +861,7 @@ export function HomeV4() {
                 mood={speakMood === "talk" ? "talk" : "idle"}
                 speaking={Boolean(speakingText)}
                 interactive
-                className="w-full max-w-[310px]"
+                className="w-full max-w-[230px] sm:max-w-[310px]"
               />
             </div>
           </div>
@@ -873,19 +873,19 @@ export function HomeV4() {
 
       {/* SPECIFICATIONS */}
       <section id="specs" className="pt-[20px] pb-[56px]">
-        <div className="mx-auto max-w-[1200px] px-[28px]">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
           <p className="mono rv">{t.specs.eyebrow}</p>
-          <h2 className="rv text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+          <h2 className="rv text-[clamp(28px,7.5vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
             {t.specs.heading}
           </h2>
           <div className="rv mt-[40px] border-t border-[rgba(255,255,255,0.09)]">
             {t.specs.rows.map(([label, val]) => (
               <div
                 key={label}
-                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] py-[20px] border-b border-[rgba(255,255,255,0.09)] transition-all duration-300 hover:ps-[16px] hover:bg-[rgba(255,255,255,0.02)]"
+                className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-1 lg:gap-0 py-[16px] sm:py-[20px] border-b border-[rgba(255,255,255,0.09)] transition-all duration-300 hover:ps-[16px] hover:bg-[rgba(255,255,255,0.02)]"
               >
                 <span className="mono">{label}</span>
-                <span className="text-[18px]">{val}</span>
+                <span className="text-[15px] sm:text-[18px]">{val}</span>
               </div>
             ))}
           </div>
@@ -894,18 +894,18 @@ export function HomeV4() {
 
       {/* WAITLIST */}
       <section id="join" className="py-[64px] text-center">
-        <div className="mx-auto max-w-[1200px] px-[28px] rv">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px] rv">
           <p className="mono">{t.waitlist.eyebrow}</p>
-          <h2 className="text-[clamp(38px,5.6vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
+          <h2 className="text-[clamp(28px,7.5vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
             {t.waitlist.heading}
           </h2>
-          <p className="text-[#8B8B92] max-w-[460px] mx-auto font-light text-[18px]">
+          <p className="text-[#8B8B92] max-w-[460px] mx-auto font-light text-[15px] sm:text-[18px]">
             {t.waitlist.desc}
           </p>
 
           <form
             onSubmit={handleWaitlistSubmit}
-            className="flex items-center justify-center gap-[10px] mt-[34px] flex-wrap"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-[10px] mt-[28px] sm:mt-[34px] max-w-[460px] mx-auto"
           >
             {/* Honeypot */}
             <input
@@ -924,12 +924,12 @@ export function HomeV4() {
               aria-label={t.waitlist.emailAriaLabel}
               value={waitlistEmail}
               onChange={(e) => setWaitlistEmail(e.target.value)}
-              className="flex-[0_1_320px] min-w-[210px] h-[44px] px-5 rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-sm text-[#F3F3F0] outline-none focus:border-[rgba(255,255,255,0.3)]"
+              className="w-full sm:flex-[0_1_320px] min-w-0 h-[44px] px-5 rounded-full border border-[rgba(255,255,255,0.09)] bg-[#0A0A0B] text-sm text-[#F3F3F0] outline-none focus:border-[rgba(255,255,255,0.3)]"
             />
             <button
               type="submit"
               disabled={waitlistBusy}
-              className="v4-btn inline-flex h-[44px] items-center gap-2 px-5 rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[13px] whitespace-nowrap transition-colors hover:bg-[#FF5B2E] hover:text-white disabled:opacity-50"
+              className="v4-btn w-full sm:w-auto justify-center inline-flex h-[44px] items-center gap-2 px-5 rounded-full bg-[#F3F3F0] text-[#0A0A0B] font-medium text-[13px] whitespace-nowrap transition-colors hover:bg-[#FF5B2E] hover:text-white disabled:opacity-50"
             >
               {waitlistBusy ? (
                 <NewtonsCradleLoader

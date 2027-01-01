@@ -30,13 +30,13 @@ const ROADMAP = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
+    <div className="mx-auto max-w-[1120px] px-4 sm:px-5 pt-24 sm:pt-28 pb-16">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Badge variant="indigo" className="mb-3">
             Our Story
           </Badge>
-          <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
+          <h1 className="font-heading text-3xl font-bold text-orox-text sm:text-5xl">
             Why we built ORoX
           </h1>
           <p className="mt-4 max-w-2xl text-base text-orox-muted leading-relaxed">
@@ -47,7 +47,7 @@ export default function AboutPage() {
             goes away.
           </p>
         </div>
-        <div className="shrink-0 self-start rounded-[20px] border border-orox-border bg-orox-card p-6 shadow-sm">
+        <div className="shrink-0 self-center sm:self-start rounded-[20px] border border-orox-border bg-orox-card p-6 shadow-sm">
           <OroxLogo variant="stacked" height={150} alt="ORoX Bot Brand Mark" />
         </div>
       </div>

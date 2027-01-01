@@ -54,7 +54,7 @@ export function AboutManualSection() {
   return (
     <section
       id="manual"
-      className="mt-20 border-t border-[rgba(255,255,255,0.1)] pt-14 scroll-mt-24"
+      className="mt-14 sm:mt-20 border-t border-[rgba(255,255,255,0.1)] pt-10 sm:pt-14 scroll-mt-24"
     >
       {/* Official documentation header + single unified PDF download strip */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -62,7 +62,7 @@ export function AboutManualSection() {
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8B8B92]">
             {t.manual.badge}
           </p>
-          <h2 className="mt-2.5 font-heading text-3xl font-semibold tracking-[-0.03em] text-[#F3F3F0] sm:text-[38px]">
+          <h2 className="mt-2.5 font-heading text-[26px] font-semibold tracking-[-0.03em] text-[#F3F3F0] sm:text-[38px]">
             {t.manual.heading}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#8B8B92] sm:text-[15px]">
@@ -83,7 +83,7 @@ export function AboutManualSection() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <a
               href={MANUAL_PDF_URL}
               download="ORoX-Bot-User-Manual-V1.0.pdf"
@@ -112,7 +112,7 @@ export function AboutManualSection() {
       {/* Single unified two-pane documentation frame */}
       <div className="manual-frame mt-8 overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.1)] bg-[#0E0E11]">
         {/* Mobile horizontal hairline tab bar */}
-        <div className="flex overflow-x-auto border-b border-[rgba(255,255,255,0.08)] lg:hidden">
+        <div className="no-scrollbar flex overflow-x-auto border-b border-[rgba(255,255,255,0.08)] lg:hidden">
           {t.manual.chapters.map((ch, idx) => {
             const isActive = idx === active;
             return (
@@ -239,13 +239,13 @@ export function AboutManualSection() {
             </div>
 
             {/* Studio Mat Stage displaying the clean printed sheet */}
-            <div className="manual-stage flex min-h-[380px] sm:min-h-[520px] flex-1 items-center justify-center bg-[#16161A] px-4 py-6 sm:px-8 sm:py-8">
+            <div className="manual-stage flex min-h-[260px] sm:min-h-[520px] flex-1 items-center justify-center bg-[#16161A] px-3 py-4 sm:px-8 sm:py-8">
               <img
                 src={imgSrc}
                 alt={chapter.title}
                 data-testid="manual-active-image"
                 onClick={() => setZoomed(true)}
-                className="max-h-[580px] w-auto rounded-[6px] bg-white object-contain shadow-[0_14px_40px_rgba(0,0,0,0.48)] ring-1 ring-black/10 cursor-zoom-in"
+                className="max-h-[440px] sm:max-h-[580px] max-w-full w-auto rounded-[6px] bg-white object-contain shadow-[0_14px_40px_rgba(0,0,0,0.48)] ring-1 ring-black/10 cursor-zoom-in"
               />
             </div>
 

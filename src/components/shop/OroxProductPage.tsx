@@ -190,8 +190,8 @@ export function OroxProductPage() {
 
   return (
     <>
-      <div className="mx-auto max-w-[1240px] px-[28px] pt-[96px] lg:pt-[110px] pb-[80px]">
-        <nav aria-label="Breadcrumb" className="mono flex gap-[10px] mb-[26px]">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-[28px] pt-[82px] sm:pt-[96px] lg:pt-[110px] pb-[100px] lg:pb-[80px]">
+        <nav aria-label="Breadcrumb" className="mono flex gap-[10px] mb-[18px] sm:mb-[26px] text-[11px] sm:text-[12px]">
           <Link href="/" className="hover:text-[#F3F3F0] transition-colors">
             Home
           </Link>
@@ -237,7 +237,11 @@ export function OroxProductPage() {
         }
       />
 
-      <StickyBuyBar visible={stickyVisible} onAddToCart={handleAddToCart} />
+      <StickyBuyBar
+        visible={stickyVisible}
+        priceUsd={(OROX_PRODUCT.colors[colorIndex] ?? OROX_PRODUCT.colors[0]).priceUsd}
+        onAddToCart={handleAddToCart}
+      />
 
       <div
         role="status"

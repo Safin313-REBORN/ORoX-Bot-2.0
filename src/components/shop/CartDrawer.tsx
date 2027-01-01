@@ -88,8 +88,11 @@ export function CartDrawer({ onToast, onBeginCheckout }: CartDrawerProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Cart"
+        aria-hidden={!isOpen}
         className={`fixed top-0 right-0 bottom-0 w-[min(440px,100%)] bg-[#121214] border-l border-[rgba(255,255,255,0.09)] z-[100] flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-          isOpen ? "translate-x-0" : "translate-x-[102%]"
+          isOpen
+            ? "translate-x-0 visible pointer-events-auto"
+            : "translate-x-[102%] invisible pointer-events-none"
         }`}
       >
         <div className="flex justify-between items-center py-[24px] px-[26px] border-b border-[rgba(255,255,255,0.09)] text-[20px] font-medium tracking-[-0.03em]">

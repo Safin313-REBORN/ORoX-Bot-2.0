@@ -120,6 +120,7 @@ export function DayStorySection() {
 
   React.useEffect(() => {
     const onScroll = () => {
+      if (window.innerWidth < 1024) return;
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -140,13 +141,17 @@ export function DayStorySection() {
   const chapter = chapters[active] ?? chapters[0];
 
   return (
-    <section ref={sectionRef} id="story" className="relative h-[290vh]">
+    <section
+      ref={sectionRef}
+      id="story"
+      className="relative py-14 sm:py-16 lg:py-0 lg:h-[290vh] overflow-x-clip"
+    >
       <div
-        className="sticky top-0 h-screen flex items-center pt-16 transition-colors duration-700"
+        className="lg:sticky lg:top-0 lg:h-screen flex items-center lg:pt-16 transition-colors duration-700"
         style={{ backgroundColor: chapter.bgTint }}
       >
-        <div className="mx-auto max-w-[1160px] w-full px-[24px] grid grid-cols-1 lg:grid-cols-2 gap-[28px] lg:gap-[56px] items-center">
-          <div className="relative ps-[24px] lg:ps-[30px] order-2 lg:order-1">
+        <div className="mx-auto max-w-[1160px] w-full px-4 sm:px-[24px] grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-[56px] items-center">
+          <div className="relative ps-[18px] sm:ps-[24px] lg:ps-[30px] order-2 lg:order-1">
             <div className="absolute start-0 top-0 bottom-0 w-[1px] bg-[rgba(255,255,255,0.09)]" />
             <div
               className="absolute start-0 top-0 w-[1px] bg-[#F9840A] transition-all duration-500"
@@ -186,7 +191,7 @@ export function DayStorySection() {
                 }`}
               >
                 <span className="mono text-[#F9840A]">{c.time}</span>
-                <h3 className="text-[28px] lg:text-[clamp(26px,3.4vw,42px)] font-medium tracking-[-0.04em] leading-tight my-[4px]">
+                <h3 className="text-[24px] sm:text-[28px] lg:text-[clamp(26px,3.4vw,42px)] font-medium tracking-[-0.04em] leading-tight my-[4px]">
                   {c.title}
                 </h3>
                 {active === i && (
@@ -201,9 +206,9 @@ export function DayStorySection() {
           <div className="relative grid justify-items-center order-1 lg:order-2">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[320px] w-[360px] rounded-full bg-[#F9840A]/10 blur-[90px]"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[220px] w-[240px] sm:h-[320px] sm:w-[360px] rounded-full bg-[#F9840A]/10 blur-[90px]"
             />
-            <div className="relative w-full max-w-[440px] lg:max-w-[540px]">
+            <div className="relative w-full max-w-[250px] sm:max-w-[360px] lg:max-w-[540px]">
               <Robot3D
                 mood={chapter.mood}
                 yaw={chapter.yaw}

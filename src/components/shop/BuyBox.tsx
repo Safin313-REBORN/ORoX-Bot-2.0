@@ -55,7 +55,7 @@ export function BuyBox({
             {t.shop.accordions.specsRows.map(([k, v]) => (
               <div
                 key={k}
-                className="grid grid-cols-[130px_1fr] gap-[12px] py-[10px] border-b border-[rgba(255,255,255,0.09)]"
+                className="grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-1 sm:gap-[12px] py-[10px] border-b border-[rgba(255,255,255,0.09)]"
               >
                 <span className="mono">{k}</span>
                 <span className="text-[#F3F3F0]">{v}</span>
@@ -96,7 +96,7 @@ export function BuyBox({
   return (
     <div className="rv">
       <span className="mono">{t.shop.eyebrow}</span>
-      <h1 className="text-[clamp(46px,6vw,76px)] font-medium tracking-[-0.055em] leading-[0.95] mt-[12px] mb-[14px]">
+      <h1 className="text-[clamp(34px,9vw,76px)] font-medium tracking-[-0.055em] leading-[0.95] mt-[12px] mb-[14px]">
         {OROX_PRODUCT.name}
       </h1>
       <p className="text-[#8B8B92] text-[18px] font-light max-w-[420px]">
@@ -154,12 +154,12 @@ export function BuyBox({
       {/* Quantity + Add to cart */}
       <div className="my-[22px]">
         <span className="mono block mb-[12px]">{t.shop.quantity}</span>
-        <div className="flex gap-[12px] items-stretch">
+        <div className="flex flex-wrap sm:flex-nowrap gap-[10px] sm:gap-[12px] items-stretch">
           <QuantityStepper value={qty} onChange={onChangeQty} />
           <AddToCartButton
             ref={addBtnRef}
             onClick={(e) => onAddToCart(e.currentTarget)}
-            className="flex-1"
+            className="flex-1 min-w-[170px]"
           />
         </div>
       </div>

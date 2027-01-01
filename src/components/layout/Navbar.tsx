@@ -95,12 +95,12 @@ export function Navbar() {
     <>
       <nav
         aria-label="Primary navigation"
-        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-1.5 xl:gap-2.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] w-max max-w-[calc(100vw-20px)]"
+        className="fixed top-[12px] sm:top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-1.5 xl:gap-2.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] w-max max-w-[calc(100vw-20px)]"
       >
         <Link
           href="/"
           aria-label="ORoX Home"
-          className="inline-flex items-center rounded-full px-1.5 py-0 shrink-0 transition-transform hover:scale-[1.04]"
+          className="inline-flex items-center rounded-full px-1.5 py-0 shrink-0 transition-transform hover:scale-[1.04] [&_img]:!h-[34px] sm:[&_img]:!h-[42px]"
         >
           <OroxLogo variant="horizontal" height={42} />
         </Link>
@@ -203,87 +203,102 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-white/15 bg-[#121216]/90 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.55)] p-5 lg:hidden">
-          <ul className="flex flex-col gap-3 text-sm text-[#8B8B92]">
-            {links.map((l) => {
-              const active = isLinkActive(l.href);
-              return (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2 transition-colors ${
-                      active
-                        ? "bg-[#FF5B2E]/15 text-[#FF5B2E] font-medium"
-                        : "text-[#F3F3F0] hover:bg-white/5"
-                    }`}
-                  >
-                    <span>{l.label}</span>
-                    {active && (
-                      <span className="h-2 w-2 rounded-full bg-[#FF5B2E]" />
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-            <li>
-              <Link
-                href="/waitlist"
-                onClick={() => setOpen(false)}
-                className="block py-1.5"
-              >
-                {t.nav.joinWaitlist}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/features"
-                onClick={() => setOpen(false)}
-                className="block py-1.5"
-              >
-                {t.nav.featureDemos}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/how-it-works"
-                onClick={() => setOpen(false)}
-                className="block py-1.5"
-              >
-                {t.nav.howItWorks}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/faq"
-                onClick={() => setOpen(false)}
-                className="block py-1.5"
-              >
-                {t.nav.faq}
-              </Link>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  openAuthModal();
-                }}
-                className="block py-1.5 text-left text-[#26E0C7]"
-              >
-                {account
-                  ? `${t.nav.account} (${account.name})`
-                  : guestMode
-                    ? t.nav.accountViewOnly
-                    : t.nav.accountSignIn}
-              </button>
-            </li>
-          </ul>
-          <LanguageSwitcher
-            inlineMobile
-            onSelectComplete={() => setOpen(false)}
+        <>
+          <div
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] lg:hidden"
           />
-        </div>
+          <div className="fixed inset-x-3.5 top-[68px] sm:inset-x-4 sm:top-[76px] z-50 max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[22px] border border-white/15 bg-[#121216]/95 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.55)] p-4 sm:p-5 lg:hidden">
+            <ul className="flex flex-col gap-1.5 text-sm text-[#8B8B92]">
+              {links.map((l) => {
+                const active = isLinkActive(l.href);
+                return (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center justify-between rounded-xl px-3 py-2 transition-colors ${
+                        active
+                          ? "bg-[#FF5B2E]/15 text-[#FF5B2E] font-medium"
+                          : "text-[#F3F3F0] hover:bg-white/5"
+                      }`}
+                    >
+                      <span>{l.label}</span>
+                      {active && (
+                        <span className="h-2 w-2 rounded-full bg-[#FF5B2E]" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link
+                  href="/waitlist"
+                  onClick={() => setOpen(false)}
+                  className="block py-1.5"
+                >
+                  {t.nav.joinWaitlist}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/features"
+                  onClick={() => setOpen(false)}
+                  className="block py-1.5"
+                >
+                  {t.nav.featureDemos}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/how-it-works"
+                  onClick={() => setOpen(false)}
+                  className="block py-1.5"
+                >
+                  {t.nav.howItWorks}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faq"
+                  onClick={() => setOpen(false)}
+                  className="block py-1.5"
+                >
+                  {t.nav.faq}
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    openAuthModal();
+                  }}
+                  className="block py-1.5 text-left text-[#26E0C7]"
+                >
+                  {account
+                    ? `${t.nav.account} (${account.name})`
+                    : guestMode
+                      ? t.nav.accountViewOnly
+                      : t.nav.accountSignIn}
+                </button>
+              </li>
+            </ul>
+            <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between sm:hidden">
+              <span className="text-[11px] uppercase tracking-wider text-[#8B8B92]">
+                Theme
+              </span>
+              <ThemeSwitch />
+            </div>
+            <div className="mt-2">
+              <LanguageSwitcher
+                inlineMobile
+                onSelectComplete={() => setOpen(false)}
+              />
+            </div>
+          </div>
+        </>
       )}
       {!pathname.startsWith("/shop") && <CartDrawer />}
     </>

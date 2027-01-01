@@ -173,6 +173,7 @@ html.light .cur-bot-ant {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -180,7 +181,7 @@ body {
   background: var(--bg);
   color: var(--tx);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1522,6 +1523,21 @@ html.light .chat-scrollbar::-webkit-scrollbar-thumb:hover {
 .orox-eye-blink {
   animation: oroxBlink 4.2s infinite ease-in-out;
   transform-origin: center;
+}
+
+@media (max-width: 639px) {
+  .mq-outline {
+    -webkit-text-stroke: 1.5px rgba(243, 243, 240, 0.48);
+  }
+
+  html.light .mq-outline {
+    -webkit-text-stroke: 1.5px rgba(17, 21, 40, 0.48);
+  }
+
+  .bento-tile {
+    padding: 18px 20px;
+    border-radius: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
