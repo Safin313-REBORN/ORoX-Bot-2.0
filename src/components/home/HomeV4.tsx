@@ -87,26 +87,37 @@ export function HomeV4() {
 
   // IntersectionObserver for .rv fade-ups
   React.useEffect(() => {
+    const revealEl = (el: HTMLElement) => {
+      el.classList.add("in");
+      if (el.classList.contains("bento-tile")) {
+        const delay = parseFloat(el.style.getPropertyValue("--d") || "0");
+        setTimeout(() => {
+          el.classList.remove("rv", "in");
+          el.classList.add("in-done");
+        }, 1300 + delay * 1000);
+      }
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const el = entry.target as HTMLElement;
-            el.classList.add("in");
+            revealEl(el);
             io.unobserve(el);
-            if (el.classList.contains("bento-tile")) {
-              const delay = parseFloat(el.style.getPropertyValue("--d") || "0");
-              setTimeout(() => {
-                el.classList.remove("rv", "in");
-                el.classList.add("in-done");
-              }, 1300 + delay * 1000);
-            }
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.01, rootMargin: "160px 0px 160px 0px" }
     );
-    document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+    document.querySelectorAll(".rv").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 160 && rect.bottom > -160) {
+        revealEl(el as HTMLElement);
+      } else {
+        io.observe(el);
+      }
+    });
     return () => io.disconnect();
   }, []);
 
@@ -416,7 +427,7 @@ export function HomeV4() {
       <DayStorySection />
 
       {/* 9-TILE BENTO GRID */}
-      <section id="features" className="py-[64px] sm:py-[90px]">
+      <section id="features" className="scroll-mt-24 py-[64px] sm:py-[90px]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
           <p className="mono rv">{t.bento.eyebrow}</p>
           <h2 className="rv text-[clamp(30px,8vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
@@ -816,7 +827,7 @@ export function HomeV4() {
       </section>
 
       {/* SPEAK DEMO */}
-      <section id="speak" className="pt-[16px] pb-[72px] sm:pb-[130px]">
+      <section id="speak" className="scroll-mt-24 pt-[52px] sm:pt-[20px] pb-[72px] sm:pb-[130px]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
           <div className="rv grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-[60px] items-center bg-[#121214] border border-[rgba(255,255,255,0.09)] rounded-[24px] sm:rounded-[36px] p-5 sm:p-[28px] lg:p-[64px]">
             <div>
@@ -872,7 +883,7 @@ export function HomeV4() {
       <AnatomySection />
 
       {/* SPECIFICATIONS */}
-      <section id="specs" className="pt-[20px] pb-[56px]">
+      <section id="specs" className="scroll-mt-24 pt-[52px] sm:pt-[20px] pb-[56px]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px]">
           <p className="mono rv">{t.specs.eyebrow}</p>
           <h2 className="rv text-[clamp(28px,7.5vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">
@@ -893,7 +904,7 @@ export function HomeV4() {
       </section>
 
       {/* WAITLIST */}
-      <section id="join" className="py-[64px] text-center">
+      <section id="join" className="scroll-mt-24 py-[64px] text-center">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-[28px] rv">
           <p className="mono">{t.waitlist.eyebrow}</p>
           <h2 className="text-[clamp(28px,7.5vw,76px)] font-medium tracking-[-0.05em] leading-[0.98] my-[14px] mb-[18px]">

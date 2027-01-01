@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
 
 const SHOWCASE_IMAGES = [
@@ -17,7 +16,7 @@ export function ShowcaseSection() {
   const { t } = useT();
 
   return (
-    <section id="showcase" className="py-[56px] sm:py-[96px]">
+    <section id="showcase" className="scroll-mt-24 py-[56px] sm:py-[96px]">
       <div className="mx-auto max-w-[1080px] px-4 sm:px-[24px]">
         {/* 5 alternating zig-zag topic rows */}
         <div className="space-y-12 sm:space-y-24">
@@ -26,13 +25,9 @@ export function ShowcaseSection() {
             const reverseOnDesktop = index % 2 === 1;
 
             return (
-              <motion.article
+              <article
                 key={imgSrc}
                 data-showcase-row={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
                 className="grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-12 lg:gap-16"
               >
                 <div
@@ -61,7 +56,7 @@ export function ShowcaseSection() {
                     {item.desc}
                   </p>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

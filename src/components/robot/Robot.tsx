@@ -86,6 +86,7 @@ export function Robot({
     moved: number;
     sx: number;
     sy: number;
+    lastX: number;
     holdTimer?: ReturnType<typeof setTimeout>;
     heartTimer?: ReturnType<typeof setInterval>;
     flipTimer?: ReturnType<typeof setTimeout>;
@@ -98,6 +99,7 @@ export function Robot({
     moved: 0,
     sx: 0,
     sy: 0,
+    lastX: 0,
     dir: 0,
     flips: 0,
   });
@@ -124,6 +126,7 @@ export function Robot({
     g.moved = 0;
     g.sx = e.clientX;
     g.sy = e.clientY;
+    g.lastX = e.clientX;
     e.currentTarget.setPointerCapture(e.pointerId);
     setIsGrabbing(true);
 
@@ -162,8 +165,10 @@ export function Robot({
       }px) rotate(${dx * 0.04}deg)`;
     }
 
-    const s = Math.sign(e.movementX);
-    if (Math.abs(e.movementX) > 5 && s !== g.dir) {
+    const deltaX = e.clientX - g.lastX;
+    g.lastX = e.clientX;
+    const s = Math.sign(deltaX);
+    if (Math.abs(deltaX) > 5 && s !== g.dir) {
       g.dir = s;
       g.flips += 1;
       if (g.flipTimer) clearTimeout(g.flipTimer);
@@ -226,7 +231,7 @@ export function Robot({
 
       {view === "clock" && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-[#F6EFD9]">
-          <div className="text-[27cqw] font-medium tracking-[-0.05em] leading-none">
+          <div className="text-[clamp(22px,26cqw,52px)] font-medium tracking-[-0.05em] leading-none">
             {now
               ? now.toLocaleTimeString([], {
                   hour: "2-digit",
@@ -235,7 +240,7 @@ export function Robot({
                 })
               : "08:30"}
           </div>
-          <div className="text-[7cqw] opacity-55 mt-[3cqw]">
+          <div className="text-[clamp(10px,7.5cqw,16px)] opacity-55 mt-[3px]">
             {now
               ? now.toLocaleDateString([], {
                   weekday: "short",
@@ -251,7 +256,7 @@ export function Robot({
         <div className="absolute inset-0 flex flex-col items-center justify-center text-[#F6EFD9]">
           <svg
             viewBox="0 0 60 60"
-            className="w-[28cqw] mb-[2cqw]"
+            className="w-[28%] mb-[2px]"
             aria-hidden="true"
           >
             <circle cx="30" cy="30" r="11" fill="#FFD23F" />
@@ -259,10 +264,10 @@ export function Robot({
               <path d="M30 6v7M30 47v7M6 30h7M47 30h7M13 13l5 5M42 42l5 5M47 13l-5 5M18 42l-5 5" />
             </g>
           </svg>
-          <div className="text-[27cqw] font-medium tracking-[-0.05em] leading-none">
+          <div className="text-[clamp(22px,26cqw,52px)] font-medium tracking-[-0.05em] leading-none">
             28°
           </div>
-          <div className="text-[7cqw] opacity-55 mt-[3cqw]">Sunny</div>
+          <div className="text-[clamp(10px,7.5cqw,16px)] opacity-55 mt-[3px]">Sunny</div>
         </div>
       )}
     </div>

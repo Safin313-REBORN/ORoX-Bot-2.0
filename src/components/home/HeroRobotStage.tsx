@@ -48,6 +48,7 @@ function HeroSquadScene({
     down: false,
     held: false,
     sx: 0,
+    lastX: 0,
     moved: 0,
     flips: 0,
     dir: 0,
@@ -212,6 +213,7 @@ function HeroSquadScene({
       s.held = false;
       s.moved = 0;
       s.sx = e.clientX;
+      s.lastX = e.clientX;
       (
         e.target as { setPointerCapture?: (id: number) => void }
       )?.setPointerCapture?.(e.pointerId);
@@ -227,13 +229,15 @@ function HeroSquadScene({
         navigator.vibrate?.([30, 30, 30, 30]);
       }, 650);
     },
-    onPointerMove: (e: { clientX: number; movementX: number }) => {
+    onPointerMove: (e: { clientX: number }) => {
       const s = st.current;
       if (!s.down) return;
       s.moved = Math.max(s.moved, Math.abs(e.clientX - s.sx));
       if (s.moved > 10) clearTimeout(hold.current);
-      const dir = Math.sign(e.movementX);
-      if (Math.abs(e.movementX) > 5 && dir !== s.dir) {
+      const deltaX = e.clientX - s.lastX;
+      s.lastX = e.clientX;
+      const dir = Math.sign(deltaX);
+      if (Math.abs(deltaX) > 5 && dir !== s.dir) {
         s.dir = dir;
         s.flips++;
         clearTimeout(s.ft);

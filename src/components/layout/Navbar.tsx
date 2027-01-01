@@ -159,7 +159,7 @@ export function Navbar() {
               id="cartb"
               onClick={openCart}
               aria-label={t.nav.openCart}
-              className={`relative inline-flex h-[34px] items-center gap-1.5 px-3 rounded-full border border-[rgba(255,255,255,0.12)] text-[12.5px] xl:text-[13px] leading-none text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex h-[34px] items-center gap-1.5 px-2.5 sm:px-3 rounded-full border border-[rgba(255,255,255,0.12)] text-[12px] sm:text-[12.5px] xl:text-[13px] leading-none text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 popping ? "cart-pop" : ""
               }`}
             >
@@ -172,7 +172,7 @@ export function Navbar() {
             <Link
               href="/waitlist"
               aria-current={pathname === "/waitlist" ? "page" : undefined}
-              className={`v4-btn inline-flex h-[34px] items-center gap-1.5 px-3.5 rounded-full font-medium text-[12.5px] xl:text-[13px] leading-none transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
+              className={`v4-btn inline-flex h-[34px] items-center gap-1.5 px-2.5 sm:px-3.5 rounded-full font-medium text-[12px] sm:text-[12.5px] xl:text-[13px] leading-none transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
                 pathname === "/waitlist"
                   ? "bg-[#FF5B2E] text-white shadow-[0_6px_18px_rgba(255,91,46,0.35)]"
                   : "bg-[#F3F3F0] text-[#0A0A0B]"
@@ -188,6 +188,10 @@ export function Navbar() {
 
           <div className="hidden sm:flex items-center">
             <LanguageSwitcher />
+          </div>
+
+          <div className="flex sm:hidden items-center">
+            <LanguageSwitcher compact />
           </div>
 
           <button
@@ -209,7 +213,7 @@ export function Navbar() {
             aria-hidden="true"
             className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px] lg:hidden"
           />
-          <div className="fixed inset-x-3.5 top-[68px] sm:inset-x-4 sm:top-[76px] z-50 max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[22px] border border-white/15 bg-[#121216]/95 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.55)] p-4 sm:p-5 lg:hidden">
+          <div className="mobile-nav-drawer fixed inset-x-3.5 top-[68px] sm:inset-x-4 sm:top-[76px] z-50 max-h-[calc(100dvh-84px)] overflow-y-auto rounded-[22px] border border-white/15 bg-[#111115] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_24px_60px_rgba(0,0,0,0.75)] p-4 sm:p-5 lg:hidden">
             <ul className="flex flex-col gap-1.5 text-sm text-[#8B8B92]">
               {links.map((l) => {
                 const active = isLinkActive(l.href);
@@ -268,20 +272,27 @@ export function Navbar() {
                   {t.nav.faq}
                 </Link>
               </li>
-              <li>
+              <li className="pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     setOpen(false);
                     openAuthModal();
                   }}
-                  className="block py-1.5 text-left text-[#26E0C7]"
+                  className={`inline-flex h-[38px] w-full items-center justify-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors cursor-pointer ${
+                    account
+                      ? "border-[#F9840A]/50 bg-[#F9840A]/12 text-[#F3F3F0]"
+                      : "border-[rgba(255,255,255,0.14)] bg-white/[0.04] text-[#F3F3F0] hover:border-[#F9840A]/50 hover:bg-white/[0.08]"
+                  }`}
                 >
-                  {account
-                    ? `${t.nav.account} (${account.name})`
-                    : guestMode
-                      ? t.nav.accountViewOnly
-                      : t.nav.accountSignIn}
+                  <User className="h-3.5 w-3.5 text-[#F9840A]" />
+                  <span>
+                    {account
+                      ? `${t.nav.account} (${account.name})`
+                      : guestMode
+                        ? t.nav.accountViewOnly
+                        : t.nav.accountSignIn}
+                  </span>
                 </button>
               </li>
             </ul>

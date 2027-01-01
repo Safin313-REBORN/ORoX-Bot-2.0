@@ -62,11 +62,11 @@ export default function FeaturesPage() {
   const secs = String(focusSec % 60).padStart(2, "0");
 
   return (
-    <div className="mx-auto max-w-[1120px] px-5 pt-28 pb-16">
+    <div className="mx-auto max-w-[1120px] px-4 sm:px-5 pt-24 sm:pt-28 pb-16">
       <Badge variant="mint" className="mb-3">
         All 9 Capabilities
       </Badge>
-      <h1 className="font-heading text-4xl font-bold text-orox-text sm:text-5xl">
+      <h1 className="font-heading text-3xl font-bold text-orox-text sm:text-5xl">
         Interactive feature demos
       </h1>
       <p className="mt-3 max-w-2xl text-base text-orox-muted">
@@ -102,7 +102,7 @@ export default function FeaturesPage() {
               {m.label}
             </button>
           ))}
-          <i className="w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[4px]" />
+          <i className="hidden sm:block w-[1px] bg-[rgba(255,255,255,0.09)] my-[4px] mx-[4px]" />
           {STUDIO_VIEWS.map((v) => (
             <button
               key={v.id}

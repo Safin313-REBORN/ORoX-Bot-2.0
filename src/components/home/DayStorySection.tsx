@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Robot3D, type Mood, type RobotLightRig } from "@/components/robot/Robot3DClient";
 import { useT } from "@/lib/i18n";
 
@@ -107,7 +108,9 @@ const CHAPTER_CONFIGS: StoryChapterConfig[] = [
 export function DayStorySection() {
   const { t } = useT();
   const sectionRef = React.useRef<HTMLElement>(null);
+  const swipeStartX = React.useRef<number | null>(null);
   const [active, setActive] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
 
   const chapters = React.useMemo(
     () =>
@@ -138,13 +141,28 @@ export function DayStorySection() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [chapters.length]);
 
+  // Mobile auto-cycle across all 6 chapters unless user selects/swipes manually
+  React.useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      if (window.innerWidth >= 1024) return;
+      setActive((i) => (i + 1) % chapters.length);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [paused, chapters.length]);
+
+  const selectChapter = (idx: number) => {
+    setPaused(true);
+    setActive((idx + chapters.length) % chapters.length);
+  };
+
   const chapter = chapters[active] ?? chapters[0];
 
   return (
     <section
       ref={sectionRef}
       id="story"
-      className="relative py-14 sm:py-16 lg:py-0 lg:h-[290vh] overflow-x-clip"
+      className="relative scroll-mt-24 pt-20 pb-14 sm:pt-20 sm:pb-16 lg:py-0 lg:h-[290vh] overflow-x-clip"
     >
       <div
         className="lg:sticky lg:top-0 lg:h-screen flex items-center lg:pt-16 transition-colors duration-700"
@@ -162,28 +180,52 @@ export function DayStorySection() {
 
             <p className="mono mb-3 text-[#F9840A]">{t.dayStory.eyebrow}</p>
 
-            {/* Mobile / tablet chapter pills */}
-            <div className="mb-4 flex flex-wrap gap-1.5 lg:hidden">
-              {chapters.map((c, i) => (
+            {/* Mobile / tablet chapter pills + Prev/Next controls */}
+            <div className="mb-4 flex flex-col gap-2.5 lg:hidden">
+              <div className="flex flex-wrap gap-1.5">
+                {chapters.map((c, i) => (
+                  <button
+                    key={`${i}-${c.time}`}
+                    type="button"
+                    onClick={() => selectChapter(i)}
+                    className={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+                      active === i
+                        ? "bg-[#F9840A] text-[#0A0A0B] font-semibold"
+                        : "border border-[rgba(255,255,255,0.12)] text-[#8B8B92]"
+                    }`}
+                  >
+                    {c.time}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
                 <button
-                  key={`${i}-${c.time}`}
                   type="button"
-                  onClick={() => setActive(i)}
-                  className={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
-                    active === i
-                      ? "bg-[#F9840A] text-[#0A0A0B] font-semibold"
-                      : "border border-[rgba(255,255,255,0.12)] text-[#8B8B92]"
-                  }`}
+                  aria-label="Previous chapter"
+                  onClick={() => selectChapter(active - 1)}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(255,255,255,0.14)] text-[#F3F3F0] hover:border-[#F9840A]/60 cursor-pointer"
                 >
-                  {c.time}
+                  <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
-              ))}
+                <span className="font-mono text-[10px] tabular-nums text-[#8B8B92]">
+                  {String(active + 1).padStart(2, "0")} /{" "}
+                  {String(chapters.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next chapter"
+                  onClick={() => selectChapter(active + 1)}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(255,255,255,0.14)] text-[#F3F3F0] hover:border-[#F9840A]/60 cursor-pointer"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
 
             {chapters.map((c, i) => (
               <div
                 key={`${i}-${c.time}`}
-                onClick={() => setActive(i)}
+                onClick={() => selectChapter(i)}
                 className={`py-[8px] lg:py-[11px] transition-all duration-500 cursor-pointer ${
                   active === i
                     ? "opacity-100 translate-x-0"
@@ -203,7 +245,20 @@ export function DayStorySection() {
             ))}
           </div>
 
-          <div className="relative grid justify-items-center order-1 lg:order-2">
+          <div
+            onPointerDown={(e) => {
+              swipeStartX.current = e.clientX;
+            }}
+            onPointerUp={(e) => {
+              if (swipeStartX.current === null) return;
+              const dx = e.clientX - swipeStartX.current;
+              swipeStartX.current = null;
+              if (Math.abs(dx) > 45 && window.innerWidth < 1024) {
+                selectChapter(active + (dx < 0 ? 1 : -1));
+              }
+            }}
+            className="relative grid justify-items-center order-1 lg:order-2 touch-pan-y"
+          >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[220px] w-[240px] sm:h-[320px] sm:w-[360px] rounded-full bg-[#F9840A]/10 blur-[90px]"

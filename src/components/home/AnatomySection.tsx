@@ -145,7 +145,7 @@ const BACK_CALLOUTS: CalloutSpec[] = [
     labelX: 154,
     labelY: 286,
     align: "right",
-    maxWidthPx: 140,
+    maxWidthPx: 155,
   },
   {
     key: "back-battery",
@@ -572,6 +572,8 @@ function DiagramCard({
                     : "translate(0%, -50%)",
               }}
               className={`anatomy-label absolute px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[12px] md:text-[13px] font-medium leading-[1.15] transition-colors cursor-pointer ${
+                label.length <= 10 ? "whitespace-nowrap" : ""
+              } ${
                 c.align === "right" ? "text-right" : "text-left"
               } ${
                 active
@@ -634,7 +636,7 @@ export function AnatomySection() {
   const activePart = t.anatomy.parts[selected];
 
   return (
-    <section id="anatomy" className="py-[64px] sm:py-[100px]">
+    <section id="anatomy" className="scroll-mt-24 py-[64px] sm:py-[100px]">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-[28px]">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>

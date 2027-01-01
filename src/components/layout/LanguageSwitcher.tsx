@@ -203,7 +203,7 @@ export function LanguageSwitcher({
         className={`lang-trigger inline-flex items-center gap-1.5 rounded-full border text-[12.5px] xl:text-[13px] leading-none text-[#F3F3F0] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 cursor-pointer whitespace-nowrap ${
           floating
             ? "lang-trigger-floating bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] px-3.5 py-2"
-            : `h-[34px] border-[rgba(255,255,255,0.12)] ${compact ? "px-2" : "px-3"}`
+            : `h-[34px] border-[rgba(255,255,255,0.12)] ${compact ? "w-[34px] justify-center px-0 sm:w-auto sm:px-3" : "px-3"}`
         } ${open ? "border-[#FF5B2E]/50 bg-[rgba(255,255,255,0.08)]" : ""}`}
       >
         <Globe className="h-3.5 w-3.5 text-[#F9840A] shrink-0" />
@@ -214,7 +214,7 @@ export function LanguageSwitcher({
           {meta.nativeName}
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-[#8B8B92] transition-transform duration-200 ${
+          className={`${compact ? "hidden sm:inline-block" : ""} h-3.5 w-3.5 text-[#8B8B92] transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -225,7 +225,7 @@ export function LanguageSwitcher({
           role="listbox"
           aria-label={t.nav.languageLabel}
           dir="ltr"
-          className="lang-menu absolute right-0 top-[calc(100%+12px)] z-[70] w-[215px] rounded-[18px] border border-white/15 bg-[#141418]/95 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+          className="lang-menu absolute right-[-40px] sm:right-0 top-[calc(100%+12px)] z-[70] w-[215px] rounded-[18px] border border-white/15 bg-[#141418]/95 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
         >
           {LANGUAGES.map((item) => {
             const active = item.code === lang;
