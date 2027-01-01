@@ -95,7 +95,7 @@ export function Navbar() {
     <>
       <nav
         aria-label="Primary navigation"
-        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-1.5 md:gap-2.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] w-max max-w-[calc(100vw-20px)]"
+        className="fixed top-[18px] left-1/2 -translate-x-1/2 z-50 flex items-center justify-between gap-1.5 xl:gap-2.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] w-max max-w-[calc(100vw-20px)]"
       >
         <Link
           href="/"
@@ -116,7 +116,7 @@ export function Navbar() {
                     if (l.href.startsWith("/#")) setActiveSection(l.href);
                   }}
                   aria-current={active ? "page" : undefined}
-                  className={`nav-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-medium transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:text-[#F3F3F0] ${
+                  className={`nav-pill inline-flex items-center gap-1.5 rounded-full px-2 xl:px-2.5 py-1.5 text-[12.5px] xl:text-[13px] font-medium transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:text-[#F3F3F0] ${
                     active
                       ? "nav-pill-active bg-[#FF5B2E]/15 text-[#FF5B2E] border border-[#FF5B2E]/35 shadow-[0_0_12px_rgba(255,91,46,0.18)]"
                       : "border border-transparent"
@@ -137,7 +137,7 @@ export function Navbar() {
             type="button"
             onClick={() => openAuthModal()}
             aria-label={t.nav.account}
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#F9840A]/50 cursor-pointer whitespace-nowrap ${
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 xl:px-3 py-1.5 text-[12.5px] xl:text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#F9840A]/50 cursor-pointer whitespace-nowrap ${
               account
                 ? "border-[#F9840A]/50 bg-[#F9840A]/10 text-[#F3F3F0]"
                 : "border-[rgba(255,255,255,0.12)] text-[#F3F3F0]"
@@ -172,7 +172,7 @@ export function Navbar() {
             <Link
               href="/waitlist"
               aria-current={pathname === "/waitlist" ? "page" : undefined}
-              className={`v4-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
+              className={`v4-btn inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-full font-medium text-[12.5px] xl:text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
                 pathname === "/waitlist"
                   ? "bg-[#FF5B2E] text-white shadow-[0_6px_18px_rgba(255,91,46,0.35)]"
                   : "bg-[#F3F3F0] text-[#0A0A0B]"
@@ -186,6 +186,10 @@ export function Navbar() {
             <ThemeSwitch />
           </div>
 
+          <div className="hidden sm:flex items-center">
+            <LanguageSwitcher />
+          </div>
+
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -197,10 +201,6 @@ export function Navbar() {
           </button>
         </div>
       </nav>
-
-      <div className="fixed top-[22px] right-4 lg:right-6 z-50 hidden sm:flex items-center">
-        <LanguageSwitcher floating />
-      </div>
 
       {open && (
         <div className="fixed inset-x-4 top-[76px] z-50 rounded-[24px] border border-white/15 bg-[#121216]/90 backdrop-blur-2xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_rgba(0,0,0,0.55)] p-5 lg:hidden">
