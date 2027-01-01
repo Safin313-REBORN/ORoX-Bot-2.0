@@ -113,10 +113,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/blog"
+                  href="/gallery"
                   className="hover:text-[#F3F3F0] transition-colors"
                 >
-                  {t.footer.links.updatesBlog}
+                  {t.footer.links.gallery}
                 </Link>
               </li>
               <li>

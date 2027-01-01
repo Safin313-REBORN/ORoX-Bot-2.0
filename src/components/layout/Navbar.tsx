@@ -32,7 +32,7 @@ export function Navbar() {
       { href: "/#features", label: t.nav.features },
       { href: "/shop/orox", label: t.nav.shop },
       { href: "/about", label: t.nav.about },
-      { href: "/blog", label: t.nav.updates },
+      { href: "/gallery", label: t.nav.gallery },
     ],
     [t]
   );
@@ -76,7 +76,7 @@ export function Navbar() {
         (href === "/#features" && pathname === "/features")
       );
     }
-    if (href === "/blog") return pathname.startsWith("/blog");
+    if (href === "/gallery") return pathname.startsWith("/gallery");
     if (href === "/shop/orox") return pathname.startsWith("/shop");
     return pathname === href;
   }

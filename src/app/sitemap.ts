@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/faq",
     "/contact",
+    "/gallery",
     "/blog",
     "/blog/meet-orox-tiny-desk-buddy",
     "/blog/designing-offline-first-emotions",

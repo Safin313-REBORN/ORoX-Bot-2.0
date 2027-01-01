@@ -223,9 +223,9 @@ const INTENT_RULES: IntentRule[] = [
     ],
     phrases: ["customer gallery", "post review"],
     replies: [
-      "Check out our Updates & Customer Gallery on /blog—sign in to upload your desk setup and rate ORoX up to 5 stars!",
+      "Check out our official photography & Community Gallery on /gallery—sign in to upload your desk setup and rate ORoX up to 5 stars!",
     ],
-    links: [{ label: "Updates & Gallery", href: "/blog" }],
+    links: [{ label: "Gallery", href: "/gallery" }],
     suggestions: ["What is ORoX?", "Account & login?"],
   },
   {
@@ -360,7 +360,7 @@ const INTENT_RULES: IntentRule[] = [
       { label: "About ORoX", href: "/about" },
       { label: "Terms & License", href: "/terms" },
     ],
-    suggestions: ["How can I contact you?", "Updates & Gallery?"],
+    suggestions: ["How can I contact you?", "ORoX Gallery?"],
   },
 ];
 

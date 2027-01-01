@@ -41,7 +41,7 @@ export interface TranslationDictionary {
     features: string;
     shop: string;
     about: string;
-    updates: string;
+    gallery: string;
     account: string;
     viewOnly: string;
     cart: string;
@@ -226,7 +226,7 @@ export interface TranslationDictionary {
       joinWaitlist: string;
       trackOrder: string;
       aboutOrox: string;
-      updatesBlog: string;
+      gallery: string;
       faq: string;
       contactUs: string;
       privacy: string;
