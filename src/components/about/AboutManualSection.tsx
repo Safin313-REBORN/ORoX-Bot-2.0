@@ -6,9 +6,10 @@ import {
   ChevronRight,
   Download,
   ExternalLink,
+  FileText,
+  Maximize2,
   X,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { useT } from "@/lib/i18n";
 
 const MANUAL_PDF_URL = "/downloads/ORoX-Bot-User-Manual-V1.0.pdf";
@@ -34,6 +35,7 @@ export function AboutManualSection() {
   const total = MANUAL_PAGES.length;
   const chapter = t.manual.chapters[active] ?? t.manual.chapters[0];
   const imgSrc = MANUAL_PAGES[active] ?? MANUAL_PAGES[0];
+  const progressPct = ((active + 1) / total) * 100;
 
   React.useEffect(() => {
     if (!zoomed) return;
@@ -50,196 +52,215 @@ export function AboutManualSection() {
   const goNext = () => setActive((i) => (i < total - 1 ? i + 1 : i));
 
   return (
-    <section id="manual" className="mt-16 scroll-mt-28">
-      {/* Header + Download actions */}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <Badge variant="mint" className="mb-3">
+    <section
+      id="manual"
+      className="mt-20 border-t border-[rgba(255,255,255,0.1)] pt-14 scroll-mt-24"
+    >
+      {/* Official documentation header + single unified PDF download strip */}
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8B8B92]">
             {t.manual.badge}
-          </Badge>
-          <h2 className="font-heading text-3xl font-bold text-orox-text sm:text-4xl">
+          </p>
+          <h2 className="mt-2.5 font-heading text-3xl font-semibold tracking-[-0.03em] text-[#F3F3F0] sm:text-[38px]">
             {t.manual.heading}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-orox-muted sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#8B8B92] sm:text-[15px]">
             {t.manual.subtitle}
           </p>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[#F9840A]">
-            {t.manual.metaInfo}
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a
-            href={MANUAL_PDF_URL}
-            download="ORoX-Bot-User-Manual-V1.0.pdf"
-            data-testid="manual-download-btn"
-            className="inline-flex h-[42px] items-center gap-2 rounded-full bg-[#FF5B2E] px-5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(255,91,46,0.28)] transition-colors hover:bg-[#ff7448]"
-          >
-            <Download className="h-4 w-4 shrink-0" />
-            <span>{t.manual.downloadPdf}</span>
-          </a>
-          <a
-            href={MANUAL_PDF_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="manual-open-pdf"
-            className="inline-flex h-[42px] items-center gap-2 rounded-full border border-orox-border bg-orox-card px-4 text-sm font-medium text-orox-text transition-colors hover:border-[#F9840A]/50 hover:text-[#F9840A]"
-          >
-            <ExternalLink className="h-4 w-4 shrink-0" />
-            <span>{t.manual.openPdf}</span>
-          </a>
-        </div>
-      </div>
+        <div className="manual-download-box flex flex-col gap-3 rounded-[12px] border border-[rgba(255,255,255,0.1)] bg-[#0E0E11] px-4 py-3.5 sm:flex-row sm:items-center sm:gap-5">
+          <div className="flex items-center gap-3 min-w-0">
+            <FileText className="h-5 w-5 shrink-0 text-[#8B8B92]" strokeWidth={1.6} />
+            <div className="min-w-0">
+              <p className="truncate text-[13px] font-medium text-[#F3F3F0]">
+                ORoX-Bot-User-Manual-V1.0.pdf
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8B8B92]">
+                {t.manual.metaInfo} · 1.2 MB
+              </p>
+            </div>
+          </div>
 
-      {/* Mobile horizontal scrollable chapter pills */}
-      <div className="mt-7 flex gap-2 overflow-x-auto pb-2 lg:hidden">
-        {t.manual.chapters.map((ch, idx) => {
-          const isActive = idx === active;
-          return (
-            <button
-              key={`mob-${idx}`}
-              type="button"
-              onClick={() => setActive(idx)}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                isActive
-                  ? "border-[#F9840A] bg-[#F9840A]/15 text-[#F9840A]"
-                  : "border-orox-border bg-orox-card text-orox-muted hover:text-orox-text"
-              }`}
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={MANUAL_PDF_URL}
+              download="ORoX-Bot-User-Manual-V1.0.pdf"
+              data-testid="manual-download-btn"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-[8px] bg-[#F3F3F0] px-3.5 text-[12.5px] font-medium text-[#0A0A0B] transition-colors hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap"
             >
-              {String(idx + 1).padStart(2, "0")} · {ch.title}
-            </button>
-          );
-        })}
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span>{t.manual.downloadPdf}</span>
+            </a>
+            <a
+              href={MANUAL_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="manual-open-pdf"
+              aria-label={t.manual.openPdf}
+              title={t.manual.openPdf}
+              className="inline-flex h-[34px] items-center gap-1 rounded-[8px] border border-[rgba(255,255,255,0.12)] px-2.5 text-[12.5px] font-medium text-[#8B8B92] transition-colors hover:border-[rgba(255,255,255,0.28)] hover:text-[#F3F3F0] whitespace-nowrap"
+            >
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">{t.manual.openPdf}</span>
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Interactive Reader Grid */}
-      <div className="mt-4 lg:mt-8 grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-6 items-start">
-        {/* Desktop Chapter Sidebar */}
-        <div
-          data-testid="manual-chapters"
-          className="hidden lg:grid gap-2"
-        >
+      {/* Single unified two-pane documentation frame */}
+      <div className="manual-frame mt-8 overflow-hidden rounded-[14px] border border-[rgba(255,255,255,0.1)] bg-[#0E0E11]">
+        {/* Mobile horizontal hairline tab bar */}
+        <div className="flex overflow-x-auto border-b border-[rgba(255,255,255,0.08)] lg:hidden">
           {t.manual.chapters.map((ch, idx) => {
             const isActive = idx === active;
             return (
               <button
-                key={`desk-${idx}`}
+                key={`mob-${idx}`}
                 type="button"
-                data-manual-page={idx}
-                aria-pressed={isActive}
                 onClick={() => setActive(idx)}
-                className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-start transition-all cursor-pointer ${
+                className={`shrink-0 border-b-2 px-4 py-3 text-[12.5px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "border-[#F9840A] bg-[#F9840A]/12 text-orox-text shadow-[0_0_20px_rgba(249,132,10,0.14)]"
-                    : "border-orox-border bg-orox-card text-orox-muted hover:border-white/25 hover:text-orox-text"
+                    ? "border-[#FF5B2E] text-[#F3F3F0] bg-white/[0.03]"
+                    : "border-transparent text-[#8B8B92] hover:text-[#F3F3F0]"
                 }`}
               >
-                <span
-                  className={`font-mono text-[11px] font-semibold shrink-0 ${
-                    isActive ? "text-[#F9840A]" : "text-orox-muted"
-                  }`}
-                >
+                <span className="mr-1.5 font-mono text-[10px] tabular-nums opacity-70">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="text-sm font-medium leading-snug">
-                  {ch.title}
-                </span>
+                {ch.title}
               </button>
             );
           })}
         </div>
 
-        {/* Right Page Viewer Card */}
-        <div className="rounded-[24px] border border-orox-border bg-orox-card p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#F9840A]">
-                {t.manual.pageLabel} {active + 1} / {total}
-              </p>
-              <h3 className="mt-0.5 text-lg font-semibold text-orox-text">
-                {chapter.title}
-              </h3>
+        <div className="grid grid-cols-1 lg:grid-cols-[272px_1fr]">
+          {/* Desktop Table of Contents Rail */}
+          <aside
+            data-testid="manual-chapters"
+            aria-label="Manual table of contents"
+            className="hidden lg:flex lg:flex-col border-e border-[rgba(255,255,255,0.08)]"
+          >
+            <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] px-5 py-3.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6E6E76]">
+              <span>Contents</span>
+              <span className="tabular-nums">{total} pages</span>
             </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                data-testid="manual-prev"
-                onClick={goPrev}
-                disabled={active === 0}
-                aria-label={t.manual.prev}
-                className="inline-flex h-9 items-center gap-1 rounded-full border border-orox-border px-3 text-xs font-medium text-orox-text transition-colors hover:border-[#F9840A]/50 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span className="hidden sm:inline">{t.manual.prev}</span>
-              </button>
-              <button
-                type="button"
-                data-testid="manual-next"
-                onClick={goNext}
-                disabled={active === total - 1}
-                aria-label={t.manual.next}
-                className="inline-flex h-9 items-center gap-1 rounded-full border border-orox-border px-3 text-xs font-medium text-orox-text transition-colors hover:border-[#F9840A]/50 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
-              >
-                <span className="hidden sm:inline">{t.manual.next}</span>
-                <ChevronRight className="h-4 w-4" />
-              </button>
+            <div className="divide-y divide-[rgba(255,255,255,0.05)]">
+              {t.manual.chapters.map((ch, idx) => {
+                const isActive = idx === active;
+                return (
+                  <button
+                    key={`desk-${idx}`}
+                    type="button"
+                    data-manual-page={idx}
+                    aria-pressed={isActive}
+                    onClick={() => setActive(idx)}
+                    className={`manual-toc-item flex w-full items-baseline gap-3 border-s-2 px-5 py-3.5 text-start transition-colors cursor-pointer ${
+                      isActive
+                        ? "manual-toc-active border-s-[#FF5B2E] bg-white/[0.04] text-[#F3F3F0]"
+                        : "border-s-transparent text-[#8B8B92] hover:bg-white/[0.02] hover:text-[#F3F3F0]"
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[11px] tabular-nums shrink-0 ${
+                        isActive ? "text-[#FF5B2E]" : "text-[#6E6E76]"
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[13px] font-medium leading-snug">
+                      {ch.title}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </aside>
 
-          {/* White page stage for crisp printed-manual readability */}
-          <div className="flex min-h-[340px] sm:min-h-[460px] items-center justify-center overflow-hidden rounded-2xl bg-white p-2 sm:p-4">
-            <img
-              src={imgSrc}
-              alt={chapter.title}
-              data-testid="manual-active-image"
-              onClick={() => setZoomed(true)}
-              className="max-h-[600px] w-auto rounded-xl object-contain cursor-zoom-in transition-transform duration-300 hover:scale-[1.01]"
-            />
-          </div>
+          {/* Document Viewer Pane */}
+          <div className="flex min-w-0 flex-col">
+            {/* Minimal Viewer Toolbar */}
+            <div className="relative flex items-center justify-between gap-4 border-b border-[rgba(255,255,255,0.08)] px-4 py-3 sm:px-6">
+              <div className="flex min-w-0 items-baseline gap-3">
+                <span className="font-mono text-[11px] tabular-nums text-[#8B8B92] shrink-0">
+                  {String(active + 1).padStart(2, "0")} /{" "}
+                  {String(total).padStart(2, "0")}
+                </span>
+                <h3 className="truncate text-[14px] font-semibold tracking-[-0.01em] text-[#F3F3F0]">
+                  {chapter.title}
+                </h3>
+              </div>
 
-          {/* Chapter summary & quick download */}
-          <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-orox-border bg-black/15 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <p
-              data-testid="manual-active-summary"
-              className="text-xs sm:text-sm leading-relaxed text-orox-muted"
-            >
-              {chapter.summary}
-            </p>
-            <a
-              href={MANUAL_PDF_URL}
-              download="ORoX-Bot-User-Manual-V1.0.pdf"
-              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#F9840A] hover:underline"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>PDF</span>
-            </a>
-          </div>
-
-          {/* 10-page thumbnail strip */}
-          <div className="mt-4 grid grid-cols-5 sm:grid-cols-10 gap-2">
-            {MANUAL_PAGES.map((thumb, idx) => {
-              const isActive = idx === active;
-              return (
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
-                  key={thumb}
                   type="button"
-                  aria-label={`${t.manual.pageLabel} ${idx + 1}: ${t.manual.chapters[idx].title}`}
-                  onClick={() => setActive(idx)}
-                  className={`overflow-hidden rounded-lg border-2 bg-white p-0.5 transition-all cursor-pointer ${
-                    isActive
-                      ? "border-[#FF5B2E] scale-[1.04]"
-                      : "border-transparent opacity-65 hover:opacity-100"
-                  }`}
+                  data-testid="manual-prev"
+                  onClick={goPrev}
+                  disabled={active === 0}
+                  aria-label={t.manual.prev}
+                  title={t.manual.prev}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.1)] text-[#F3F3F0] transition-colors hover:border-[rgba(255,255,255,0.28)] hover:bg-white/[0.05] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <img
-                    src={thumb}
-                    alt=""
-                    className="aspect-[3/4] w-full rounded object-cover"
-                  />
+                  <ChevronLeft className="h-4 w-4" />
                 </button>
-              );
-            })}
+                <button
+                  type="button"
+                  data-testid="manual-next"
+                  onClick={goNext}
+                  disabled={active === total - 1}
+                  aria-label={t.manual.next}
+                  title={t.manual.next}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.1)] text-[#F3F3F0] transition-colors hover:border-[rgba(255,255,255,0.28)] hover:bg-white/[0.05] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomed(true)}
+                  aria-label="Zoom page"
+                  title="Zoom page"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[rgba(255,255,255,0.1)] text-[#8B8B92] transition-colors hover:border-[rgba(255,255,255,0.28)] hover:bg-white/[0.05] hover:text-[#F3F3F0] cursor-pointer"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              {/* Subtle 2px hairline progress track */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
+              >
+                <div
+                  className="h-full bg-[#FF5B2E] transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Studio Mat Stage displaying the clean printed sheet */}
+            <div className="manual-stage flex min-h-[380px] sm:min-h-[520px] flex-1 items-center justify-center bg-[#16161A] px-4 py-6 sm:px-8 sm:py-8">
+              <img
+                src={imgSrc}
+                alt={chapter.title}
+                data-testid="manual-active-image"
+                onClick={() => setZoomed(true)}
+                className="max-h-[580px] w-auto rounded-[6px] bg-white object-contain shadow-[0_14px_40px_rgba(0,0,0,0.48)] ring-1 ring-black/10 cursor-zoom-in"
+              />
+            </div>
+
+            {/* Restrained Caption Footer */}
+            <div className="flex flex-col gap-2 border-t border-[rgba(255,255,255,0.08)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <p
+                data-testid="manual-active-summary"
+                className="text-[13px] leading-relaxed text-[#8B8B92]"
+              >
+                {chapter.summary}
+              </p>
+              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] tabular-nums text-[#6E6E76]">
+                {t.manual.pageLabel} {active + 1} / {total}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -251,21 +272,21 @@ export function AboutManualSection() {
           aria-modal="true"
           aria-label={chapter.title}
           onClick={() => setZoomed(false)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
         >
           <button
             type="button"
             onClick={() => setZoomed(false)}
             aria-label="Close zoom"
-            className="fixed top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white hover:bg-[#FF5B2E] transition-colors cursor-pointer"
+            className="fixed top-5 right-5 flex h-9 w-9 items-center justify-center rounded-[8px] border border-white/20 bg-black/70 text-white transition-colors hover:bg-[#FF5B2E] cursor-pointer"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
           <img
             src={imgSrc}
             alt={chapter.title}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[92vh] max-w-[94vw] rounded-2xl bg-white p-2 object-contain shadow-2xl"
+            className="max-h-[92vh] max-w-[94vw] rounded-[6px] bg-white object-contain shadow-2xl"
           />
         </div>
       )}

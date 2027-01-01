@@ -267,6 +267,31 @@ html.light .anatomy-label[aria-pressed="true"] {
   color: #e65500;
 }
 
+html.light .manual-download-box,
+html.light .manual-frame {
+  background-color: #ffffff;
+  border-color: rgba(17, 21, 40, 0.12);
+}
+
+html.light .manual-frame .border-b,
+html.light .manual-frame .border-t,
+html.light .manual-frame .border-e {
+  border-color: rgba(17, 21, 40, 0.09);
+}
+
+html.light .manual-stage {
+  background-color: #f0f2f5;
+}
+
+html.light .manual-toc-item:hover {
+  background-color: rgba(17, 21, 40, 0.03);
+}
+
+html.light .manual-toc-active {
+  background-color: rgba(255, 91, 46, 0.06);
+  color: #111528;
+}
+
 :focus-visible {
   outline: 2px solid var(--or);
   outline-offset: 3px;
