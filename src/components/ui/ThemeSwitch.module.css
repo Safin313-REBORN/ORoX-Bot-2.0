@@ -4,7 +4,7 @@ MIT License, Copyright (c) Galahhad (Galahad)
 */
 
 .bb8Toggle {
-  --toggle-size: 5.5px;
+  --toggle-size: 6.044px;
   --toggle-width: 10.625em;
   --toggle-height: 5.625em;
   --toggle-offset: calc((var(--toggle-height) - var(--bb8-diameter)) / 2);
@@ -17,7 +17,9 @@ MIT License, Copyright (c) Galahhad (Galahad)
   --bb8-bg: #fff;
   cursor: pointer;
   font-size: var(--toggle-size);
-  display: inline-block;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
 }
 

@@ -200,10 +200,10 @@ export function LanguageSwitcher({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t.nav.languageLabel}
-        className={`lang-trigger inline-flex items-center gap-1.5 rounded-full border text-[12.5px] xl:text-[13px] text-[#F3F3F0] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 cursor-pointer whitespace-nowrap ${
+        className={`lang-trigger inline-flex items-center gap-1.5 rounded-full border text-[12.5px] xl:text-[13px] leading-none text-[#F3F3F0] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 cursor-pointer whitespace-nowrap ${
           floating
             ? "lang-trigger-floating bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_40px_rgba(0,0,0,0.45)] px-3.5 py-2"
-            : `border-[rgba(255,255,255,0.12)] py-1.5 ${compact ? "px-2" : "px-2.5"}`
+            : `h-[34px] border-[rgba(255,255,255,0.12)] ${compact ? "px-2" : "px-3"}`
         } ${open ? "border-[#FF5B2E]/50 bg-[rgba(255,255,255,0.08)]" : ""}`}
       >
         <Globe className="h-3.5 w-3.5 text-[#F9840A] shrink-0" />

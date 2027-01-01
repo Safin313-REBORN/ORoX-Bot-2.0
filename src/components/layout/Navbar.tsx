@@ -137,7 +137,7 @@ export function Navbar() {
             type="button"
             onClick={() => openAuthModal()}
             aria-label={t.nav.account}
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-2.5 xl:px-3 py-1.5 text-[12.5px] xl:text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#F9840A]/50 cursor-pointer whitespace-nowrap ${
+            className={`hidden sm:inline-flex h-[34px] items-center gap-1.5 rounded-full border px-3 text-[12.5px] xl:text-[13px] leading-none transition-all duration-200 hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#F9840A]/50 cursor-pointer whitespace-nowrap ${
               account
                 ? "border-[#F9840A]/50 bg-[#F9840A]/10 text-[#F3F3F0]"
                 : "border-[rgba(255,255,255,0.12)] text-[#F3F3F0]"
@@ -159,7 +159,7 @@ export function Navbar() {
               id="cartb"
               onClick={openCart}
               aria-label={t.nav.openCart}
-              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[rgba(255,255,255,0.12)] text-[13px] text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
+              className={`relative inline-flex h-[34px] items-center gap-1.5 px-3 rounded-full border border-[rgba(255,255,255,0.12)] text-[12.5px] xl:text-[13px] leading-none text-[#F3F3F0] hover:-translate-y-[1px] hover:bg-[rgba(255,255,255,0.08)] hover:border-[#FF5B2E]/45 transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 popping ? "cart-pop" : ""
               }`}
             >
@@ -172,7 +172,7 @@ export function Navbar() {
             <Link
               href="/waitlist"
               aria-current={pathname === "/waitlist" ? "page" : undefined}
-              className={`v4-btn inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-full font-medium text-[12.5px] xl:text-[13px] transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
+              className={`v4-btn inline-flex h-[34px] items-center gap-1.5 px-3.5 rounded-full font-medium text-[12.5px] xl:text-[13px] leading-none transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#FF5B2E] hover:text-white whitespace-nowrap ${
                 pathname === "/waitlist"
                   ? "bg-[#FF5B2E] text-white shadow-[0_6px_18px_rgba(255,91,46,0.35)]"
                   : "bg-[#F3F3F0] text-[#0A0A0B]"
@@ -182,7 +182,7 @@ export function Navbar() {
             </Link>
           )}
 
-          <div className="hidden sm:flex items-center pl-0.5 pt-1">
+          <div className="hidden sm:flex items-center h-[34px]">
             <ThemeSwitch />
           </div>
 
@@ -195,7 +195,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
-            className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(255,255,255,0.09)] text-[#F3F3F0]"
+            className="lg:hidden flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[rgba(255,255,255,0.09)] text-[#F3F3F0]"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
